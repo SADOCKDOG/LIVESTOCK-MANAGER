@@ -8,7 +8,7 @@
     "url": "git+https://github.com/SADOCKDOG/LIVESTOCK-MANAGER.git"
   },
   "scripts": {
-    "build": "powershell -NoProfile -Command \"if (-not (Test-Path www)) { New-Item -ItemType Directory -Path www | Out-Null }; Copy-Item -Path index.html, manifest.webmanifest, sw.js -Destination www -Force; foreach ($d in 'css','js','icons','manual','tests') { Copy-Item -Path $d -Destination www -Recurse -Force } \"",
+    "build": "powershell -NoProfile -Command \"if (-not (Test-Path www)) { New-Item -ItemType Directory -Path www | Out-Null }; if (Test-Path www/js/soporte-qa-config.js) { Remove-Item www/js/soporte-qa-config.js -Force }; Copy-Item -Path index.html, manifest.webmanifest, sw.js -Destination www -Force; foreach ($d in 'css','js','icons','manual','tests') { Copy-Item -Path $d -Destination www -Recurse -Force } \"",
     "cap:add": "npx cap add android",
     "cap:open": "npx cap open android",
     "postinstall": "patch-package",

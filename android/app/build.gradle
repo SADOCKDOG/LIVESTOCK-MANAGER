@@ -31,6 +31,12 @@ android {
         }
     }
     buildTypes {
+        debug {
+            if (project.hasProperty('soporteQa')) {
+                applicationIdSuffix '.soporteqa'
+                signingConfig signingConfigs.debug
+            }
+        }
         release {
             minifyEnabled true
             shrinkResources true
@@ -52,6 +58,50 @@ android {
     }
 }
 
+if (project.hasProperty('soporteQa')) {
+    android.sourceSets.debug.java.srcDir 'src/soporteQa/java'
+    android.sourceSets.debug.manifest.srcFile 'src/soporteQa/AndroidManifest.xml'
+    android.sourceSets.debug.assets.srcDir 'src/soporteQa/assets'
+} else {
+    android.sourceSets.test.java.exclude '**/manual/qa/**'
+}
+
+if (project.hasProperty('soporteQa')) {
+    tasks.register('verifyQaCapacitorLoggingConfig') {
+        dependsOn 'mergeDebugAssets'
+        doLast {
+            def mergedConfig = file("$buildDir/intermediates/assets/debug/mergeDebugAssets/capacitor.config.json")
+            if (!mergedConfig.isFile()) throw new GradleException('Falta la configuración de Capacitor QA')
+            def parsed = new groovy.json.JsonSlurper().parse(mergedConfig)
+            if (parsed.android?.loggingBehavior != 'none') throw new GradleException('El logging de Capacitor QA no está desactivado')
+        }
+    }
+    tasks.configureEach { task ->
+        if (task.name == 'testDebugUnitTest') task.dependsOn 'verifyQaCapacitorLoggingConfig'
+    }
+}
+
+// El build web y cap sync dejan sus salidas en el árbol: sin este control, compilar la
+// app normal después de la de QA empaquetaría el origen y las marcas de pruebas.
+tasks.register('verificarAssetsSoporte') {
+    def esQa = project.hasProperty('soporteQa')
+    def publico = file('src/main/assets/public')
+    doLast {
+        def indice = new File(publico, 'index.html')
+        if (!indice.isFile()) throw new GradleException('Faltan los assets web: ejecuta npm run build:free y npx cap sync android.')
+        def marcado = indice.getText('UTF-8') =~ /data-soporte-(entorno|transporte)|soporte-qa-config/
+        def hayQa = marcado.find() || new File(publico, 'js/soporte-qa-config.js').exists()
+        if (esQa != hayQa) {
+            throw new GradleException(esQa
+                ? 'El build QA de Soporte no tiene assets QA: usa scripts/build-soporte-qa.ps1.'
+                : 'Los assets son del build QA de Soporte: ejecuta npm run build:free y npx cap sync android antes de compilar la app normal.')
+        }
+    }
+}
+tasks.configureEach { task ->
+    if (task.name ==~ /merge(Debug|Release)Assets/) task.dependsOn 'verificarAssetsSoporte'
+}
+
 repositories {
     flatDir{
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
@@ -65,6 +115,7 @@ dependencies {
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
+    if (project.hasProperty('soporteQa')) testImplementation 'org.json:json:20250517'
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')

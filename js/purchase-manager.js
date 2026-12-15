@@ -192,6 +192,8 @@
     },
 
     init: function () {
+      // El APK OAuth QA nunca conecta con una tienda ni recupera recibos reales.
+      if (document.documentElement.dataset.soporteTransporte === 'oauth-nativo') return;
       var self = this;
 
       // En la PWA de Microsoft Store manda la Digital Goods API; CdvPurchase

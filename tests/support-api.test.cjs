@@ -168,3 +168,112 @@ test('validarSuscripcionExpirada: licencia inactiva -> false', () => {
   assert.equal(typeof res, 'boolean');
   assert.equal(res, false);
 });
+
+test('confirmarIncidencia envía la severidad que el usuario confirmó', async () => {
+  let solicitud;
+  const almacenamiento = new Map([
+    ['livestock_support_session', JSON.stringify({ token: 'sesion-prueba' })],
+  ]);
+  const window = { SUPPORT_API_BASE: 'https://support-api.test' };
+  vm.runInNewContext(supportApiSource, {
+    window,
+    localStorage: {
+      getItem: (clave) => almacenamiento.get(clave) || null,
+      setItem: (clave, valor) => almacenamiento.set(clave, valor),
+      removeItem: (clave) => almacenamiento.delete(clave),
+    },
+    fetch: async (url, opciones) => {
+      solicitud = { url, opciones };
+      return { status: 200, ok: true, json: async () => ({ ok: true }) };
+    },
+    console: { warn() {}, error() {}, log() {} },
+  });
+
+  await window.SupportAPI.confirmarIncidencia({
+    ticket_id: 'ticket-prueba',
+    titulo: 'Título',
+    descripcion: 'Descripción',
+    pasos_reproduccion: [],
+    severidad: 'alta',
+  }, {});
+
+  assert.equal(solicitud.url, 'https://support-api.test/tickets/confirm');
+  assert.equal(JSON.parse(solicitud.opciones.body).severidad, 'alta');
+});
+
+test('marcarEstadoVisto consume y libera la deduplicación del estado avisado', () => {
+  const { api } = crearSupportAPI(null, {});
+  api.marcarEstadoVisto('ticket-1', 'enviada');
+  api.marcarEstadoAvisado('ticket-1', 'revision');
+
+  assert.equal(api.estadoVisto('ticket-1'), 'enviada');
+  assert.equal(api.estadoAvisado('ticket-1'), 'revision');
+
+  api.marcarEstadoVisto('ticket-1', 'revision');
+  assert.equal(api.tieneEstadoNuevo({ ticket_id: 'ticket-1', estado: 'revision' }), false);
+  assert.equal(api.estadoAvisado('ticket-1'), null);
+});
+
+// --- Lecturas atrasadas del servidor ---------------------------------------
+
+function crearConServidor(responder) {
+  const { api } = crearSupportAPI({ token: 'sintetico' }, null);
+  api._peticion = async (ruta, opciones) => structuredClone(responder(ruta, opciones || {}));
+  return api;
+}
+const T0 = '2026-12-15T19:02:00.000Z', T1 = '2026-12-15T19:02:43.000Z', T2 = '2026-12-15T19:03:33.000Z', T3 = '2026-12-15T19:04:00.000Z';
+const FICHA = { ticket_id: 't1', estado: 'analizada', updated_at: T0, cerrada_at: null, confirmada_at: null, respuestas: [{ autor: 'ia', texto: 'Hola', fecha: T0 }] };
+
+test('el mensaje propio aparece aunque el servidor devuelva la ficha anterior, y no se duplica después', async () => {
+  let servidor = FICHA;
+  const mensaje = { autor: 'usuario', texto: 'Sigue fallando', fecha: T1 };
+  const api = crearConServidor((ruta) => ruta.endsWith('/responder') ? { respuesta: mensaje, estado: 'revision' } : servidor);
+  await api.responderIncidencia('t1', 'Sigue fallando');
+  let d = await api.detalleIncidencia('t1');
+  assert.deepEqual([...d.respuestas.map((r) => r.texto)], ['Hola', 'Sigue fallando']);
+  assert.equal(d.estado, 'revision');
+  servidor = { ...FICHA, estado: 'curso', updated_at: T3, respuestas: [...FICHA.respuestas, mensaje, { autor: 'equipo', texto: 'Voy', fecha: T3 }] };
+  d = await api.detalleIncidencia('t1');
+  assert.equal(d.estado, 'curso', 'lo posterior del equipo manda');
+  assert.deepEqual([...d.respuestas.map((r) => r.texto)], ['Hola', 'Sigue fallando', 'Voy']);
+});
+
+test('la confirmación se refleja al momento y una reapertura posterior la retira', async () => {
+  let servidor = { ...FICHA, estado: 'resuelta', cerrada_at: T1, updated_at: T1 };
+  const api = crearConServidor((ruta) => ruta.endsWith('/confirmar') ? { confirmada_at: T2 } : servidor);
+  await api.confirmarResolucion('t1');
+  assert.equal((await api.detalleIncidencia('t1')).confirmada_at, T2);
+  servidor = { ...servidor, cerrada_at: T3, updated_at: T3 };
+  assert.equal((await api.detalleIncidencia('t1')).confirmada_at, null, 'un cierre nuevo exige otra confirmación');
+  servidor = { ...FICHA, estado: 'curso', updated_at: T3 };
+  const d = await api.detalleIncidencia('t1');
+  assert.deepEqual([d.estado, d.confirmada_at], ['curso', null]);
+});
+
+test('el listado no retrocede respecto al detalle ya visto, pero acepta lo más reciente', async () => {
+  let fila = { ticket_id: 't1', estado: 'enviada', updated_at: T0, cerrada_at: null, respuestas: 0, ultima_respuesta_at: null };
+  const detalle = { ...FICHA, estado: 'revision', updated_at: T1, respuestas: [...FICHA.respuestas, { autor: 'usuario', texto: 'x', fecha: T1 }] };
+  const api = crearConServidor((ruta) => ruta === '/tickets' ? { tickets: [fila, { ticket_id: 'otro', estado: 'enviada', updated_at: T0 }] } : detalle);
+  await api.detalleIncidencia('t1');
+  let lista = await api.listarIncidencias();
+  assert.deepEqual([lista[0].estado, lista[0].respuestas, lista[0].ultima_respuesta_at, lista[1].estado], ['revision', 1, T0, 'enviada']);
+  fila = { ...fila, estado: 'resuelta', updated_at: T3 };
+  lista = await api.listarIncidencias();
+  assert.equal(lista[0].estado, 'resuelta');
+});
+
+test('los cambios propios caducan y no sobreviven al cierre de sesión', async () => {
+  const api = crearConServidor((ruta) => ruta.endsWith('/responder') ? { respuesta: { autor: 'usuario', texto: 'x', fecha: T1 }, estado: 'revision' } : FICHA);
+  await api.responderIncidencia('t1', 'x');
+  api.cerrarSesion();
+  assert.equal((await api.detalleIncidencia('t1')).respuestas.length, 1);
+});
+
+test('el contador de respuestas no baja aunque la fila traiga un estado más nuevo', async () => {
+  const detalle = { ...FICHA, updated_at: T1, respuestas: [...FICHA.respuestas, { autor: 'equipo', texto: 'Voy', fecha: T1 }] };
+  const fila = { ticket_id: 't1', estado: 'resuelta', updated_at: T3, cerrada_at: T3, respuestas: 1, ultima_respuesta_at: T0 };
+  const api = crearConServidor((ruta) => ruta === '/tickets' ? { tickets: [fila] } : detalle);
+  await api.detalleIncidencia('t1');
+  const [t] = await api.listarIncidencias();
+  assert.deepEqual([t.estado, t.respuestas, t.ultima_respuesta_at], ['resuelta', 2, T1]);
+});

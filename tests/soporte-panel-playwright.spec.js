@@ -82,13 +82,23 @@ test.describe('Soporte panel minimizable + pie sidebar (Tarea #19)', () => {
   test.beforeAll(async () => {
     server = await startServer();
     const { chromium } = require('playwright');
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless: true, args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'] });
     // >=1024px: por debajo erp-shell.js no instala la capa (sin sidebar ni pie).
-    context = await browser.newContext({ viewport: { width: 1280, height: 900 }, isMobile: false });
+    context = await browser.newContext({ viewport: { width: 1280, height: 900 }, isMobile: false, serviceWorkers: 'block' });
+    // La suite es local: cualquier destino externo se bloquea antes de abrir la app.
+    await context.route('**/*', (route) => {
+      const origen = new URL(route.request().url()).origin;
+      if (origen === BASE_URL) return route.continue();
+      return route.abort('blockedbyclient');
+    });
     page = await context.newPage();
     page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
     page.on('pageerror', err => consoleErrors.push(err.message));
     await seed(page);
+    await page.evaluate(() => {
+      window.__supportOriginalTieneEstadoNuevo = SupportAPI.tieneEstadoNuevo;
+      window.__supportOriginalTieneRespuestaNueva = SupportAPI.tieneRespuestaNueva;
+    });
   });
 
   test.afterAll(async () => {
@@ -204,4 +214,362 @@ test.describe('Soporte panel minimizable + pie sidebar (Tarea #19)', () => {
     const avisos = await page.locator('#sp-cuerpo p.text-sm.mt-10').allTextContents();
     expect(avisos.join(' ')).toContain('Válida hasta el 1 de enero de 2099.');
   });
+  test('El borrador permite confirmar la severidad elegida y la hipótesis queda etiquetada', async () => {
+  await page.evaluate(() => {
+    window.__confirmacionesSoporte = [];
+    SupportAPI.tieneSesion = () => true;
+    SupportAPI.licenciaActiva = () => true;
+    SupportAPI.pedirBorrador = async () => ({ borrador: {
+      ticket_id: 'ticket-ui-prueba', titulo: 'Título largo de prueba',
+      descripcion: 'Resumen estructurado', pasos_reproduccion: [],
+      severidad: 'media', posible_causa: 'Hipótesis no confirmada',
+    } });
+    SupportAPI.confirmarIncidencia = async (borrador) => {
+      window.__confirmacionesSoporte.push(JSON.parse(JSON.stringify(borrador)));
+      return { ticket_id: borrador.ticket_id };
+    };
+    SupportAPI.listarIncidencias = async () => [];
+    SupportAPI.tieneRespuestaNueva = () => false;
+    SupportAPI.tieneEstadoNuevo = () => false;
+    SoportePanel.abrir();
+    SoportePanel.verFormulario();
+    document.getElementById('sp-descripcion').value = 'El problema se reproduce al guardar y vuelve a ocurrir.';
+    SoportePanel.pedirBorrador();
+  });
+
+  await page.waitForSelector('#sp-borrador-severidad');
+  await expect(page.locator('#sp-borrador-severidad')).toHaveValue('media');
+  await expect(page.locator('.sp-ficha')).toContainText('Hipótesis sugerida por IA');
+  await page.locator('#sp-borrador-severidad').selectOption('alta');
+  await expect(page.locator('[data-paso]')).toHaveCount(0);
+  await clickDom(page, '#sp-btn-anadir-paso');
+  await expect(page.locator('[data-paso]')).toHaveCount(1);
+  await page.locator('#sp-borrador-titulo').fill('Título corregido por usuario');
+  await page.locator('#sp-borrador-descripcion').fill('Descripción corregida\ncon dos líneas <sin HTML>.');
+  await page.locator('[data-paso="0"]').fill('Paso añadido por usuario');
+  await clickDom(page, '#sp-btn-anadir-paso');
+  await clickDom(page, '#sp-btn-anadir-paso');
+  await page.locator('[data-paso="2"]').fill('Paso final');
+  await page.locator('#sp-btn-min').click();
+  await page.locator('#sp-min').click();
+  await expect(page.locator('#sp-borrador-severidad')).toHaveValue('alta');
+  await expect(page.locator('#sp-borrador-titulo')).toHaveValue('Título corregido por usuario');
+  await expect(page.locator('[data-paso="1"]')).toHaveValue('');
+  expect(await page.evaluate(() => window.__confirmacionesSoporte.length)).toBe(0);
+  await clickDom(page, '#sp-btn-enviar');
+  await page.waitForFunction(() => window.__confirmacionesSoporte.length === 1);
+  const confirmado = await page.evaluate(() => window.__confirmacionesSoporte[0]);
+  expect(confirmado).toMatchObject({
+    titulo: 'Título corregido por usuario',
+    descripcion: 'Descripción corregida\ncon dos líneas <sin HTML>.',
+    severidad: 'alta',
+    pasos_reproduccion: ['Paso añadido por usuario', 'Paso final'],
+  });
+  });
+
+test('El detalle conserva íntegro el reporte largo, estructura e hipótesis y escapa HTML', async () => {
+  const resultado = await page.evaluate(() => {
+    const reporte = 'Inicio <script>alert(1)</script> línea\n' + 'x'.repeat(2800) + '\nMARCADOR_FINAL 🐄';
+    const detalle = {
+      ticket_id: 'ticket-largo', estado: 'analizada', severidad: 'alta',
+      descripcion_original: reporte, descripcion: 'Resumen <img src=x>',
+      pasos_reproduccion: ['Paso <b>1</b>'], posible_causa: 'Hipótesis <svg>', respuestas: [],
+    };
+    const seguro = SoportePanel._detalle(detalle);
+    const antiguo = MisIncidenciasView._detalle({ ticket_id: 'legacy', estado: 'enviada', respuestas: [] });
+    const vista = MisIncidenciasView._detalle(detalle);
+    return { seguro, antiguo, vista, reporte };
+  });
+
+  expect(resultado.seguro).toContain('MARCADOR_FINAL 🐄');
+  expect(resultado.seguro).toContain('&lt;script&gt;');
+  expect(resultado.seguro).not.toContain('<script>');
+  expect(resultado.seguro).toContain('Resumen estructurado');
+  expect(resultado.seguro).toContain('Paso &lt;b&gt;1&lt;/b&gt;');
+  expect(resultado.seguro).toContain('Hipótesis sugerida por IA');
+  expect(resultado.antiguo).toContain('incidencia antigua');
+  expect(resultado.vista).toContain('MARCADOR_FINAL 🐄');
+  expect(resultado.vista).toContain('&lt;img');
+  expect(resultado.vista).not.toContain('<img');
+});
+
+test('Los títulos largos permanecen completos y pueden saltar de línea en ambas listas', async () => {
+  const titulo = 'INCIDENCIA ' + 'título-largo-'.repeat(30);
+  const resultado = await page.evaluate((valor) => {
+    const filaPanel = SoportePanel._fila({ ticket_id: 't1', titulo: valor, estado: 'enviada' });
+    const filaVista = MisIncidenciasView._fila({ ticket_id: 't2', titulo: valor, estado: 'enviada' });
+    return { filaPanel, filaVista };
+  }, titulo);
+  expect(resultado.filaPanel).toContain(titulo);
+  expect(resultado.filaPanel).toContain('sp-ticket-titulo');
+  expect(resultado.filaVista).toContain(titulo);
+  expect(resultado.filaVista).toContain('overflow-wrap:anywhere');
+});
+
+test('Abrir filas reales muestra el reporte completo, escapa contenido y admite tickets legacy', async () => {
+  const reporte = 'Inicio <script>no-ejecutar()</script> línea\n' + 'x'.repeat(1800) + '\nMARCADOR_FINAL_VISIBLE 🐄';
+  const tituloLargo = 'TICKET-LARGO-'.repeat(24) + 'MARCADOR_TITULO_VISIBLE';
+  await page.evaluate((texto) => {
+    SupportAPI.tieneSesion = () => true;
+    SupportAPI.licenciaActiva = () => true;
+    SupportAPI.listarIncidencias = async () => [
+      { ticket_id: 'ticket-detalle-largo', titulo: texto.titulo, estado: 'analizada', created_at: '2026-11-21' },
+      { ticket_id: 'ticket-detalle-legacy', titulo: 'Ticket antiguo', estado: 'enviada', created_at: '2026-11-20' },
+    ];
+    SupportAPI.detalleIncidencia = async (id) => id === 'ticket-detalle-largo'
+      ? { ticket_id: id, estado: 'analizada', severidad: 'media', descripcion_original: texto.reporte,
+          descripcion: 'Resumen <img src=x>', pasos_reproduccion: ['Paso <b>1</b>'], respuestas: [] }
+      : { ticket_id: id, estado: 'enviada', respuestas: [] };
+    SupportAPI.tieneRespuestaNueva = () => false;
+    SupportAPI.tieneEstadoNuevo = () => false;
+    SoportePanel.abrir();
+    SoportePanel.verMisIncidencias();
+  }, { reporte, titulo: tituloLargo });
+
+  await page.waitForSelector('[data-sp-ticket="ticket-detalle-largo"]');
+  const filaTitulo = page.locator('[data-sp-ticket="ticket-detalle-largo"] .sp-ticket-titulo').first();
+  await expect(filaTitulo).toContainText('MARCADOR_TITULO_VISIBLE');
+  const estiloTitulo = await filaTitulo.evaluate((el) => ({
+    whiteSpace: getComputedStyle(el).whiteSpace,
+    overflowWrap: getComputedStyle(el).overflowWrap,
+    alto: el.scrollHeight,
+  }));
+  expect(estiloTitulo.whiteSpace).toBe('normal');
+  expect(estiloTitulo.overflowWrap).toBe('anywhere');
+  expect(estiloTitulo.alto).toBeGreaterThan(20);
+  await clickDom(page, '[data-sp-ticket="ticket-detalle-largo"] > div');
+  const detalle = page.locator('#sp-detalle-ticket-detalle-largo');
+  await expect(detalle).toContainText('MARCADOR_FINAL_VISIBLE 🐄');
+  await expect(detalle).toContainText('Paso <b>1</b>');
+  expect(await detalle.locator('script').count()).toBe(0);
+  expect(await detalle.locator('img').count()).toBe(0);
+  const estiloReporte = await detalle.locator('.sp-ticket-texto').first().evaluate((el) => ({
+    whiteSpace: getComputedStyle(el).whiteSpace,
+    overflowWrap: getComputedStyle(el).overflowWrap,
+    alto: el.scrollHeight,
+  }));
+  expect(estiloReporte.whiteSpace).toBe('pre-wrap');
+  expect(estiloReporte.overflowWrap).toBe('anywhere');
+  expect(estiloReporte.alto).toBeGreaterThan(40);
+
+  await clickDom(page, '[data-sp-ticket="ticket-detalle-legacy"] > div');
+  await expect(page.locator('#sp-detalle-ticket-detalle-legacy')).toContainText('reporte original no está disponible');
+});
+
+test('Estados iniciales no avisan; transiciones notificables avisan una vez y abrir consume las marcas', async () => {
+  await page.evaluate(() => {
+    localStorage.removeItem('livestock_incidencias_estados_vistos');
+    localStorage.removeItem('livestock_incidencias_estados_avisados');
+    localStorage.removeItem('livestock_incidencias_leidas');
+    window.__avisosEstado = [];
+    window.__ticketsEstado = [
+      { ticket_id: 'estado-enviada', estado: 'enviada', titulo: 'Enviada', respuestas: 0 },
+      { ticket_id: 'estado-analizada', estado: 'analizada', titulo: 'Analizada', respuestas: 0 },
+    ];
+    SupportAPI.tieneSesion = () => true;
+    SupportAPI.licenciaActiva = () => true;
+    SupportAPI.listarIncidencias = async () => window.__ticketsEstado;
+    SupportAPI.detalleIncidencia = async (id) => ({
+      ticket_id: id, estado: 'revision', severidad: 'media', respuestas: [
+        { texto: 'Hemos empezado a revisarlo', autor: 'equipo', fecha: '2026-11-21T10:00:00.000Z' },
+      ],
+    });
+    SupportAPI.tieneRespuestaNueva = (ticket) => !!ticket.ultima_respuesta_at &&
+      SupportAPI._leidas()[ticket.ticket_id] !== ticket.ultima_respuesta_at;
+    SupportAPI.tieneEstadoNuevo = (ticket) => SupportAPI.estadoVisto(ticket.ticket_id) !== ticket.estado;
+    App.toast = (mensaje, tipo) => window.__avisosEstado.push({ mensaje, tipo });
+    SoportePanel.montarPie();
+  });
+
+  await page.waitForFunction(() => SupportAPI.estadoVisto('estado-enviada') === 'enviada' &&
+    SupportAPI.estadoVisto('estado-analizada') === 'analizada');
+  expect(await page.evaluate(() => window.__avisosEstado)).toEqual([]);
+
+  await page.evaluate(() => {
+    window.__ticketsEstado = [{
+      ticket_id: 'estado-enviada', estado: 'revision', titulo: 'Enviada', respuestas: 1,
+      ultima_respuesta_at: '2026-11-21T10:00:00.000Z',
+    }];
+    SoportePanel.montarPie();
+  });
+  await page.waitForFunction(() => window.__avisosEstado.length === 1);
+  await page.evaluate(() => SoportePanel.montarPie());
+  await page.waitForTimeout(80);
+  expect(await page.evaluate(() => window.__avisosEstado)).toHaveLength(1);
+  expect(await page.evaluate(() => SoportePanel._fila(window.__ticketsEstado[0]))).toContain('Estado actualizado');
+  expect(await page.evaluate(() => SoportePanel._fila(window.__ticketsEstado[0]))).toContain('Respuesta nueva');
+
+  await page.evaluate(() => {
+    SoportePanel.abrir();
+    SoportePanel.verMisIncidencias();
+  });
+  await page.waitForSelector('[data-sp-ticket="estado-enviada"]');
+  await clickDom(page, '[data-sp-ticket="estado-enviada"] > div');
+  await expect(page.locator('#sp-detalle-estado-enviada')).toContainText('Hemos empezado a revisarlo');
+  await expect(page.locator('[data-sp-ticket="estado-enviada"]')).not.toContainText('Estado actualizado');
+  await expect(page.locator('[data-sp-ticket="estado-enviada"]')).not.toContainText('Respuesta nueva');
+  expect(await page.evaluate(() => SupportAPI.estadoVisto('estado-enviada'))).toBe('revision');
+  expect(await page.evaluate(() => SupportAPI._leidas()['estado-enviada'])).toBe('2026-11-21T10:00:00.000Z');
+
+  for (const estado of ['curso', 'resuelta']) {
+    await page.evaluate((nuevo) => {
+      window.__ticketsEstado[0].estado = nuevo;
+      SoportePanel.montarPie();
+    }, estado);
+    await page.waitForFunction((nuevo) => window.__avisosEstado.slice(-1)[0].mensaje ===
+      SupportAPI.ESTADOS_NOTIFICABLES[nuevo], estado);
+    await page.evaluate(() => SoportePanel.montarPie());
+    await page.waitForTimeout(50);
+    expect(await page.evaluate(() => window.__avisosEstado.filter((aviso) =>
+      aviso.mensaje === SupportAPI.ESTADOS_NOTIFICABLES.curso).length)).toBe(1);
+  }
+
+  await page.evaluate(() => {
+    window.__ticketsEstado[0] = { ticket_id: 'estado-analizada', estado: 'revision', titulo: 'Analizada', respuestas: 0 };
+    SoportePanel.montarPie();
+  });
+  await page.waitForFunction(() => window.__avisosEstado.length === 4);
+  expect(await page.evaluate(() => window.__avisosEstado[3].mensaje)).toBe(
+    await page.evaluate(() => SupportAPI.ESTADOS_NOTIFICABLES.revision));
+});
+
+test('Con licencia caducada se puede leer historial, responder y confirmar resolución; no iniciar otra incidencia', async () => {
+  await page.evaluate(() => {
+    window.__accionesCaducidad = [];
+    window.__ticketsCaducados = [{
+      ticket_id: 'licencia-caducada', titulo: 'Ticket previo', estado: 'resuelta',
+      respuestas: 1, ultima_respuesta_at: '2026-11-21T11:00:00.000Z',
+    }, {
+      ticket_id: 'licencia-confirmar', titulo: 'Propuesta de resolución', estado: 'resuelta',
+      respuestas: 1, ultima_respuesta_at: '2026-11-21T11:15:00.000Z',
+    }];
+    window.__estadosCaducados = { 'licencia-caducada': 'resuelta', 'licencia-confirmar': 'resuelta' };
+    SupportAPI.tieneSesion = () => true;
+    SupportAPI.licenciaActiva = () => false;
+    SupportAPI.listarIncidencias = async () => window.__ticketsCaducados;
+    SupportAPI.detalleIncidencia = async (id) => ({
+      ticket_id: id, estado: window.__estadosCaducados[id], severidad: 'media',
+      confirmada_at: window.__estadosCaducados[id] === 'confirmada' ? '2026-11-21T11:30:00.000Z' : null,
+      respuestas: [{ texto: 'Prueba la solución y confírmala si funciona', autor: 'equipo', fecha: id === 'licencia-confirmar' ? '2026-11-21T11:15:00.000Z' : '2026-11-21T11:00:00.000Z' }],
+    });
+    SupportAPI.responderIncidencia = async (id, texto) => {
+      window.__accionesCaducidad.push(['responder', id, texto]);
+      window.__estadosCaducados[id] = 'curso'; // El Worker reabre el ticket al recibir que sigue fallando.
+    };
+    SupportAPI.confirmarResolucion = async (id) => {
+      window.__accionesCaducidad.push(['confirmar', id]);
+      window.__estadosCaducados[id] = 'confirmada';
+    };
+    SupportAPI.tieneRespuestaNueva = () => true;
+    SupportAPI.tieneEstadoNuevo = () => false;
+    SoportePanel.abrir();
+    SoportePanel.verMisIncidencias();
+  });
+  await page.waitForSelector('[data-sp-ticket="licencia-caducada"]');
+  await clickDom(page, '[data-sp-ticket="licencia-caducada"] > div');
+  const detalle = page.locator('#sp-detalle-licencia-caducada');
+  await expect(detalle).toContainText('Prueba la solución');
+  await expect(detalle.locator('[data-confirmar="licencia-caducada"]')).toBeVisible();
+  await page.locator('#sp-mensaje-licencia-caducada').fill('Sigue fallando; por favor, reabridla.');
+  await page.locator('[data-responder="licencia-caducada"] button').click();
+  await page.waitForFunction(() => window.__accionesCaducidad.some((accion) => accion[0] === 'responder'));
+  expect(await page.evaluate(() => window.__accionesCaducidad[0])).toEqual([
+    'responder', 'licencia-caducada', 'Sigue fallando; por favor, reabridla.',
+  ]);
+  await expect(detalle).toContainText('En curso');
+
+  await page.evaluate(() => {
+    window.__ticketsCaducados[0].estado = 'curso';
+    SoportePanel.verFormulario();
+  });
+  await expect(page.locator('#sp-descripcion')).toHaveCount(0);
+  await expect(page.locator('#sp-cuerpo')).toContainText(/licencia|soporte/i);
+
+  await page.evaluate(() => SoportePanel.verMisIncidencias());
+  await page.waitForSelector('[data-sp-ticket="licencia-confirmar"]');
+  await clickDom(page, '[data-sp-ticket="licencia-confirmar"] > div');
+  const detalleConfirmar = page.locator('#sp-detalle-licencia-confirmar');
+  await expect(detalleConfirmar.locator('[data-confirmar="licencia-confirmar"]')).toBeVisible();
+  await clickDom(page, '[data-confirmar="licencia-confirmar"]');
+  await page.waitForFunction(() => window.__accionesCaducidad.some((accion) => accion[0] === 'confirmar'));
+  expect(await page.evaluate(() => window.__accionesCaducidad[1])).toEqual(['confirmar', 'licencia-confirmar']);
+  await expect(detalleConfirmar).toContainText('Confirmaste que quedó resuelta');
+});
+
+test('Mis incidencias consume respuesta y cambio de estado al abrir el detalle', async () => {
+  const resultado = await page.evaluate(async () => {
+    localStorage.removeItem('livestock_incidencias_leidas');
+    SupportAPI.tieneEstadoNuevo = window.__supportOriginalTieneEstadoNuevo;
+    SupportAPI.tieneRespuestaNueva = window.__supportOriginalTieneRespuestaNueva;
+    SupportAPI.marcarEstadoVisto('vista-principal', 'analizada');
+    SupportAPI.detalleIncidencia = async () => ({
+      ticket_id: 'vista-principal', estado: 'revision', respuestas: [
+        { texto: 'Actualización del equipo', autor: 'equipo', fecha: '2026-11-21T12:00:00.000Z' },
+      ],
+    });
+    const contenedor = document.createElement('div');
+    contenedor.id = 'incidencias-lista-tarea5';
+    contenedor.innerHTML = MisIncidenciasView._fila({
+      ticket_id: 'vista-principal', titulo: 'Ticket de ruta principal', estado: 'revision',
+      ultima_respuesta_at: '2026-11-21T12:00:00.000Z', respuestas: 1,
+    });
+    document.body.appendChild(contenedor);
+    const antes = contenedor.textContent;
+    await MisIncidenciasView.alternarDetalle('vista-principal');
+    return {
+      antes,
+      despues: contenedor.textContent,
+      estadoVisto: SupportAPI.estadoVisto('vista-principal'),
+      respuestaLeida: SupportAPI._leidas()['vista-principal'],
+      detalle: document.getElementById('detalle-vista-principal').textContent,
+    };
+  });
+  expect(resultado.antes).toContain('Respuesta nueva');
+  expect(resultado.antes).toContain('Estado actualizado');
+  expect(resultado.despues).not.toContain('Respuesta nueva');
+  expect(resultado.despues).not.toContain('Estado actualizado');
+  expect(resultado.estadoVisto).toBe('revision');
+  expect(resultado.respuestaLeida).toBe('2026-11-21T12:00:00.000Z');
+  expect(resultado.detalle).toContain('Actualización del equipo');
+});
+
+test('Un nuevo ciclo revision tras la transición silenciosa analizada vuelve a avisar una vez', async () => {
+  await page.evaluate(() => {
+    localStorage.removeItem('livestock_incidencias_estados_vistos');
+    localStorage.removeItem('livestock_incidencias_estados_avisados');
+    SupportAPI.tieneEstadoNuevo = window.__supportOriginalTieneEstadoNuevo;
+    window.__avisosCicloEstado = [];
+    window.__ticketCicloEstado = { ticket_id: 'ciclo-repetido', estado: 'enviada', titulo: 'Ciclo', respuestas: 0 };
+    SupportAPI.tieneSesion = () => true;
+    SupportAPI.listarIncidencias = async () => [window.__ticketCicloEstado];
+    App.toast = (mensaje) => window.__avisosCicloEstado.push(mensaje);
+    SoportePanel.montarPie();
+  });
+  await page.waitForFunction(() => SupportAPI.estadoVisto('ciclo-repetido') === 'enviada');
+
+  await page.evaluate(() => {
+    window.__ticketCicloEstado.estado = 'revision';
+    SoportePanel.montarPie();
+  });
+  await page.waitForFunction(() => window.__avisosCicloEstado.length === 1);
+
+  await page.evaluate(() => {
+    window.__ticketCicloEstado.estado = 'analizada';
+    SoportePanel.montarPie();
+  });
+  await page.waitForFunction(() => SupportAPI.estadoVisto('ciclo-repetido') === 'analizada');
+
+  await page.evaluate(() => {
+    window.__ticketCicloEstado.estado = 'revision';
+    SoportePanel.montarPie();
+  });
+  await page.waitForFunction(() => window.__avisosCicloEstado.length === 2);
+  await page.evaluate(() => SoportePanel.montarPie());
+  await page.waitForTimeout(80);
+  const avisoRevision = await page.evaluate(() => SupportAPI.ESTADOS_NOTIFICABLES.revision);
+  expect(await page.evaluate(() => window.__avisosCicloEstado)).toEqual([
+    avisoRevision,
+    avisoRevision,
+  ]);
+});
 });
