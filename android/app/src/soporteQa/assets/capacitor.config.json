@@ -1,0 +1,18 @@
+{
+  "appId": "com.livestockmanager.app.manual",
+  "appName": "Livestock Manager",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "webContentsDebuggingEnabled": true,
+    "backgroundColor": "#000000",
+    "loggingBehavior": "none"
+  },
+  "plugins": {
+    "EdgeToEdge": {
+      "backgroundColor": "#000000"
+    }
+  }
+}
