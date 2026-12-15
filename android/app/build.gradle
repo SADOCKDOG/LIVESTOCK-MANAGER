@@ -89,17 +89,30 @@ tasks.register('verificarAssetsSoporte') {
     doLast {
         def indice = new File(publico, 'index.html')
         if (!indice.isFile()) throw new GradleException('Faltan los assets web: ejecuta npm run build:free y npx cap sync android.')
-        def marcado = indice.getText('UTF-8') =~ /data-soporte-(entorno|transporte)|soporte-qa-config/
-        def hayQa = marcado.find() || new File(publico, 'js/soporte-qa-config.js').exists()
-        if (esQa != hayQa) {
-            throw new GradleException(esQa
-                ? 'El build QA de Soporte no tiene assets QA: usa scripts/build-soporte-qa.ps1.'
-                : 'Los assets son del build QA de Soporte: ejecuta npm run build:free y npx cap sync android antes de compilar la app normal.')
+        def html = indice.getText('UTF-8')
+        def config = new File(publico, 'js/soporte-qa-config.js').isFile()
+        def etiqueta = (html =~ /(?i)<html[^>]*>/).with { it.find() ? it.group() : '' }
+        def carga = html.indexOf('src="js/soporte-qa-config.js"')
+        def transporte = html.indexOf('src="js/services/support-transporte.js')
+        def restosQa = config || html =~ /data-soporte-(entorno|transporte)|soporte-qa-config/
+        // Con una sola marca de menos, la web QA usaría el transporte y el origen de producción.
+        def qaCompleto = config && etiqueta.contains('data-soporte-entorno="qa"') &&
+            etiqueta.contains('data-soporte-transporte="oauth-nativo"') && carga >= 0 && carga < transporte
+        if (esQa && !qaCompleto) {
+            throw new GradleException('Los assets QA de Soporte faltan o están incompletos: usa scripts/build-soporte-qa.ps1.')
+        }
+        if (!esQa && restosQa) {
+            throw new GradleException('Los assets son del build QA de Soporte: ejecuta npm run build:free y npx cap sync android antes de compilar la app normal.')
         }
     }
 }
+// El sufijo de paquete, el puente y el manifiesto de QA solo existen en debug.
+tasks.register('impedirReleaseQa') {
+    doLast { throw new GradleException('-PsoporteQa solo admite la variante debug: no existe una release de QA.') }
+}
 tasks.configureEach { task ->
     if (task.name ==~ /merge(Debug|Release)Assets/) task.dependsOn 'verificarAssetsSoporte'
+    if (task.name == 'preReleaseBuild' && project.hasProperty('soporteQa')) task.dependsOn 'impedirReleaseQa'
 }
 
 repositories {

@@ -342,6 +342,24 @@ public class QaAccessRuntimeTest {
         assertEquals("fallido", f.outcome());
     }
 
+    @Test public void unaRespuestaDeLaSesionAnteriorNoTocaLaRecienEntregada() throws Exception {
+        for (QaSupportHttp.Result late : new QaSupportHttp.Result[] {
+                new QaSupportHttp.Result(401, null, QaSupportHttp.Error.SUPPORT_SESSION),
+                new QaSupportHttp.Result(200, new JSONObject("{\"licencia\":{\"activa\":true}}"), QaSupportHttp.Error.NONE) }) {
+            Fixture f = new Fixture();
+            f.login();
+            f.runtime.flow().provisionSupportToken("a.b.vieja");
+            f.transport.reply = late;
+            f.transport.onRequest = () -> f.runtime.flow().provisionSupportToken("a.b.nueva");
+            Call call = f.request("/auth/me");
+            f.queue.next();
+            call.rejected("QA_ACCESS_CANCELLED");
+            assertEquals("a.b.nueva", f.runtime.flow().supportToken());
+            assertTrue(f.runtime.flow().hasSupportSession());
+            explicitNull(f.state(), "licencia");
+        }
+    }
+
     private static void explicitNull(JSONObject value, String key) throws Exception {
         JSONObject serialized = new JSONObject(value.toString());
         assertTrue(serialized.has(key));

@@ -131,17 +131,39 @@
       reciente(ticketId) || { propias: [] }, cambios, { hasta: Date.now() + MARGEN_RETRASO_MS });
   }
 
+  function esAnterior(a, b) { return Date.parse(a) < Date.parse(b); }
+
   function conciliarDetalle(d) {
     var r = d && reciente(d.ticket_id);
     if (!r) return d;
     var respuestas = (d.respuestas || []).slice();
+    var visto = r.detalle;
+    if (visto) {
+      // Estado e hilo se propagan por separado, así que se concilian por separado.
+      if (esAnterior(d.updated_at, visto.updated_at)) {
+        d = Object.assign({}, d, {
+          estado: visto.estado,
+          updated_at: visto.updated_at,
+          cerrada_at: visto.cerrada_at,
+          confirmada_at: visto.confirmada_at,
+          analisis_estado: visto.analisis_estado,
+        });
+      }
+      // Solo un hilo más corto está atrasado: con igual número, el servidor puede
+      // haber sustituido un acuse provisional por el análisis definitivo.
+      if (respuestas.length < visto.respuestas.length) {
+        visto.respuestas.forEach(function (p) {
+          if (!respuestas.some(function (x) { return x.autor === p.autor && x.fecha === p.fecha; })) respuestas.push(p);
+        });
+      }
+    }
     r.propias.forEach(function (p) {
       var esta = respuestas.some(function (x) { return x.autor === p.autor && x.fecha === p.fecha; });
       if (!esta) respuestas.push(p);
     });
     respuestas.sort(function (a, b) { return String(a.fecha).localeCompare(String(b.fecha)); });
     d = Object.assign({}, d, { respuestas: respuestas });
-    if (r.estado && Date.parse(d.updated_at) < Date.parse(r.estadoDesde)) {
+    if (r.estado && esAnterior(d.updated_at, r.estadoDesde)) {
       d.estado = r.estado;
       d.updated_at = r.estadoDesde;
       if (r.estado !== 'resuelta') { d.cerrada_at = null; d.confirmada_at = null; }
@@ -579,11 +601,20 @@
       var datos = await this._peticion('/tickets');
       return ((datos && datos.tickets) || []).map(function (t) {
         var r = reciente(t.ticket_id);
-        if (!r || !r.fila) return t;
-        if (Date.parse(r.fila.updated_at) > Date.parse(t.updated_at)) return Object.assign({}, t, r.fila);
-        // El estado y el hilo se propagan por separado: las respuestas ya vistas no desaparecen.
-        return r.fila.respuestas > (t.respuestas || 0)
-          ? Object.assign({}, t, { respuestas: r.fila.respuestas, ultima_respuesta_at: r.fila.ultima_respuesta_at }) : t;
+        var vista = r && r.fila;
+        if (!vista) return t;
+        var fila = Object.assign({}, t);
+        if (esAnterior(t.updated_at, vista.updated_at)) {
+          fila.estado = vista.estado;
+          fila.updated_at = vista.updated_at;
+          fila.cerrada_at = vista.cerrada_at;
+        }
+        // Contador y fecha pueden llegar atrasados cada uno por su lado.
+        fila.respuestas = Math.max(t.respuestas || 0, vista.respuestas);
+        if (vista.ultima_respuesta_at && !(Date.parse(t.ultima_respuesta_at) > Date.parse(vista.ultima_respuesta_at))) {
+          fila.ultima_respuesta_at = vista.ultima_respuesta_at;
+        }
+        return fila;
       });
     },
 
@@ -592,7 +623,7 @@
       if (d && d.ticket_id && d.updated_at) {
         // Mismo criterio que el servidor: los mensajes propios no son respuestas.
         var ajenas = (d.respuestas || []).filter(function (r) { return r.autor !== 'usuario'; });
-        anotarReciente(d.ticket_id, { fila: {
+        anotarReciente(d.ticket_id, { detalle: Object.assign({}, d, { respuestas: d.respuestas || [] }), fila: {
           estado: d.estado,
           updated_at: d.updated_at,
           cerrada_at: d.cerrada_at || null,
@@ -698,7 +729,8 @@
     },
 
     estadoAvisado: function (ticketId) {
-      return this._estadosAvisados()[ticketId] || null;
+      var marca = this._estadosAvisados()[ticketId];
+      return (marca && marca.estado) || marca || null;
     },
 
     limpiarEstadoAvisado: function (ticketId) {
@@ -710,11 +742,12 @@
       } catch (e) {}
     },
 
-    marcarEstadoAvisado: function (ticketId, estado) {
+    /** `desde` fecha la observación, para distinguir un regreso real de una lectura atrasada. */
+    marcarEstadoAvisado: function (ticketId, estado, desde) {
       if (!ticketId || !estado) return;
       try {
         var mapa = this._estadosAvisados();
-        mapa[ticketId] = estado;
+        mapa[ticketId] = desde ? { estado: estado, desde: desde } : estado;
         localStorage.setItem(CLAVE_ESTADOS_AVISADOS, JSON.stringify(mapa));
       } catch (e) {}
     },
@@ -747,7 +780,15 @@
           self.marcarEstadoVisto(i.ticket_id, i.estado);
           return;
         }
-        if (visto === i.estado) return;
+        if (visto === i.estado) {
+          // Ha vuelto al estado que el usuario ya conocía: el próximo cambio es un
+          // ciclo nuevo y debe avisarse, salvo que esta fila sea anterior al aviso.
+          var marca = self._estadosAvisados()[i.ticket_id];
+          if (marca && !(marca.desde && i.updated_at && !esAnterior(marca.desde, i.updated_at))) {
+            self.limpiarEstadoAvisado(i.ticket_id);
+          }
+          return;
+        }
         var texto = avisables[i.estado];
         if (!texto) {
           // Las transiciones silenciosas no deben convertirse en avisos atrasados.
@@ -755,7 +796,7 @@
           return;
         }
         if (self.estadoAvisado(i.ticket_id) !== i.estado) {
-          self.marcarEstadoAvisado(i.ticket_id, i.estado);
+          self.marcarEstadoAvisado(i.ticket_id, i.estado, i.updated_at);
           if (window.App && window.App.toast) window.App.toast(texto, 'info');
         }
       });

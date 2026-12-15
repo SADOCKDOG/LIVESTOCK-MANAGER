@@ -54,6 +54,8 @@ final class QaAccessFlow {
     private String accessToken;
     private long accessExpiresAt;
     private String supportToken;
+    // Cambia con cada sesión de Soporte; una respuesta de otra revisión ya no vale.
+    private long supportRevision;
     private boolean supportSession;
     private String licenseJson;
 
@@ -133,7 +135,7 @@ final class QaAccessFlow {
         generation++;
         transaction = null;
         accessToken = null; accessExpiresAt = 0;
-        supportToken = null; supportSession = false; licenseJson = null;
+        supportToken = null; supportSession = false; licenseJson = null; supportRevision++;
     }
     synchronized boolean cancelAbandonedBrowser() {
         expireIfNeeded();
@@ -148,15 +150,17 @@ final class QaAccessFlow {
 
     synchronized String accessToken() { return accessToken != null && clock.now() < accessExpiresAt ? accessToken : null; }
     synchronized String accessState() { return accessToken() == null ? (accessToken == null ? "ausente" : "caducada") : "activa"; }
-    synchronized void setSupportSessionForTest(String token, String license) { supportToken = token; supportSession = token != null; licenseJson = license; }
+    synchronized void setSupportSessionForTest(String token, String license) { supportRevision++; supportToken = token; supportSession = token != null; licenseJson = license; }
     /** La licencia queda sin publicar hasta que /auth/me la confirme. */
     synchronized void provisionSupportToken(String token) {
         if (token == null || token.isEmpty()) return;
+        supportRevision++;
         supportToken = token; supportSession = true; licenseJson = null;
     }
+    synchronized long supportRevision() { return supportRevision; }
     synchronized String supportToken() { return supportToken; }
     synchronized boolean hasSupportSession() { return supportSession && supportToken != null; }
-    synchronized void updateSupportState(boolean active, String license) { supportSession = active; licenseJson = license; if (!active) supportToken = null; }
+    synchronized void updateSupportState(boolean active, String license) { supportSession = active; licenseJson = license; if (!active) { supportToken = null; supportRevision++; } }
     synchronized String licenseJson() { return licenseJson; }
 
     static String resourceMetadataFromChallenge(String challenge) {

@@ -35,6 +35,7 @@ function crearSupportAPI(sesion, respuestaServidor) {
 
   return {
     api: window.SupportAPI,
+    window,
     sesionGuardada: () => JSON.parse(almacenamiento.get('livestock_support_session')),
   };
 }
@@ -216,6 +217,13 @@ test('marcarEstadoVisto consume y libera la deduplicación del estado avisado', 
 
 // --- Lecturas atrasadas del servidor ---------------------------------------
 
+function crearConAvisos() {
+  const { api, window } = crearSupportAPI({ token: 'sintetico' }, null);
+  const avisos = [];
+  window.App = { toast: (texto) => avisos.push(texto) };
+  return { api, avisos };
+}
+
 function crearConServidor(responder) {
   const { api } = crearSupportAPI({ token: 'sintetico' }, null);
   api._peticion = async (ruta, opciones) => structuredClone(responder(ruta, opciones || {}));
@@ -276,4 +284,55 @@ test('el contador de respuestas no baja aunque la fila traiga un estado más nue
   await api.detalleIncidencia('t1');
   const [t] = await api.listarIncidencias();
   assert.deepEqual([t.estado, t.respuestas, t.ultima_respuesta_at], ['resuelta', 2, T1]);
+});
+
+test('una lectura atrasada no pierde respuestas ni hace retroceder el estado ya visto', async () => {
+  const reciente = { ...FICHA, estado: 'curso', updated_at: T2, respuestas: [...FICHA.respuestas, { autor: 'equipo', texto: 'Voy', fecha: T2 }] };
+  let servidor = reciente;
+  const fila = { ticket_id: 't1', estado: 'analizada', updated_at: T0, respuestas: 1, ultima_respuesta_at: T0 };
+  const api = crearConServidor((ruta) => ruta === '/tickets' ? { tickets: [fila] } : servidor);
+  await api.detalleIncidencia('t1');
+  servidor = FICHA;
+  const d = await api.detalleIncidencia('t1');
+  assert.deepEqual([d.estado, d.updated_at, d.respuestas.length], ['curso', T2, 2]);
+  const [l] = await api.listarIncidencias();
+  assert.deepEqual([l.estado, l.respuestas, l.ultima_respuesta_at], ['curso', 2, T2]);
+  // Estado más nuevo con el hilo todavía atrasado: cada parte se concilia por su lado.
+  servidor = { ...FICHA, estado: 'resuelta', cerrada_at: T3, updated_at: T3 };
+  const r = await api.detalleIncidencia('t1');
+  assert.deepEqual([r.estado, r.cerrada_at, r.respuestas.length], ['resuelta', T3, 2]);
+});
+
+test('una respuesta sustituida por el servidor no se duplica', async () => {
+  let servidor = { ...FICHA, respuestas: [{ autor: 'ia', texto: 'Acuse provisional', fecha: T0 }] };
+  const api = crearConServidor(() => servidor);
+  await api.detalleIncidencia('t1');
+  servidor = { ...FICHA, updated_at: T1, respuestas: [{ autor: 'ia', texto: 'Análisis real', fecha: T1 }] };
+  assert.deepEqual([...(await api.detalleIncidencia('t1')).respuestas.map((x) => x.texto)], ['Análisis real']);
+});
+
+test('el contador y la fecha de la última respuesta se concilian por separado', async () => {
+  const detalle = { ...FICHA, updated_at: T1, respuestas: [...FICHA.respuestas, { autor: 'equipo', texto: 'a', fecha: T1 }] };
+  let fila = { ticket_id: 't1', estado: 'curso', updated_at: T3, respuestas: 1, ultima_respuesta_at: T3 };
+  const api = crearConServidor((ruta) => ruta === '/tickets' ? { tickets: [fila] } : detalle);
+  await api.detalleIncidencia('t1');
+  let [l] = await api.listarIncidencias();
+  assert.deepEqual([l.respuestas, l.ultima_respuesta_at], [2, T3], 'contador atrasado, fecha nueva');
+  fila = { ...fila, respuestas: 2, ultima_respuesta_at: T0 };
+  [l] = await api.listarIncidencias();
+  assert.deepEqual([l.respuestas, l.ultima_respuesta_at], [2, T1], 'mismo contador, fecha atrasada');
+});
+
+test('volver al estado visto abre un ciclo nuevo de aviso, salvo que sea una lectura atrasada', () => {
+  const { api, avisos } = crearConAvisos();
+  const ver = (estado, updated_at) => api.avisarCambiosDeEstado([{ ticket_id: 't1', estado, updated_at }]);
+  ver('analizada', T0);
+  ver('revision', T1);
+  ver('analizada', T0); // réplica anterior a lo ya avisado
+  ver('revision', T1);
+  assert.equal(avisos.length, 1);
+  ver('analizada', T2);
+  ver('revision', T3);
+  ver('revision', T3);
+  assert.equal(avisos.length, 2);
 });

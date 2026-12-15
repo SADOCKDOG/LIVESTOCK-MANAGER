@@ -62,7 +62,8 @@ public final class QaAccessRuntime {
 
     void loadProvisionedSession(java.io.File directory) {
         String token = QaSessionFile.consume(directory);
-        if (token != null) flow.provisionSupportToken(token);
+        // Mismo monitor que finishRequest: la sesión no cambia entre comprobarla y publicarla.
+        if (token != null) synchronized (this) { flow.provisionSupportToken(token); }
     }
 
     synchronized Outcome outcome() {
@@ -239,18 +240,20 @@ public final class QaAccessRuntime {
         }
         try { io.execute(() -> runRequest(generation, method, path, body, callback)); }
         catch (RejectedExecutionException e) {
-            finishRequest(generation, method, path, callback, null, QaSupportHttp.Error.NETWORK);
+            finishRequest(generation, flow.supportRevision(), method, path, callback, null, QaSupportHttp.Error.NETWORK);
         }
     }
 
     private void runRequest(long generation, String method, String path, JSONObject body, RequestCallback callback) {
         final String access;
         final String support;
+        final long revision;
         synchronized (this) {
             discardExpiredAttempt();
             if (!flow.isGenerationCurrent(generation)) { callback.result(null, QaSupportHttp.Error.CANCELLED); return; }
             access = flow.accessToken();
             support = flow.supportToken();
+            revision = flow.supportRevision();
         }
         QaSupportHttp.Result result = null;
         QaSupportHttp.Error error;
@@ -259,13 +262,13 @@ public final class QaAccessRuntime {
             error = result.error;
         } catch (QaSupportHttp.TransportException e) { error = e.error; }
         catch (RuntimeException e) { error = QaSupportHttp.Error.INVALID_RESPONSE; }
-        finishRequest(generation, method, path, callback, result, error);
+        finishRequest(generation, revision, method, path, callback, result, error);
     }
 
-    private synchronized void finishRequest(long generation, String method, String path, RequestCallback callback,
+    private synchronized void finishRequest(long generation, long revision, String method, String path, RequestCallback callback,
                                             QaSupportHttp.Result result, QaSupportHttp.Error error) {
         discardExpiredAttempt();
-        if (!flow.isGenerationCurrent(generation)) { callback.result(null, QaSupportHttp.Error.CANCELLED); return; }
+        if (!flow.isGenerationCurrent(generation) || flow.supportRevision() != revision) { callback.result(null, QaSupportHttp.Error.CANCELLED); return; }
         if (error == QaSupportHttp.Error.SUPPORT_SESSION) {
             flow.updateSupportState(false, null);
         } else if (error == QaSupportHttp.Error.NONE && "/auth/me".equals(path) && "GET".equals(method) &&
