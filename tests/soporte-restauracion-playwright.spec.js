@@ -209,6 +209,7 @@ test.afterAll(async () => {
 });
 
 test.describe('Restauración local de Soporte con IA (fixtures cerrados)', () => {
+  test.describe.configure({ timeout: 60000 }); // El arranque y cierre del contexto cuentan en el presupuesto.
   for (const entrada of ['panel', 'ruta']) {
     test(`${entrada}: conserva ediciones al añadir paso y confirma severidad`, async () => {
       let payload;
@@ -494,6 +495,7 @@ function comprobarSinSalidaSoporte(requests) {
 
 const viewportQa = { width: 1280, height: 900 };
 test.describe('OAuth nativo QA: puente y host simulados', () => {
+  test.describe.configure({ timeout: 60000 }); // El arranque y cierre del contexto cuentan en el presupuesto.
   for (const entrada of ['panel', 'ruta']) {
     test(`${entrada}: abre con metadatos sin JWT y solo delega ruta, método y JSON`, async () => {
       const { context, page, requests } = await createPage(browser, viewportQa, { oauth: {} });
