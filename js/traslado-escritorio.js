@@ -96,7 +96,7 @@
 
     opciones.insertAdjacentHTML('afterbegin',
       '<button class="asistente-opcion" id="btn-trasladar">' +
-      '<div class="asistente-icono">' + window.Icons.importar() + '</div>' +
+      '<div class="asistente-icono">' + Icons.importar() + '</div>' +
       '<div class="asistente-info-opcion">' +
       '<div class="asistente-titulo">Traer mis datos de la versión anterior</div>' +
       '<div class="asistente-descripcion">Si ya usabas Livestock Manager en este ordenador, tus datos siguen guardados. Recupéralos en tres pasos</div>' +
