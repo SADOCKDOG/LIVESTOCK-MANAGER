@@ -107,15 +107,15 @@
       '<p class="text-gray mb-15">La versión anterior guardaba tus datos en Microsoft Edge. No se han borrado: hay que traerlos una sola vez.</p>' +
       '<ol class="mb-15" style="padding-left:20px;line-height:1.6">' +
       '<li class="mb-15"><strong>Abre la versión anterior.</strong> Se abrirá Microsoft Edge.<br>' +
-      '<button type="button" class="btn btn-sm btn-secondary btn--inline mt-5" id="btn-traslado-abrir">Abrir la versión anterior</button></li>' +
+      '<button type="button" class="btn-carga mt-5" id="btn-traslado-abrir">Abrir la versión anterior</button></li>' +
       '<li class="mb-15"><strong>Descarga la copia.</strong> En esa ventana, pulsa «Descargar copia». El archivo quedará en tu carpeta Descargas.</li>' +
       '<li><strong>Elige aquí ese archivo.</strong> Se llama «livestock_backup» seguido de la fecha.<br>' +
       '<input type="file" id="traslado-archivo" accept=".json" class="d-none">' +
-      '<button type="button" class="btn btn-sm btn-secondary btn--inline mt-5" id="btn-traslado-elegir">Elegir la copia</button></li>' +
+      '<button type="button" class="btn-carga mt-5" id="btn-traslado-elegir">Elegir la copia</button></li>' +
       '</ol>' +
       '<p id="traslado-estado" role="status" class="mb-15"></p>' +
       '<div class="asistente-botones">' +
-      '<button type="button" class="btn btn-sm btn-primary" id="btn-traslado-traer" disabled>Traer estos datos</button>' +
+      '<button type="button" class="btn-carga" id="btn-traslado-traer" disabled>Traer estos datos</button>' +
       '<button type="button" class="btn btn-sm btn-secondary" id="btn-traslado-volver">Volver</button>' +
       '</div></div>');
 
@@ -202,10 +202,11 @@
     var dialogo = document.createElement('dialog');
     dialogo.id = id;
     dialogo.setAttribute('aria-labelledby', id + '-titulo');
-    dialogo.style.cssText = 'max-width:min(480px,92vw);padding:24px;border-radius:16px;border:1px solid var(--border,#444);background:var(--card-bg,#1e1e1e);color:var(--text,#fff)';
-    dialogo.innerHTML = '<h2 id="' + id + '-titulo" style="margin:0 0 12px">' + escapar(titulo) + '</h2>' +
-      cuerpo.map(function (p) { return '<p style="line-height:1.5;margin:0 0 12px">' + escapar(p) + '</p>'; }).join('') +
-      '<p role="status" style="margin:0 0 12px"></p><div style="display:flex;flex-wrap:wrap;gap:10px"></div>';
+    // Colores fijos: la piel neón y la ERP dan valores opuestos a las mismas variables.
+    dialogo.style.cssText = 'max-width:min(480px,92vw);padding:24px;border-radius:16px;border:1px solid #666;background:#1e1e1e;color:#f5f5f5';
+    dialogo.innerHTML = '<h2 id="' + id + '-titulo" style="margin:0 0 12px;color:#fff;font-size:1.35rem">' + escapar(titulo) + '</h2>' +
+      cuerpo.map(function (p) { return '<p style="line-height:1.5;margin:0 0 12px;color:#f5f5f5">' + escapar(p) + '</p>'; }).join('') +
+      '<p role="status" style="margin:0 0 12px;color:#ffd54a"></p><div style="display:flex;flex-wrap:wrap;gap:10px"></div>';
     var zona = dialogo.lastElementChild;
     botones.forEach(function (b) {
       var boton = document.createElement('button');
