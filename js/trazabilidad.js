@@ -357,7 +357,8 @@ const MotorTrazabilidad = {
         for (const v of valor) lista.push(await codificar(v));
         return lista;
       }
-      if (valor && typeof valor === "object" && !(valor instanceof Date)) {
+      // Las fechas saben convertirse solas (toJSON), como siempre.
+      if (valor && typeof valor === "object" && typeof valor.toJSON !== "function") {
         const copia = {};
         for (const clave of Object.keys(valor)) copia[clave] = await codificar(valor[clave]);
         return copia;
