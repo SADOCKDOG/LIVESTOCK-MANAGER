@@ -1084,6 +1084,8 @@ const App = {
       '/hibrido': '/explotacion',
       '/rebanos': '/ganaderia?tab=rebanos',
       '/animales': '/ganaderia?tab=animales',
+      '/patrimonio': '/ganaderia?tab=patrimonio',
+      '/sanidad': '/ganaderia?tab=sanidad',
       '/compradores': '/comercializacion?tab=compradores',
       '/contratos': '/comercializacion?tab=contratos',
       '/transportistas': '/comercializacion?tab=transportistas'
@@ -2044,7 +2046,7 @@ const App = {
     informes: ['js/views/informes-analytics.js', 'js/views/informes-view.js', 'js/views/informes-data.js', 'js/views/informes-export.js'],
     cuaderno: ['js/views/cuaderno-view.js'],
     documentos: ['js/views/documentos-view.js'],
-    manuales: ['js/views/manuales-view.js'],
+    manuales: ['js/services/manual-pdf.js', 'js/views/manuales-view.js'],
     trazabilidad: ['js/views/trazabilidad-view.js'],
     'albaranes-ventas': ['js/views/albaranes-ventas-view.js'],
     sistema: ['js/views/config-sistema-view.js'],
@@ -2073,10 +2075,12 @@ const App = {
   async _ensureViewGroup(groupName) {
     const files = App._viewGroups[groupName];
     if (!files) return true;
+    // El mismo token que index.html: escrito a mano se quedaba atrás y se servía la copia cacheada.
+    const version = document.querySelector('script[src*="js/app.js?v="]')?.getAttribute('src').match(/\?v=.*$/)?.[0] || '';
     if (!App._viewGroupLoadPromises[groupName]) {
       App._viewGroupLoadPromises[groupName] = Promise.all(files.map(src => new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        s.src = src + '?v=6.91';  // mismo token que index.html, si no el navegador sirve la copia cacheada
+        s.src = src + version;
         s.async = false;
         s.onload = resolve;
         s.onerror = reject;
@@ -2095,12 +2099,12 @@ const App = {
 
   /** Punto único de entrada desde route(): asegura el grupo de la ruta actual antes de despachar. */
   async _ensureRouteScripts(path) {
-    const group = App._routeGroups[path];
-    if (!group) return true;
-    // Se DEVUELVE el resultado: antes se ignoraba, route() seguia como si el grupo
-    // hubiera cargado, el metodo de la vista no existia y el loader "Cargando..."
-    // se quedaba en pantalla para siempre, sin error ni aviso.
-    return await App._ensureViewGroup(group);
+    // Se DEVUELVE el resultado: si se ignora, route() sigue como si el grupo hubiera
+    // cargado y el loader "Cargando..." se queda en pantalla para siempre, sin aviso.
+    for (const grupo of [].concat(App._routeGroups[path] || [])) {
+      if (!(await App._ensureViewGroup(grupo))) return false;
+    }
+    return true;
   },
 
   async _escanearCrotal(inputId) {
@@ -2848,6 +2852,10 @@ const App = {
       // Se pasan los params: el sub-módulo de Láctea (?sub=) y la categoría de
       // Finanzas (?cat=) los lee la vista en render(options). Sin esto cada
       // entrada de submenú pintaba siempre el sub-tab por defecto.
+      // Enlace directo a un trámite: /explotacion?tab=tramites&sub=censo.
+      if (tab === 'tramites' && params?.get) {
+        ExplotacionView._aplicarTramiteSubDesdeRuta(params.get('sub'));
+      }
       await ExplotacionView.render(params);
     }
   },
@@ -3188,13 +3196,14 @@ const App = {
             await AuditService.record({
               fincaId: 'global',
               actor_type: 'user',
+              actor_id: 'usuario',
               action: 'EXPORT',
+              tipo_entidad: 'copia_seguridad',
+              entidad_id: fileName,
+              motivo_tarea: 'export_backup',
               resultado: 'SUCCESS',
-              tipo_entidad: 'backup',
-              entidad_id: 'backup_json',
-              motivo_tarea: 'exportacion_backup',
-              descripcion: `Copia de seguridad exportada y compartida (${totalRegistros} registros)`
-            }).catch(() => {});
+              descripcion: `Copia de seguridad exportada correctamente (${totalRegistros} registros)`
+            }).catch(e => console.warn('[Backup] Error registrando auditoría:', e));
           }
           return true;
         }
@@ -3217,13 +3226,14 @@ const App = {
         await AuditService.record({
           fincaId: 'global',
           actor_type: 'user',
+          actor_id: 'usuario',
           action: 'EXPORT',
+          tipo_entidad: 'copia_seguridad',
+          entidad_id: `livestock_backup_${new Date().toISOString().split("T")[0]}.json`,
+          motivo_tarea: 'export_backup',
           resultado: 'SUCCESS',
-          tipo_entidad: 'backup',
-          entidad_id: 'backup_json',
-          motivo_tarea: 'exportacion_backup',
-          descripcion: `Copia de seguridad exportada y descargada (${totalRegistros} registros)`
-        }).catch(() => {});
+          descripcion: `Copia de seguridad exportada correctamente (${totalRegistros} registros)`
+        }).catch(e => console.warn('[Backup] Error registrando auditoría:', e));
       }
       return true;
     } catch (error) {
@@ -3231,13 +3241,14 @@ const App = {
         AuditService.record({
           fincaId: 'global',
           actor_type: 'user',
+          actor_id: 'usuario',
           action: 'EXPORT',
+          tipo_entidad: 'copia_seguridad',
+          entidad_id: 'export_failed',
+          motivo_tarea: 'export_backup',
           resultado: 'FAILED',
-          tipo_entidad: 'backup',
-          entidad_id: 'backup_json',
-          motivo_tarea: 'fallo_exportacion_backup',
-          descripcion: 'Fallo al generar copia de seguridad'
-        }).catch(() => {});
+          descripcion: `Fallo en exportación de copia de seguridad: ${error.message}`
+        }).catch(function () {});
       }
       App.toastError("Error al exportar: " + error.message);
       return false;
@@ -3260,23 +3271,20 @@ const App = {
           e.target.result
         );
         App.toast(`Backup restaurado (${res.fincas.length} finca${res.fincas.length > 1 ? 's' : ''})`, 'success');
-
-        // AUDITORÍA POST-RESTAURACIÓN: Registrar DESPUÉS de que la base ha sido restaurada.
-        // Esto garantiza que el evento de auditoría de importación se añade al registro_eventos recién restaurado
-        // y NO es sobrescrito ni borrado durante la importación.
+        // Se registra DESPUÉS de restaurar: antes, la propia importación borraría el evento.
         if (window.AuditService && typeof AuditService.record === 'function') {
           await AuditService.record({
             fincaId: 'global',
             actor_type: 'user',
-            action: 'IMPORT',
+            actor_id: 'usuario',
+            action: 'RESTORE',
+            tipo_entidad: 'copia_seguridad',
+            entidad_id: file.name,
+            motivo_tarea: 'import_backup',
             resultado: 'SUCCESS',
-            tipo_entidad: 'backup',
-            entidad_id: 'backup_json',
-            motivo_tarea: 'importacion_backup',
-            descripcion: `Copia de seguridad restaurada (${res.fincas ? res.fincas.length : 0} fincas)`
-          }).catch(() => {});
+            descripcion: `Copia de seguridad restaurada correctamente: ${file.name}`
+          }).catch(e => console.warn('[Backup] Error registrando auditoría:', e));
         }
-
         if (res.multiplesFincas) {
           await Confirm.alert("Restauración Completada", "Base de datos restaurada. Detectadas múltiples fincas.");
         } else {
@@ -3288,13 +3296,14 @@ const App = {
           AuditService.record({
             fincaId: 'global',
             actor_type: 'user',
-            action: 'IMPORT',
+            actor_id: 'usuario',
+            action: 'RESTORE',
+            tipo_entidad: 'copia_seguridad',
+            entidad_id: file ? file.name : 'import_failed',
+            motivo_tarea: 'import_backup',
             resultado: 'FAILED',
-            tipo_entidad: 'backup',
-            entidad_id: 'backup_json',
-            motivo_tarea: 'fallo_importacion_backup',
-            descripcion: 'Fallo al restaurar copia de seguridad'
-          }).catch(() => {});
+            descripcion: `Fallo en restauración de copia de seguridad: ${error.message}`
+          }).catch(function () {});
         }
         App.toastError(error.message);
       }
