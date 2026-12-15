@@ -3102,10 +3102,11 @@ const App = {
     this.renderAjustes();
   },
 
+  /** Devuelve true solo si la copia se ha entregado al usuario. */
   async exportBackup() {
     if (window.PremiumManager && window.PremiumManager.isFree()) {
       App.toastError("La exportación de copias de seguridad solo está disponible en la versión Premium");
-      return;
+      return false;
     }
     try {
       App.toast("Generando copia de seguridad...");
@@ -3195,7 +3196,7 @@ const App = {
               descripcion: `Copia de seguridad exportada y compartida (${totalRegistros} registros)`
             }).catch(() => {});
           }
-          return;
+          return true;
         }
       } catch (capErr) {
         console.warn("[Backup] Capacitor falló:", capErr?.message || capErr);
@@ -3224,6 +3225,7 @@ const App = {
           descripcion: `Copia de seguridad exportada y descargada (${totalRegistros} registros)`
         }).catch(() => {});
       }
+      return true;
     } catch (error) {
       if (window.AuditService && typeof AuditService.record === 'function') {
         AuditService.record({
@@ -3238,6 +3240,7 @@ const App = {
         }).catch(() => {});
       }
       App.toastError("Error al exportar: " + error.message);
+      return false;
     }
   },
 

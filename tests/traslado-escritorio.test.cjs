@@ -18,7 +18,8 @@ function cargarTrazabilidad() {
 function cargarTraslado(extra = {}) {
   const window = { ...extra };
   vm.runInNewContext(leer('traslado-escritorio.js'), {
-    window, location: { origin: 'http://tauri.localhost', pathname: '/', search: '' }, localStorage: {}, console, setTimeout,
+    window, location: { origin: 'http://tauri.localhost', pathname: '/', search: '' },
+    localStorage: extra.almacen || {}, console, setTimeout,
   });
   return window.TrasladoEscritorio;
 }
@@ -61,4 +62,30 @@ test('detecta los almacenes que no han llegado completos', async () => {
   } });
   const datos = { _meta: {}, fincas: [{}], animales: [{}, {}], croquis_parcelas: [{ blob: {} }], futuro: [{}], futuro_vacio: [] };
   assert.deepEqual([...await faltantes(datos)], ['animales', 'futuro']);
+});
+
+test('una copia con almacenes desconocidos se rechaza antes de escribir', () => {
+  const { incompatibles } = cargarTraslado({ db: { objectStoreNames: { contains: (n) => n === 'fincas' } } });
+  assert.deepEqual([...incompatibles({ _meta: {}, fincas: [{}], futuro: [{}], futuro_vacio: [] })], ['futuro']);
+  assert.deepEqual([...incompatibles({ _meta: {}, fincas: [{}] })], []);
+});
+
+test('solo se da por hecha la copia que realmente se ha generado', async () => {
+  for (const [resultado, anotada] of [[true, true], [false, false], [undefined, false]]) {
+    const guardado = {};
+    const { descargarCopia } = cargarTraslado({
+      App: { exportBackup: async () => resultado }, almacen: { setItem: (k, v) => { guardado[k] = v; } },
+    });
+    if (anotada) await descargarCopia(); else await assert.rejects(descargarCopia, /no generada/);
+    assert.equal('lm_ultima_copia' in guardado, anotada);
+  }
+});
+
+test('exportBackup informa de si la copia se entregó', () => {
+  const app = leer('app.js');
+  const inicio = app.indexOf('async exportBackup() {');
+  const cuerpo = app.slice(inicio, app.indexOf('async importBackup', inicio));
+  assert.doesNotMatch(cuerpo, /^\s*return;/m, 'ninguna salida sin resultado');
+  assert.equal(cuerpo.match(/return true;/g).length, 2);
+  assert.equal(cuerpo.match(/return false;/g).length, 2);
 });
