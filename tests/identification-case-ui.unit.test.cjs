@@ -165,3 +165,16 @@ test('la ficha no pide datos de la excepción equina hasta seleccionar el caso',
 
   assert.equal(view._testElements['a-equino-caso-contexto-wrap'].style.display, 'none');
 });
+
+test('la ayuda del chip opcional distingue el formato equino local del ISO completo', () => {
+  for (const [especieId, tipoIdentificadorId, formato, longitud] of [
+    [3, 2, 'ovino_caprino_eid', /23 DÍGITOS/],
+    [2, 16, 'porcino_marca_explotacion', /23 DÍGITOS/],
+    [5, 3, 'equino_microchip', /15.*23 DÍGITOS/],
+  ]) {
+    const view = createView({ association: { especieId, tipoIdentificadorId, formato } });
+    view._actualizarAyudaCrotal();
+    assert.equal(view._testElements['a-rfid'].required, false);
+    assert.match(view._testElements['a-rfid-hint'].textContent, longitud);
+  }
+});
