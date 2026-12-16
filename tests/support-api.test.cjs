@@ -336,3 +336,14 @@ test('volver al estado visto abre un ciclo nuevo de aviso, salvo que sea una lec
   ver('revision', T3);
   assert.equal(avisos.length, 2);
 });
+
+test('una lectura atrasada en otro estado tampoco repite el aviso', () => {
+  const { api, avisos } = crearConAvisos();
+  const ver = (estado, updated_at) => api.avisarCambiosDeEstado([{ ticket_id: 't1', estado, updated_at }]);
+  ver('enviada', T0);
+  ver('resuelta', T2);
+  ver('analizada', T1); // réplica atrasada en un estado sin aviso
+  ver('resuelta', T2);
+  assert.equal(avisos.length, 1);
+  assert.equal(api.estadoVisto('t1'), 'enviada', 'la réplica no cuenta como estado visto');
+});
