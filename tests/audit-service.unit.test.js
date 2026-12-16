@@ -154,7 +154,8 @@ function loadRealAppInstance(customMocks = {}) {
   sandbox.window.Confirm = { alert: async () => {} };
   sandbox.window.Fincas = { setActiveId: async () => {} };
   sandbox.window.Trazabilidad = customMocks.Trazabilidad || {
-    importarBackupData: async () => ({ fincas: [{ id: 1 }], multiplesFincas: false })
+    importarBackupData: async () => ({ fincas: [{ id: 1 }], multiplesFincas: false }),
+    serializarBackup: async (datos) => JSON.stringify(datos)
   };
 
   vm.createContext(sandbox);
@@ -724,12 +725,12 @@ async function runTests() {
     assert.ok(toastSuccess && toastSuccess.includes('Backup descargado'));
     assert.strictEqual(mockDB._store.length, 1);
     const auditRec = mockDB._store[0];
-    assert.strictEqual(auditRec.tipo_entidad, 'backup');
+    assert.strictEqual(auditRec.tipo_entidad, 'copia_seguridad');
     assert.strictEqual(auditRec.action, 'EXPORT');
     assert.strictEqual(auditRec.resultado, 'SUCCESS');
-    assert.strictEqual(auditRec.motivo_tarea, 'exportacion_backup');
+    assert.strictEqual(auditRec.motivo_tarea, 'export_backup');
     assert.strictEqual(auditRec.fincaId, 'global');
-    assert.ok(auditRec.descripcion.includes('Copia de seguridad exportada y descargada'));
+    assert.ok(auditRec.descripcion.includes('Copia de seguridad exportada correctamente'));
     assert.strictEqual(auditRec.hash_integridad, AuditService.computeIntegrityHash(auditRec));
   });
 
@@ -750,10 +751,10 @@ async function runTests() {
     assert.ok(toastErrorMsg && toastErrorMsg.includes('Error al exportar'));
     assert.strictEqual(mockDB._store.length, 1);
     const auditRec = mockDB._store[0];
-    assert.strictEqual(auditRec.tipo_entidad, 'backup');
+    assert.strictEqual(auditRec.tipo_entidad, 'copia_seguridad');
     assert.strictEqual(auditRec.action, 'EXPORT');
     assert.strictEqual(auditRec.resultado, 'FAILED');
-    assert.strictEqual(auditRec.motivo_tarea, 'fallo_exportacion_backup');
+    assert.strictEqual(auditRec.motivo_tarea, 'export_backup');
   });
 
   await test('Flujo real App.importBackup() exitoso restaura datos y preserva registro de auditoría POST-restauración', async () => {
@@ -790,15 +791,15 @@ async function runTests() {
     assert.ok(toastSuccess && toastSuccess.includes('Backup restaurado'));
     // Debe haber 2 registros: el importado del fichero + el registro de auditoría añadido POST-restauración
     assert.strictEqual(mockDB._store.length, 2);
-    const auditImport = mockDB._store.find(r => r.action === 'IMPORT');
+    const auditImport = mockDB._store.find(r => r.action === 'RESTORE');
     assert.ok(auditImport, 'El registro de auditoría de importación debe existir');
     assert.strictEqual(auditImport.resultado, 'SUCCESS');
-    assert.strictEqual(auditImport.motivo_tarea, 'importacion_backup');
+    assert.strictEqual(auditImport.motivo_tarea, 'import_backup');
     assert.strictEqual(auditImport.fincaId, 'global');
 
     // Comprobar que list() lo muestra como el evento más reciente
     const listado = await AuditService.list({ fincaId: 1, limit: 10 });
-    assert.strictEqual(listado[0].motivo_tarea, 'importacion_backup');
+    assert.strictEqual(listado[0].motivo_tarea, 'import_backup');
   });
 
   await test('Flujo real App.importBackup() con fallo registra evento FAILED de auditoría', async () => {
@@ -826,9 +827,9 @@ async function runTests() {
     assert.ok(toastErrorMsg && toastErrorMsg.includes('Estructura de JSON inválida'), 'Debe notificar el error de restauración');
     assert.strictEqual(mockDB._store.length, 1);
     const auditFallo = mockDB._store[0];
-    assert.strictEqual(auditFallo.action, 'IMPORT');
+    assert.strictEqual(auditFallo.action, 'RESTORE');
     assert.strictEqual(auditFallo.resultado, 'FAILED');
-    assert.strictEqual(auditFallo.motivo_tarea, 'fallo_importacion_backup');
+    assert.strictEqual(auditFallo.motivo_tarea, 'import_backup');
   });
 
   // Grupo 10: Pruebas de Ruta Real desde Operaciones de Dominio (Altas, Modificaciones, Pesajes y Movimientos)
