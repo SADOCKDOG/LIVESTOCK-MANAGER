@@ -15,7 +15,7 @@
   </header>
 
 <div class="wrap"><section class="seccion"><h2 class="modulo">1. Acceso desde la Ficha Animal</h2>
- <p class="intro-mod">El control reproductivo se realiza de forma individual para garantizar la trazabilidad madre-cría.</p>
+ <p class="intro-mod">El acceso al registro reproductivo está en la ficha de un animal, mediante la acción «Gestión Repro.». La vista y los controles descritos aquí se han cotejado con el código, no mediante una comprobación visual en Android y Tauri.</p>
  
     <div class="workflow-stepper">
       <div class="workflow-step">
@@ -38,7 +38,7 @@
     </div>
     
  <ol class="pasos"><li><strong>Selecciona una Hembra</strong>: Busca al animal en el listado de <span class="ruta">Ganadería → Animales</span>.</li>
- <li><strong>Historial Vivo</strong>: Pulsa sobre ella para ver su ficha y desliza hasta el botón de gestión.</li></ol></section>
+ <li><strong>Ficha</strong>: Abre la ficha del animal y usa la acción «Gestión Repro.».</li></ol></section>
 
  <section class="seccion"><h2 class="modulo">2. El Wizard de Reproducción</h2>
  <p class="intro-mod">Registra cada hito del ciclo biológico con un clic.</p>
@@ -63,8 +63,8 @@
       </div>
     </div>
     
- <ol class="pasos"><li><strong>Evento</strong>: Selecciona entre Celo, IA, Monta, Diagnóstico, Parto o Aborto.</li>
- <li><strong>Parto Inteligente</strong>: Si seleccionas "Parto", la app te pedirá el crotal de la cría y la vinculará automáticamente como madre.</li>
- <li><strong>Cierre de Ciclo</strong>: Registra el "Secado" para preparar a la hembra para la siguiente lactación.</li></ol></section>
+  <ol class="pasos"><li><strong>Evento</strong>: El selector incluye Celo, Inseminación Artificial, Monta Natural, Diagnóstico de Gestación, Parto, Aborto, Destete y Secado.</li>
+  <li><strong>Registro</strong>: Los campos que aparecen dependen del tipo de evento. El código contempla la creación de registros de cría al guardar un parto, pero no se debe interpretar como sustituto de una verificación del flujo completo en la interfaz.</li>
+  <li><strong>Secado</strong>: Es uno de los tipos de evento disponibles; no se presenta en el código como un paso obligatorio de cierre para todos los ciclos.</li></ol></section>
 
  <div class="pie-manual">Livestock Manager Premium · v4.8.7 · Guía del Usuario Oficial</div></div></body></html>

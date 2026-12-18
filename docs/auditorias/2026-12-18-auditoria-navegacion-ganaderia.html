@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditoría de navegación · Ganadería, animales y sanidad</title>
+  <link rel="stylesheet" href="../../manual/estilo-manuales.css">
+</head>
+<body>
+  <header class="portada">
+    <h1>Ganadería, animales, sanidad y reproducción</h1>
+    <p class="sub">Mapa de navegación contrastado con el código del Maestro</p>
+    <div class="badge">Referencia funcional común a Android y Piel de ERP (Tauri)</div>
+  </header>
+  <main class="wrap">
+    <section class="seccion">
+      <h2 class="modulo">Alcance y criterio</h2>
+      <p>Este complemento documenta rutas y accesos comprobados en <code>index.html</code> y <code>js/</code>. La funcionalidad descrita es común a Maestro Android y Piel de ERP (Tauri); no se atribuyen diferencias funcionales a las plataformas. La apariencia y las integraciones nativas no se compararon visualmente en esta auditoría.</p>
+      <p><strong>Entrada principal:</strong> el menú principal ofrece Animales (<code>#/animales</code>), Rebaños (<code>#/rebanos</code>) y Ganadería (<code>#/ganaderia</code>). Ganadería muestra la vista GeGan y admite seleccionar un submódulo con <code>?tab=</code>; los accesos directos de Animales/Rebaños también terminan representados en la vista Ganadería.</p>
+    </section>
+    <section class="seccion">
+      <h2 class="modulo">Mapa verificado</h2>
+      <ul class="pasos">
+        <li><strong>Animales — <code>#/animales</code>:</strong> listado con búsqueda y filtros de especie, sexo y estado; abrir registro/ficha permite alta o edición. En la ficha se encuentran los datos identificativos, de origen, ubicación y estado, además de historial reproductivo, eventos sanitarios y accesos contextuales cuando están disponibles. La tarjeta/ficha incluye «Reproducción», que abre el formulario de evento para ese animal.</li>
+        <li><strong>Rebaños — <code>#/rebanos</code>:</strong> listado y fichas de lote; la ruta de detalle documentada en el código es <code>#/rebano?id={id}</code>. El controlador de rutas despacha ambas entradas a la vista de Ganadería.</li>
+        <li><strong>Ganadería / GeGan — <code>#/ganaderia</code>:</strong> vista con carrusel/selector de submódulos. Zonas y Sanidad son accesos dentro de este conjunto. El parámetro que usa el controlador para preseleccionar es <code>?tab=</code>; no dar por hecho que <code>?sub=</code> es la forma canónica.</li>
+        <li><strong>Sanidad desde Ganadería:</strong> usar la pestaña Sanidad de GeGan. Las rutas directas <code>#/saneamientos</code> y <code>#/botiquin</code> existen y redirigen a vistas concretas; no deben confundirse con pestañas que el manual enumera sin verificar.</li>
+        <li><strong>Reproducción:</strong> no se ha verificado un módulo independiente con ruta propia. El flujo comprobado se inicia desde la ficha de un animal mediante «Reproducción» y permite registrar un evento; el historial del animal se presenta en esa ficha.</li>
+      </ul>
+    </section>
+    <section class="seccion">
+      <h2 class="modulo">Hallazgos y correcciones de criterio</h2>
+      <ul class="pasos">
+        <li>El manual de animales declara «Hub Ganadería en la barra inferior», pero el punto de entrada visible es el menú de navegación principal; conviene sustituir «barra inferior» por «menú principal» y explicar que el acceso directo puede llevar al submódulo.</li>
+        <li>Se detectó y corrigió en el manual de sanidad la ruta antigua <code>#/ganaderia?sub=sanidad</code>; ahora se documenta <code>#/ganaderia?tab=sanidad</code>, que es el parámetro leído por <code>js/app.js</code>.</li>
+        <li>Las listas de tratamientos, vacunaciones, botiquín, fitosanitarios y saneamientos requieren cotejo individual de controles y acciones con sus vistas antes de tratarlas como pestañas reales de <code>SanidadView</code>. Los nombres de una guía o captura no bastan para asegurar que la vista actual los presenta como tabs internos.</li>
+        <li>El manual combinado menciona múltiples requisitos normativos, campos obligatorios, cifras y bloqueos comerciales. No deben presentarse como hechos actuales sin confirmar cada uno en la implementación vigente; en esta revisión se verificaron las rutas y el acceso contextual a reproducción, no todas esas reglas de negocio.</li>
+        <li>El dashboard y el manual de animales duplican contenidos de Ganadería, pero no constituyen un inventario exhaustivo de cada pantalla y acción. Faltan, como mínimo, una descripción sistemática de estados vacíos, filtros efectivos, formularios, detalle, validaciones y permisos/condiciones de visibilidad.</li>
+      </ul>
+    </section>
+    <section class="seccion">
+      <h2 class="modulo">Fuentes y límites</h2>
+      <p>Comprobaciones realizadas en <code>index.html</code>, <code>js/app.js</code>, <code>js/erp-shell.js</code>, <code>js/views/ganaderia-view.js</code>, <code>js/views/animales-view.js</code>, <code>js/views/rebanos-view.js</code>, <code>js/views/sanidad-view.js</code> y <code>js/reproduccion.js</code>. Rutas relevantes: tabla de rutas y manejadores de navegación en <code>js/app.js</code>; selectores de pestaña en <code>js/erp-shell.js</code>; formulario e historial reproductivo en <code>js/views/animales-view.js</code> y <code>js/app.js</code>.</p>
+      <p>Queda pendiente cotejar línea por línea los controles, tabs efectivos y acciones de cada formulario sanitario, además de verificar en la ejecución las etiquetas visibles y la equivalencia visual entre Android y WebView2/Tauri. La revisión del código no acredita por sí sola el estado de una compilación publicada.</p>
+    </section>
+    <section class="seccion">
+      <h2 class="modulo">Ampliación de auditoría · ExPro, Informes y CoMer</h2>
+      <p>Revisión estática adicional de los catálogos de navegación en <code>js/views/explotacion-view.js</code>, <code>js/views/informes-view.js</code> y <code>js/views/comercializacion-view.js</code>, y contraste con <code>manual/manual-explotacion-produccion.html</code> y <code>manual/manual-informes.html</code>. La lista confirma navegación declarada en código, no la prueba visual/funcional en dispositivos.</p>
+      <table>
+        <thead><tr><th>Área</th><th>Resultado contrastado</th><th>Estado documental / pendiente</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>ExPro, carrusel principal</td>
+            <td>El código declara siete claves: ExPro, Láctea, Silos, Fitosanitarios, Finanzas, Proveedores y Trámites. Láctea contiene cinco subpestañas; Trámites contiene Guías DIMOE, Censo Anual, Crotales, Traslados, Infolac y Archivo.</td>
+            <td>El manual ya enumera siete y seis respectivamente. Se cotejó además la pantalla principal: resumen de producción y margen, aviso 365 sujeto a configuración autonómica, alerta de silo solo bajo el 15 %, actividad filtrable limitada a 50 registros y botón de registro contextual. También se contrastó el wizard de ordeño con <code>js/views/wizards/wizard-ordeno.js</code>: son tres pasos; requiere fecha, tanque y producción total superior a cero; el balance proyectado se muestra cuando hay datos de stock/capacidad. Se etiquetaron sus capturas como históricas. La captura llamada <code>explotacion-carrusel-11tabs.png</code> también es histórica y no demuestra el carrusel actual; revisar/renovar capturas. No se verificaron todos los campos, validaciones ni estados de las otras pestañas y wizards.</td>
+          </tr>
+          <tr>
+            <td>ExPro, submódulo Láctea</td>
+            <td>El código declara Dashboard, Tanques, Control, Balance y Gráficos; las barras de ocupación de tanques son horizontales y el dashboard distingue alertas <code>DANGER</code> de <code>WARNING</code>. La consulta de umbrales visible en el dashboard recibe la especie.</td>
+            <td>Se corrigieron el tipo de indicador de ocupación, la afirmación no sustentada de umbrales por CCAA y la equivalencia entre alerta crítica y bloqueo operativo. Se documentó la diferencia de ubicación de navegación: botones horizontales móviles frente a entradas de menú en Tauri, según código. Las capturas de dashboard/tanques quedan históricas. Falta validar visualmente ambas pieles y revisar en detalle la correspondencia de todos los gráficos y formularios.</td>
+          </tr>
+          <tr>
+            <td>Informes, navegación</td>
+            <td>El catálogo actual tiene cinco categorías y 32 claves de pestaña: General (5), GeGan (6), ExPro (9), CoMer (6) y Libros (6).</td>
+            <td>Se corrigieron las contradicciones objetivas del manual: General queda en cinco pestañas, GeGan en seis y CoMer en seis, usando claves y etiquetas del catálogo. Las antiguas listas inventadas de contenido/KPIs/gráficos fueron sustituidas por el catálogo verificado. Las descripciones de reportes, valores, umbrales, exportaciones y datos demo que permanecen en apartados posteriores están expresamente pendientes de revisión y no deben tomarse como instrucciones vigentes.</td>
+          </tr>
+          <tr>
+            <td>CoMer, pantalla Comercialización</td>
+            <td>El código construye el carrusel desde las claves leche, carne, compradores, contratos y transportistas, filtradas por módulos permitidos para la explotación.</td>
+            <td>El manual de Informes mezcla reportes de CoMer con pantallas/acciones de venta y albaranes; no son pestañas del carrusel de Comercialización. En el manual de Comercialización se corrigieron títulos y descripciones del carrusel y se retiró la afirmación de colores por pestaña: el código actual aplica un acento neutro común. Los pasos de los wizards, detalles de KPI, campos y validaciones quedan marcados como históricos/no confirmados hasta su cotejo individual.</td>
+          </tr>
+          <tr>
+            <td>Herramientas y Soporte IA</td>
+            <td>Existen guías añadidas en esta fase. Soporte tiene rutas de formulario e historial diferenciadas en el enrutador. Las rutas de Ajustes, Agenda e Importar RFID son comunes, pero no comparten la misma ubicación de menú: Android expone Ajustes/Agenda en «Más» y RFID en el desplegable del encabezado; Tauri agrupa las tres bajo Herramientas.</td>
+            <td>Se aclaró esta diferencia de navegación en el manual. La documentación está redactada, pero esta auditoría no constituye una prueba de compras/licencias ni del flujo remoto del Worker. Quedan pendientes verificación en Maestro Android y en Tauri/WebView2, con estados de licencia y respuestas sintéticas.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Prioridad siguiente:</strong> revisar la exactitud de cada descripción de reporte y sus controles contra las funciones de renderizado; cotejar las condiciones de visibilidad de CoMer y renovar las capturas antiguas. Mantener el changelog histórico separado de las instrucciones operativas vigentes.</p>
+    </section>
+    <section class="seccion">
+      <h2 class="modulo">Resultados de la pasada paralela de manuales</h2>
+      <p>Revisión estática prioritaria realizada por dominios; no supone cotejo exhaustivo de cada afirmación ni comprobación visual en los clientes.</p>
+      <table>
+        <thead><tr><th>Dominio</th><th>Correcciones de mayor impacto</th><th>Pendiente explícito</th></tr></thead>
+        <tbody>
+          <tr><td>Operaciones animales</td><td>Se ajustaron formato/alta de identificación, accesos a pesadas y reproducción, controles visibles de Sanidad, alcance del ordeño y consulta de trazabilidad. Se marcaron capturas como históricas cuando no había validación visual.</td><td>Revisar contenido normativo y de saneamientos/fitosanitarios, detalle completo de wizards y las pantallas instaladas.</td></tr>
+          <tr><td>ExPro</td><td>Se corrigieron afirmaciones de los wizards lácteos, catálogo de movimientos Letra Q, calibración simulada de silos, consistencia de alertas y paridad asumida entre ExPro y Producción.</td><td>Revisar todos los campos y validaciones, gráficos, trámites externos y capturas vigentes.</td></tr>
+          <tr><td>Administración, documentos y soporte</td><td>Se separó el archivo DIMOE de la emisión de guías; se limitaron las afirmaciones del Cuaderno Digital, Zonas, Configuración y soporte a lo visible en el cliente.</td><td>Probar portal catastral e importaciones con casos reales controlados; revisar licencias y Worker por separado; validación visual pendiente.</td></tr>
+          <tr><td>Comercial</td><td>Se retiró la aplicación automática de precios de contratos no sustentada, y se aclaró que crear documentos localmente no acredita envío a SIGGAN/BADIGEX.</td><td>Completar filtros, botones, formularios, datos demo y referencias normativas de compradores, proveedores, transportistas y comercialización.</td></tr>
+        </tbody>
+      </table>
+      <p>La especificación y el plan por fases están en <a href="2026-12-18-spec-plan-actualizacion-manuales.md">2026-12-18-spec-plan-actualizacion-manuales.md</a>. Las entregas deben pasar revisión de integración y pruebas antes de considerarse cerradas.</p>
+    </section>
+    <nav><a href="../../manual/index.html">Volver al índice de manuales</a></nav>
+  </main>
+</body>
+</html>

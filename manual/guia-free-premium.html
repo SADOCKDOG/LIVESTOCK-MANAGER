@@ -13,7 +13,7 @@
       <a href="index.html" class="back-link" aria-label="Volver al indice">&larr;</a>
       <div class="title-block">
         <h1>Guia: Modelo Free / Premium</h1>
-        <p class="version">Compra unica Play Store (premium_unlock) — Build Oficial: Private/build-and-upload.ps1</p>
+        <p class="version">Guía histórica de licencias. No usar como fuente de límites o disponibilidad sin comprobar la plataforma y la pantalla actuales.</p>
       </div>
     </div>
   </header>
@@ -28,30 +28,27 @@
       <table class="feature-table">
         <thead><tr><th>Caracteristica</th><th class="free-col">FREE</th><th class="premium-col">PREMIUM</th><th>Validacion</th></tr></thead>
         <tbody>
-          <tr><td>Fincas simultaneas</td><td class="free-col">1</td><td class="premium-col">Ilimitadas</td><td><code>Fincas.count() >= 1 && isFree()</code></td></tr>
-          <tr><td>Animales por finca</td><td class="free-col">15</td><td class="premium-col">Ilimitados</td><td><code>Animales.count(fincaId) >= 15 && isFree()</code></td></tr>
-          <tr><td>Gastos por finca</td><td class="free-col">30</td><td class="premium-col">Ilimitados</td><td><code>Gastos.count(fincaId) >= 30 && isFree()</code></td></tr>
-          <tr><td>Backup automatico diario</td><td class="free-col">No</td><td class="premium-col">Si</td><td><code>isPremium()</code> habilita</td></tr>
-          <tr><td>Informes multi-finca</td><td class="free-col">No</td><td class="premium-col">Si</td><td>Selector finca en InformesView</td></tr>
-          <tr><td>Export PDF completo informes</td><td class="free-col">No</td><td class="premium-col">Si</td><td>Boton exportar informes</td></tr>
-          <tr><td>Export Excel multi-hoja</td><td class="free-col">No</td><td class="premium-col">Si</td><td>InformesView.exportExcel()</td></tr>
-          <tr><td>CSV SIGGAN/BADIGEX completo</td><td class="free-col">No</td><td class="premium-col">Si</td><td>Cuaderno digital 8 secciones</td></tr>
-          <tr><td>Compra unica Play Store</td><td class="free-col">—</td><td class="premium-col">premium_unlock</td><td>IAP consumible</td></tr>
+          <tr><td>Fincas</td><td class="free-col" colspan="2">La regla depende del estado Free y se aplica al crear; no hay una tabla de límites premium validada en esta guía.</td><td><code>js/fincas.js</code></td></tr>
+          <tr><td>Animales</td><td class="free-col">Hasta 15 no demo</td><td class="premium-col">Sin ese tope en el gestor</td><td><code>PremiumManager.maxAnimals()</code>, <code>js/animales.js</code></td></tr>
+          <tr><td>Gastos</td><td class="free-col">Hasta 30 no demo</td><td class="premium-col">Sin ese tope en el gestor</td><td><code>PremiumManager.maxGastos()</code>, <code>js/gastos.js</code></td></tr>
+          <tr><td>Exportar / importar copias / cargar datos de ejemplo</td><td class="free-col">Restringido por el gestor</td><td class="premium-col">Permitido por el gestor</td><td><code>canExport()</code>, <code>canImportBackup()</code>, <code>canSeedData()</code></td></tr>
+          <tr><td>Compra y prestaciones por plataforma</td><td class="free-col" colspan="2">No se detallan aquí: deben comprobarse en la tienda y versión instaladas.</td><td>Revisión de código no acredita catálogo ni disponibilidad comercial</td></tr>
           <tr><td>Banner FREE en Ajustes</td><td class="free-col">Visible</td><td class="premium-col">Oculto</td><td><code>PremiumManager.isFree()</code></td></tr>
         </tbody>
       </table>
 
       <div class="callout callout-warning">
-        <strong>[IMPORTANTE] Limites en Modelo (.save()) — No solo en Vista</strong><br>
-        Todos los limites Free/Premium se aplican en el metodo <code>.save()</code> de cada modelo (<code>Fincas.save</code>, <code>Animales.save</code>, <code>Gastos.save</code>), nunca solo en la vista o wizard. Verificados por <code>PremiumQA.runAll()</code> en tests.
+        <strong>[IMPORTANTE] Alcance de esta comprobación</strong><br>
+        El código actual confirma límites de creación Free para animales y gastos (excluyendo registros demo) y restricciones de funciones de exportación/importación/seed. No confirma en bloque todas las afirmaciones de la tabla histórica ni equivalencia entre plataformas. Una validación de código tampoco acredita precios, compra, restauración o publicación en tiendas.
       </div>
     </section>
 
     <section class="module-section">
       <div class="section-header">
         <span class="section-badge badge-info">Compra</span>
-        <h2>2. Compra Premium (IAP Google Play)</h2>
+        <h2>2. Compra y licencias — cobertura pendiente</h2>
       </div>
+      <div class="callout callout-warning">El flujo técnico descrito a continuación se conserva como referencia histórica. No se ha verificado contra tiendas, compras reales, restauración de licencia ni todas las variantes Android/PWA/desktop. No usarlo para prometer disponibilidad, precio o recuperación de compras.</div>
 
       <h3>2.1 Producto</h3>
       <ul class="feature-list">
@@ -135,7 +132,7 @@ if (PremiumManager.isFree() && await Gastos.count(fincaId) >= 30) {
         <h2>4. PremiumQA.runAll() — Tests Automatizados</h2>
       </div>
 
-      <p>Suite de tests que verifica TODOS los limites en modelos, no en vistas:</p>
+      <p>La sección de pruebas y el flujo de compra de esta guía son históricos y no se han revalidado en esta fase. No utilizar la referencia <code>PremiumQA.runAll()</code> como prueba vigente sin localizar y ejecutar una suite actual.</p>
       <ul class="feature-list">
         <li><code>test('FREE: bloquea 2da finca')</code> -> Espera Error 'Limite FREE: Max 1 finca'</li>
         <li><code>test('FREE: bloquea animal 16')</code> -> Espera Error 'Limite FREE: Max 15 animales'</li>

@@ -15,11 +15,10 @@
   </header>
 
 <div class="wrap"><section class="seccion"><h2 class="modulo">Sobre este manual</h2>
- <p class="intro-mod">Este manual documenta el <strong>módulo de Transportistas</strong> de Livestock Manager.
- Un transportista es la empresa o autónomo que realiza el traslado de animales desde la
- explotación hasta el matadero, mercado u otro destino. Su registro es obligatorio para
- cumplir con la normativa de bienestar animal en el transporte y para generar correctamente
- el documento DIMOE en las ventas de carne.</p>
+ <p class="intro-mod">Este manual documenta la gestión de transportistas de Livestock Manager.
+ El registro puede asociarse a flujos de venta y de movimientos; los campos que solicita cada
+ asistente dependen del flujo. Esta guía describe la interfaz del programa y no certifica
+ obligaciones legales ni la aceptación de documentos por sistemas externos.</p>
  <p class="intro-mod">El módulo también permite registrar transportistas de leche (cisternas), que aparecen
  en los albaranes de recogida.</p>
 
@@ -36,7 +35,10 @@
  <!-- 1. NORMATIVA -->
  <!-- ============================================================= -->
  <section class="seccion" id="normativa"><span class="fase-tag normativa">Normativa</span>
- <h2 class="modulo">1. Normativa de bienestar animal en transporte</h2>
+ <h2 class="modulo">1. Referencias normativas (no verificadas en esta auditoría)</h2>
+ <p class="nota">Esta sección contiene referencias legales heredadas. No se ha revisado su vigencia,
+ interpretación ni aplicación por comunidad autónoma; consúltalas con la autoridad competente antes
+ de usarlas como guía de cumplimiento.</p>
  <p class="intro-mod">El Reglamento (CE) 1/2005 del Parlamento Europeo regula la protección de los animales
  durante el transporte. En España, el Real Decreto 751/2006 establece los requisitos
  específicos para el transporte de animales de granja.</p>
@@ -57,8 +59,7 @@
  <!-- ============================================================= -->
  <section class="seccion" id="acceso"><span class="fase-tag">Inicio</span>
  <h2 class="modulo">2. Acceso a Transportistas</h2>
- <p class="intro-mod">Accede al módulo de transportistas desde <span class="ruta">Más → Transportistas</span> en
- la barra de navegación inferior.</p>
+ <p class="intro-mod">Transportistas es una pestaña de CoMer. Abre CoMer y selecciona <strong>Transportistas</strong>; el acceso directo <code>#/transportistas</code> redirige a <code>#/comercializacion?tab=transportistas</code>. En Piel ERP, abre el grupo CoMer y selecciona Transportistas.</p>
 
  <p>Desde la pantalla principal puedes:</p>
  <ul><li>Ver el listado de transportistas activos e inactivos</li>
@@ -179,27 +180,23 @@
  <!-- ============================================================= -->
  <section class="seccion" id="siggan"><span class="fase-tag normativa">SIGGAN · Andalucía</span>
  <h2 class="modulo">7. Transportistas y la Guía de Movimiento SIGGAN</h2>
- <p class="intro-mod">Todo movimiento de animales entre explotaciones exige una <strong>Guía de Movimiento</strong>
- (también llamada DIMOE en el ámbito nacional). En Andalucía, esta guía se tramita y queda registrada
- en SIGGAN. El transportista es un dato obligatorio en cada guía.</p>
+  <p class="intro-mod">La aplicación incluye un asistente de Guía de Movimiento con campos de logística y una opción
+  para elegir un transportista activo o introducir datos manualmente. Esta descripción se limita a la interfaz
+  local: no confirma requisitos legales ni que la guía se envíe o registre en SIGGAN.</p>
 
- <h4>Datos del transportista requeridos por SIGGAN</h4>
- <table class="parametros"><tr><th>Campo</th><th>Requerido en Guía de Movimiento</th></tr>
- <tr><td>NIF/CIF</td><td>Sí — identifica al operador de transporte</td></tr>
- <tr><td>Matrícula del vehículo</td><td>Sí — identificación del medio de transporte</td></tr>
- <tr><td>Autorización de transporte</td><td>Sí — número de autorización sanitaria</td></tr>
- <tr><td>Certificado bienestar animal</td><td>Sí (para viajes &gt; 8 h o &gt; 50 km en rumiantes)</td></tr>
- <tr><td>Desinsectación del vehículo</td><td>Exigida en movimientos con riesgo sanitario</td></tr></table>
+  <h4>Controles de interfaz visibles en el asistente</h4>
+  <table class="parametros"><tr><th>Control</th><th>Comportamiento comprobado en código</th></tr>
+  <tr><td>Transportista registrado</td><td>Selector de transportistas activos con opción «Manual / sin registrar»</td></tr>
+  <tr><td>Datos de transporte</td><td>El asistente presenta campos de logística y documentos asociados al flujo</td></tr>
+  <tr><td>Validación</td><td>Algunas condiciones pueden impedir emitir la guía en la aplicación; no equivalen a validación externa</td></tr></table>
 
- <h4>Flujo SIGGAN para un movimiento</h4>
- <ol class="pasos"><li>Da de alta el transportista en <span class="ruta">Más → Transportistas</span> con todos sus datos.</li>
- <li>Registra el movimiento desde <span class="ruta">Ajustes → Trámites SIGGAN → Guía de Movimiento</span>:
- el sistema incorpora automáticamente la matrícula y el certificado del transportista seleccionado.</li>
- <li>Introduce el <strong>REGA de origen y destino</strong>, las fechas de carga/descarga y el número de animales.</li>
- <li>Exporta o imprime la guía para que el conductor la lleve durante el transporte.</li></ol>
+  <h4>Acceso y alcance del flujo</h4>
+  <ol class="pasos"><li>Consulta el registro de transportistas desde la pestaña Transportistas de CoMer.</li>
+  <li>El asistente de Guía de Movimiento se abre desde el flujo de movimientos correspondiente.</li>
+  <li>Las opciones y validaciones descritas aquí son las del código local y no acreditan una presentación telemática.</li></ol>
 
- <div class="aviso"><strong>Obligación legal:</strong> El transportista debe llevar en el vehículo la Guía de Movimiento
- durante todo el trayecto. Sin ella, la carga puede ser retenida en cualquier control de carretera.</div></section>
+ <div class="aviso"><strong>Referencia heredada no verificada:</strong> El texto legal que sigue en esta sección no se ha cotejado
+ con normativa vigente ni con criterios de la autoridad competente. No utilizarlo como asesoramiento de cumplimiento.</div></section>
 
  <!-- ============================================================= -->
  <!-- 8. EJEMPLO (renumerado) -->
@@ -227,8 +224,8 @@
  en la ganadería vacuna de leche extremeña.</div></section>
 
  <section class="seccion" id="capturas"><span class="fase-tag">Capturas</span>
- <h2 class="modulo">8. Capturas reales en app (demo CHAMORRO)</h2>
- <p class="intro-mod">Evidencia visual del flujo de alta, ficha y uso operativo de transportistas.</p>
+ <h2 class="modulo">8. Capturas históricas en app (demo CHAMORRO)</h2>
+ <p class="intro-mod">Imágenes de referencia no verificadas contra la versión actual. No usar como evidencia del estado vigente de las pantallas.</p>
 
  
     <div class="workflow-stepper">
