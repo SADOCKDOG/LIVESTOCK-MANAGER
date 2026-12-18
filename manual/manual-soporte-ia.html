@@ -94,10 +94,10 @@
         <span class="section-badge badge-purple">Agente automático</span>
         <h2>4. Qué hace el agente automático</h2>
       </div>
-      <p>Tras confirmar el envío, el backend crea el registro de seguimiento y lanza la primera respuesta del agente en segundo plano. La respuesta no bloquea la pantalla de confirmación; puede tardar en aparecer. Si la generación de IA falla o no aporta una respuesta útil, el código contempla publicar un acuse fijo. Si también falla la publicación del comentario, el equipo todavía puede ver el caso en la cola de soporte.</p>
+      <p>El cliente presenta un borrador para revisión y, tras la confirmación, muestra la pantalla «Incidencia enviada» con acceso a «Mis incidencias». La creación del ticket remoto, el procesamiento en segundo plano, el tiempo de respuesta y los mecanismos de contingencia dependen del Worker y sus integraciones: se describen como diseño esperado del servicio, no como comportamiento remoto verificado en esta auditoría.</p>
       <p>El agente intenta resumir lo entendido, sugerir comprobaciones realizables desde la app y pedir datos concretos si faltan. Sus instrucciones indican que no prometa arreglos ni plazos, no confirme por sí solo que exista un fallo y no invente rutas o funciones. Esas instrucciones son una pauta del modelo, no una validación automática de que cada pantalla citada exista.</p>
       <h3>Fuente de conocimiento y por qué una respuesta puede ser incorrecta</h3>
-      <p>En la implementación local auditada, la base del agente está en <code>livestock-manager-support-api/src/services/conocimiento.ts</code>. Es una lista estática de fragmentos redactados en código; el servicio <code>conocimiento.ts</code> selecciona fragmentos por coincidencia de palabras y los añade a las instrucciones del agente. No se encontró una lectura automática de la carpeta <code>manual/</code>, del árbol actual de pantallas ni de la base de datos de la app.</p>
+      <p>La información sobre la base de conocimiento procede de la revisión del código local del Worker documentada previamente; ese repositorio no forma parte de este alcance. La supuesta selección de fragmentos por coincidencia y su envío al modelo describen implementación, pero no se probaron llamadas al servicio ni la respuesta desplegada. En el cliente de esta aplicación no se encontró una lectura automática de la carpeta <code>manual/</code>, del árbol actual de pantallas ni de la base de datos de la app.</p>
       <p>Por tanto, el agente no dispone necesariamente del mapa completo y actualizado de módulos, submódulos, pestañas y contenidos de cada pantalla. Aunque las instrucciones le piden no inventar nombres o rutas, la respuesta generada puede seguir siendo incorrecta o repetir una sugerencia previa. Si la ruta que propone no existe o no resuelve la duda, contesta en el mismo hilo describiendo qué ocurre realmente y dónde lo has buscado; no hace falta aceptar la orientación automática como confirmación de un fallo.</p>
       <p>La primera respuesta se identifica como <strong>Asistente automático</strong>. No significa que una persona ya haya revisado la incidencia. El equipo trabaja la incidencia en su sistema de seguimiento; la app muestra las respuestas y estados recibidos.</p>
     </section>
@@ -145,7 +145,7 @@
           <tr><td>Resuelta</td><td>El equipo o el agente propone que ya está solucionada; espera la confirmación del usuario.</td><td>El equipo o, bajo las reglas del flujo, el agente de seguimiento.</td></tr>
         </tbody>
       </table>
-      <p>Los cambios originados en el sistema del equipo se sincronizan al historial mediante webhooks. Puede existir un retraso entre el cambio allí y su reflejo en la app; vuelve a cargar la lista o el detalle para consultar el estado más reciente disponible.</p>
+      <p>La sincronización de cambios del sistema del equipo y cualquier webhook dependen del backend remoto y no se probaron aquí. Si un cambio no aparece, recarga la lista o el detalle para pedir de nuevo los datos al servicio; esto no garantiza que el estado remoto se haya actualizado o que la sincronización haya terminado.</p>
     </section>
 
     <section id="limites" class="module-section">

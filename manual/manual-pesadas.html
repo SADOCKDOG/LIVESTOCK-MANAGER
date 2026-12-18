@@ -18,22 +18,22 @@
 
     <figure style="margin:24px auto; text-align:center; max-width:320px;">
       <img src="img/sc_08_wizard_pesada_individual.png" alt="Asistente de Pesada" style="max-width:100%; border:3px solid #1a1a1a; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.15);">
-      <figcaption style="font-size:.82rem; color:#777; margin-top:8px; font-style:italic;">Asistente inteligente para registro de pesos y cálculo de GMD.</figcaption>
+      <figcaption style="font-size:.82rem; color:#777; margin-top:8px; font-style:italic;">Captura histórica; los controles actuales de pesaje deben confirmarse en la aplicación instalada.</figcaption>
     </figure>
     <section class="seccion"><h2 class="modulo">1. Acceso Rápido desde ExPro</h2>
- <p class="intro-mod">El control de peso es fundamental para la rentabilidad cárnica. Accede desde el Hub <span class="ruta">ExPro</span>.</p>
+ <p class="intro-mod">El código abre el registro de pesajes desde las acciones de producción/registro. No está documentado como una pestaña de ExPro; el acceso visual puede variar entre Android y Tauri.</p>
  
     <div class="workflow-stepper">
       <div class="workflow-step">
         <div class="workflow-step-num">1</div>
-        <div class="workflow-step-title">Selección</div>
-        <div class="workflow-step-desc">Elegir animal o lote/rebaño</div>
+        <div class="workflow-step-title">Entidad</div>
+        <div class="workflow-step-desc">Animal o conjunto asociado al rebaño</div>
       </div>
       <div class="workflow-arrow">➔</div>
       <div class="workflow-step">
         <div class="workflow-step-num">2</div>
-        <div class="workflow-step-title">Báscula</div>
-        <div class="workflow-step-desc">Llamar o registrar peso actual</div>
+        <div class="workflow-step-title">Registro</div>
+        <div class="workflow-step-desc">Introducir peso y fecha</div>
       </div>
       <div class="workflow-arrow">➔</div>
       <div class="workflow-step">
@@ -43,8 +43,8 @@
       </div>
     </div>
     
- <ol class="pasos"><li><strong>Asistente de Producción</strong>: Al pulsar el botón, se abre un buscador inteligente de animales.</li>
- <li><strong>Selección</strong>: Busca al animal por crotal o selecciónalo de la lista de recientes.</li></ol></section>
+ <ol class="pasos"><li><strong>Selección</strong>: El flujo puede registrar un animal o pesajes vinculados a un rebaño, según la acción que lo haya abierto.</li>
+  <li><strong>Acceso</strong>: Desde el módulo de Animales se inicia el registro con el contexto del animal; también hay accesos de producción. No se afirma que exista un buscador de recientes.</li></ol></section>
 
  <section class="seccion"><h2 class="modulo">2. Registro de Pesada</h2>
  <p class="intro-mod">Introduce el peso y obtén resultados instantáneos.</p>
@@ -70,7 +70,7 @@
     </div>
     
  <ol class="pasos"><li><strong>Valor Neto</strong>: Escribe el peso actual en kilogramos.</li>
- <li><strong>Cálculo de GMD</strong>: La app comparará este peso con el anterior y te mostrará la <strong>Ganancia Media Diaria</strong> automáticamente.</li>
- <li><strong>Historial</strong>: El pesaje se guarda en la línea de vida del animal y actualiza los KPIs del Dashboard.</li></ol></section>
+  <li><strong>Historial</strong>: El registro se guarda asociado a la entidad y puede consultarse en su historial. La función de cálculo GMD existe en el módulo de pesajes; esta pantalla no promete mostrar el resultado automáticamente tras guardar.</li>
+  <li><strong>Alcance</strong>: El código admite registros de animales y rebaños; los campos adicionales dependen del motivo del pesaje.</li></ol></section>
 
  <div class="pie-manual">Livestock Manager Premium · v4.8.7 · Guía del Usuario Oficial</div></div></body></html>

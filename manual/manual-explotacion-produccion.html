@@ -143,7 +143,7 @@
       <div class="section-header">
         <span class="section-badge badge-gold">Wizards</span>
         <h2>3. Wizards Lacteos (5) — Paso a Paso</h2>
-        <p class="section-desc">Todos usan <code>WizardManager.create()</code> full-screen con header fijo, footer fijo (Guardar/Salir), validaciones complejas MotorLacteo/ComunidadesService.</p>
+        <p class="section-desc">Los asistentes de ordeño, tanque, albarán de leche, analítica y movimiento de balance se implementan con <code>WizardManager.create()</code>. Los pasos, controles y validaciones varían por asistente; consulta cada apartado y verifica la presentación en la versión instalada.</p>
       </div>
 
       <h3>3.1 Asistente de ordeño — 3 pasos cotejados con el código</h3>
@@ -196,7 +196,7 @@
       <div class="screenshot-placeholder" data-shot="wizard-albaran-leche-paso2">
   <img src="img/wizard-albaran-leche-paso2.png" alt="Paso 2: Analitica y liquidacion con recalculo precio en vivo (grasa, proteina, somaticas, aflatoxina M1)" loading="lazy">
   <span class="shot-label">[CAPTURA] wizard-albaran-leche-paso2.png</span>
-  <span class="shot-desc">Paso 2: Analitica y liquidacion con recalculo precio en vivo (grasa, proteina, somaticas, aflatoxina M1)</span>
+  <span class="shot-desc">Captura histórica: sus campos y cálculos no se consideran verificados visualmente contra la versión instalada.</span>
 </div>
       <h4>Datos de recogida y Letra Q</h4>
       <ul class="feature-list">
@@ -219,9 +219,9 @@
       <h4>Validaciones Complejas (Bloqueantes)</h4>
       <ol class="step-list">
         <li><code>MotorLacteo.validarComercializacion</code> (temp, stock tanque, inhibidores)</li>
-        <li><code>MotorLacteo.validarMovimientoLetraQ</code> (reglas MAPA intermediarios, codigos cisterna)</li>
-        <li>Bloqueo sanitario automatico: <code>Sanitarios.verificarRetiroLeche</code> por rebaño + <code>MotorTrazabilidad.checkSupresion</code> por animal (leche)</li>
-        <li><code>ComunidadesService.evaluarCalidadLecheEspecie</code> (umbrales por especie/CCAA)</li>
+        <li><code>MotorLacteo.validarMovimientoLetraQ</code>; el formulario ofrece seis tipos de movimiento y muestra campos adicionales para el caso cisterna → cisterna.</li>
+        <li>El asistente consulta comprobaciones de retirada/supresión de leche mediante <code>Sanitarios.verificarRetiroLeche</code> y <code>MotorTrazabilidad.checkSupresion</code>; esta descripción del código no constituye una evaluación normativa.</li>
+        <li><code>ComunidadesService.evaluarCalidadLecheEspecie</code>; el formulario le pasa la especie, no acredita umbrales específicos por CCAA.</li>
       </ol>
       <p><strong>Al completar:</strong> <code>comercializacion_leche</code> + <code>analiticas_leche</code> (si hay datos lab) + <code>balance_lacteo</code> salida + <code>documento_legal infolac_declaracion</code> + evento maestro <code>Pesajes.registrar</code> rol VENTA + impresion albaran.</p>
 
@@ -288,27 +288,27 @@
     <section id="silos" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-success">Silos</span>
-        <h2>5. Silos — Telemetria Gauge SVG Animado</h2>
-        <p class="section-desc">Telemetria de silos de pienso con gauge SVG circular animado, calculo de autonomia (dias) basado en consumo real 30d (<code>registro_eventos</code> tipo <code>silo_consumo</code>), alertas stock <15%, <35%.</p>
+        <h2>5. Silos — Indicadores de stock y consumo</h2>
+        <p class="section-desc">La vista de silos dibuja indicadores circulares SVG a partir del stock guardado y estima la autonomía en días usando eventos <code>registro_eventos</code> de tipo <code>silo_consumo</code> de los últimos 30 días. El código de calibración simula una animación y luego restaura el porcentaje guardado; no acredita lecturas de sensores físicos.</p>
         <div class="route-info"><code>js/views/explotacion-view.js</code> + <code>js/views/silos-view.js</code> &middot; Pestaña principal del selector ExPro: <code>#/explotacion?tab=silos</code></div>
       </div>
 
       <h3>5.1 KPIs Globales</h3>
       <ul class="feature-list">
         <li>Capacidad total, Almacenado, Ocupacion media %</li>
-        <li>Autonomia (dias) calculada sobre consumo real 30d</li>
+        <li>Autonomía estimada (días) calculada a partir de los eventos de consumo registrados en los últimos 30 días</li>
       </ul>
 
       <h3>5.2 Card por Silo (card-dark-gradient con gauge SVG)</h3>
       <ul class="feature-list">
-        <li>Gauge circular clickeable (recalibracion sensores: animacion SVG 0% -> CAL -> valor real)</li>
-        <li>Ficha tecnica (modal): gauge, KPIs, historial movimientos, botones rapidos</li>
+        <li>Indicador circular SVG clicable; la animación 0% → CAL → porcentaje guardado es simulada, no una calibración física verificada.</li>
+        <li>Ficha técnica modal con indicador, métricas, eventos asociados y acciones rápidas</li>
         <li>Acciones: Cargar / Consumir / Editar / Eliminar</li>
       </ul>
       <div class="screenshot-placeholder" data-shot="silos-gauge">
   <img src="img/silos-gauge-svg.png" alt="Cards silo con gauge SVG circular animado, stock%, autonomia dias, badge critico inferior a 15%" loading="lazy">
   <span class="shot-label">[CAPTURA] silos-gauge-svg.png</span>
-  <span class="shot-desc">Cards silo con gauge SVG circular animado, stock%, autonomia dias, badge critico inferior a 15%</span>
+  <span class="shot-desc">Captura histórica: verificar los indicadores, métricas y umbrales frente a la versión instalada; la animación de calibración del código es simulada.</span>
 </div>
 
       <h3>5.3 Cargar Silo</h3>
@@ -320,8 +320,7 @@
       <h3>5.5 Alertas Stock</h3>
       <ul class="feature-list">
         <li><strong>CRITICO (<15%):</strong> Badge rojo, alerta Bento en ExPro principal</li>
-        <li><strong>ADVERTENCIA (<35%):</strong> Badge ambar</li>
-        <li><strong>ESTABLE:</strong> Badge verde</li>
+        <li>En la tabla, los valores inferiores al 35% se resaltan como aviso y los inferiores al 15% como alerta. La tarjeta/ficha no aplica de forma uniforme esos tres estados: la ficha distingue «STOCK BAJO» solo por debajo del 15% y «STOCK ESTABLE» en los demás casos.</li>
       </ul>
     </section>
 
@@ -330,7 +329,7 @@
       <div class="section-header">
         <span class="section-badge badge-warning">Produccion</span>
         <h2>6. Vista Producción — Tabs Carnica / Lactea</h2>
-        <p class="section-desc">Vista <code>#/produccion</code> con tabs principales Cárnica y Lactea. Espejo de ExPro pero enfocada en listas de registros con KPIs y FAB. Duplica logica Láctea de <code>ExplotacionLacteaView</code>.</p>
+        <p class="section-desc">Vista <code>#/produccion</code> con pestañas principales Cárnica y Láctea. Muestra resúmenes y listados de registros; su contenido lácteo se renderiza en <code>ProduccionView</code> y no debe asumirse idéntico al de <code>ExplotacionLacteaView</code>.</p>
         <div class="route-info"><code>js/views/produccion-view.js</code> &middot; <code>window.ProduccionView</code></div>
       </div>
 
@@ -368,8 +367,8 @@
 
       <h3>7.1 Letra Q (Registro General Agentes Sector Lacteo - MAPA)</h3>
       <ul class="feature-list">
-        <li><code>codigo_letra_q</code> (tanque, cisterna, muestra) — formato unico, validacion MAPA</li>
-        <li><code>tipo_movimiento_letra_q</code> (7 tipos RD 989/2022): explotacion_a_cisterna, explotacion_a_rechazo, explotacion_a_establecimiento, cisterna_a_cisterna, cisterna_a_rechazo, cisterna_a_establecimiento</li>
+        <li><code>codigo_letra_q</code> (tanque, cisterna, muestra): campo gestionado por el formulario; el formato admitido debe contrastarse con el validador y la documentación oficial vigente.</li>
+        <li><code>tipo_movimiento_letra_q</code>: en el formulario se ofrecen seis valores (explotación/cisterna hacia cisterna, rechazo o establecimiento). La lista de opciones de la interfaz no demuestra por sí sola el catálogo normativo completo.</li>
         <li><code>estado_letra_q</code> (4 estados): pendiente, comunicado, rechazado, exento</li>
         <li><code>fecha_limite_comunicacion_letra_q</code> (calculo <code>MotorLacteo</code> segun tipo agente destino)</li>
         <li><code>fecha_comunicado_letra_q</code>, <code>recibo_letra_q</code> (identificacion productor, codigo explotacion, fecha_hora, litros, operador, muestra)</li>
@@ -380,14 +379,13 @@
         <li><code>estado_tramite_infolac</code>: borrador / presentado / validado / error</li>
         <li><code>fecha_presentacion_infolac</code>, <code>numero_registro_infolac</code>, <code>acuse_infolac</code></li>
         <li><code>numero_infolac</code> (finca), <code>documento_legal</code> tipo <code>infolac_declaracion</code></li>
-        <li>Contrato lacteo obligatorio 1 ano minimo (tipo explotacion leche/mixto)</li>
+        <li>El modelo/código contempla datos del contrato lácteo; su obligatoriedad y duración no se afirman aquí como requisito normativo.</li>
       </ul>
 
       <h3>7.3 DIMOE / Guías 365 dias (Andalucia)</h3>
       <ul class="feature-list">
         <li><code>guia_movimiento</code> en <code>documentos_legales</code></li>
-        <li><code>guia_365_habilitada</code> + <code>calificacion_sanitaria</code> (indemne/calificada) &rarr; auto-autorizacion 365 dias</li>
-        <li><code>ComunidadesService.getConfiguracionCCAA</code> (guia_automatica_si_saneada)</li>
+        <li>La interfaz y configuración contemplan <code>guia_365_habilitada</code> y <code>guia_automatica_si_saneada</code>; su efecto y validez administrativa dependen de la configuración implementada y no se presentan aquí como autorización normativa.</li>
       </ul>
 
       <h3>7.4 REGA / Censo / Crotales / Libro Registro</h3>
@@ -397,11 +395,11 @@
         <li>Libro registro / Cuaderno digital</li>
       </ul>
 
-      <h3>7.5 Calidad Leche (Umbrales por Especie/CCAA)</h3>
+      <h3>7.5 Calidad de leche</h3>
       <ul class="feature-list">
         <li><code>ComunidadesService.getUmbralesCalidadEspecie</code> (vacuno/ovino/caprino) &rarr; grasa min, proteina min, germenes max, somaticas max</li>
-        <li><code>ComunidadesService.evaluarCalidadLecheEspecie</code> (bloqueante/alertas)</li>
-        <li>Aflatoxina M1 (Plan PIVCA) con metodo (kit_rapido/ELISA/HPLC)</li>
+        <li><code>ComunidadesService.evaluarCalidadLecheEspecie</code> produce una evaluación de calidad; esta auditoría no confirma que el resultado bloquee operaciones ni que los umbrales dependan de la comunidad autónoma.</li>
+        <li>Campo de aflatoxina M1 y selector de método (kit_rapido/ELISA/HPLC) disponibles en el formulario de albarán; no se atribuye aquí un programa normativo.</li>
         <li>Inhibidores in situ (no_realizada/conforme/no_conforme)</li>
         <li>Laboratorios oficiales por CCAA (<code>ComunidadesService.getLaboratoriosLeche</code>)</li>
       </ul>
@@ -421,7 +419,7 @@
       <h3>8.1 Precarga Relevante para ExPro/Lacteo</h3>
       <div class="demo-grid">
         <div class="demo-item"><strong>Finca:</strong> 'Chamorro' CCAA=andalucia, ADSG codigo, REGA, numero_infolac, contrato_lacteo_numero</div>
-        <div class="demo-item"><strong>Tanques:</strong> Minimo 1 tanque con codigo_letra_q valido, capacidad, tipo tanque_frio, temp objetivo 4°C</div>
+        <div class="demo-item"><strong>Tanques:</strong> los datos de demostración pueden incluir código Letra Q, capacidad, tipo y temperatura; no representan una validación normativa.</div>
         <div class="demo-item"><strong>Rebaños:</strong> Tipo 'leche'/'mixta' con hembras activas (sexo=H/hembra) con crotal/caravana</div>
         <div class="demo-item"><strong>Animales:</strong> Vacas lecheras activas con numero_identificacion</div>
         <div class="demo-item"><strong>Silos:</strong> Nombre, capacidad, cantidadActual, alimento, fechaUltimaCarga</div>
@@ -438,11 +436,11 @@
       <h3>8.2 Pruebas Clave en Demo</h3>
       <ul class="feature-list">
         <li>Ordeño Wizard completo con 3+ hembras activas -> genera BalanceLacteo entrada + actualiza temp tanque</li>
-        <li>Albaran Leche Wizard con analitica -> recalculo precio extracto seco + INFOLAC + Letra Q</li>
-        <li>Analitica Leche Wizard -> evaluacion calidad por CCAA (Andalucia) con alertas semaforo</li>
+        <li>Flujo de albarán de leche: verificar por separado el guardado de datos, movimientos y documentos en una prueba funcional; la presencia de validaciones en código no acredita por sí sola una declaración oficial presentada.</li>
+        <li>Analítica de leche: comprobar los resultados con datos de prueba; no inferir evaluación por CCAA ni efecto bloqueante sin evidencia específica.</li>
         <li>Silos: Cargar/Consumir -> genera eventos silo_carga/silo_consumo -> base ICA</li>
-        <li>Tanques: Recalibracion gauge SVG (click gauge -> animacion 0% -> CAL -> valor real)</li>
-        <li>Guia 365 auto-autorizacion (finca demo calificacion indemne/calificada)</li>
+        <li>Silos: la acción del indicador reproduce una animación de calibración simulada y vuelve al porcentaje guardado; no equivale a verificar sensores físicos.</li>
+        <li>Configuración de guía a 365 días: comprobar el comportamiento de la interfaz con datos demo; no inferir autorización administrativa.</li>
       </ul>
     </section>
 

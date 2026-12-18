@@ -119,7 +119,27 @@ Asignaciones activas:
 7. **Comercial:** completar revisión de Comercialización y manuales de compradores, proveedores, transportistas y contratos: filtros, wizards, botones, validaciones, permisos y salidas generadas.
 8. **Soporte con IA:** cotejar las instrucciones que ve el usuario y el contrato de soporte con el código disponible; separar lo que puede responder la base documental de lo que depende del Worker, licencia, red o un despliegue no verificado.
 9. **Capturas y coherencia final:** inventariar todas las imágenes por manual; validar visualmente las candidatas o dejarlas marcadas como históricas; cruzar rutas, títulos, enlaces, anchors e índice.
+10. **Temas heredados retirados del manual de configuración:** revisión detallada del alta/edición de fincas y límites por plan, subexplotaciones SIGGAN/BADIGEX, patrimonio/ICA, y guía/datos demo CHAMORRO. Las guías antiguas enlazadas se mantienen como históricas hasta que sus afirmaciones sean cotejadas; no se consideran cobertura actual.
 
 ## 7. Definition of done
 
 La iniciativa queda lista para revisión cuando todas las fases estén cerradas o sus bloqueos estén aceptados explícitamente; cada manual tenga estado en la matriz; las afirmaciones no verificadas estén corregidas o claramente etiquetadas; las pruebas documentales pasen; el informe final permita auditar cada decisión; y la PR no incluya cambios de producto o de publicación no solicitados.
+
+## 8. Registro de ejecución
+
+| Fase | Estado | Evidencia / próximo paso |
+|---|---|---|
+| 0 — Inventario y reglas | Completada | Spec, alcance y límites establecidos; enlaces HTML del índice revisados (21 referencias, 18 destinos únicos, ninguno inexistente). |
+| 1 — Contraste por dominios | Pasada prioritaria terminada; auditoría exhaustiva pendiente | ExPro, Operaciones animales, Administración y Comercial corrigieron discrepancias prioritarias. Coordinador revisó los diffs, reparó un enlace interno roto y añadió cobertura pendiente explícita. Los agentes reportan pendientes; no equivale a auditar exhaustivamente cada frase ni a validar visualmente. |
+| 2 — Cobertura y consistencia | En curso | Se comprobó que los 38 HTML del directorio manual no tienen enlaces locales a HTML/anchors rotos. Falta terminar Informes/dashboard y generar matriz final de cobertura por funcionalidad. |
+| 3 — Validación visual | Pendiente de acceso/versiones | Probar Maestro Android y Tauri/WebView2; si no se dispone de cliente/versión, conservar el bloqueo como no verificado. |
+| 4 — QA e integración | QA documental inicial ejecutado; integración pendiente | `npm run build`, `node --check js/views/manuales-view.js`, pruebas de manuales (3/3), revisión local de enlaces y `git diff --check` pasan. Falta revisión final del diff, actualizar la PR y registrar cualquier limitación restante. |
+
+### Entregas recibidas de Fase 1
+
+- **ExPro — Pasteur:** discrepancias sobre los asistentes lácteos, tipos de movimiento Letra Q, interpretación sanitaria, Silos, Producción y afirmaciones normativas. Pendientes: campos/validaciones completos, gráficos, trámites externos y validación visual.
+- **Operaciones animales — Epicurus:** correcciones prioritarias en animales/rebaños, pesadas, reproducción, sanidad, control lechero y trazabilidad. Pendientes: afirmaciones extensas de Sanidad/normativa, validación de wizards y capturas.
+- **Administración — Linnaeus:** correcciones de ruta DIMOE, Cuaderno Digital, Zonas, Configuración, Herramientas y Soporte IA. Pendientes: licencia/Worker, portal catastral, casos límite de importación y validación visual.
+- **Comercial — Carson:** correcciones en contratos, transportistas, comercialización y capturas de proveedores; Compradores se revisó sin discrepancia evidente. Pendientes: filtros/acciones/formularios completos, datos demo y normativa.
+
+La revisión del coordinador confirmó además que la poda de `manual-configuracion-documentos.html` había dejado huecos: fincas/límites por plan, subexplotaciones, Patrimonio/ICA y demo CHAMORRO se exponen ahora como pendientes con sus guías heredadas etiquetadas, no como contenido vigente. Ningún agente hizo commit, push, despliegue o publicación.

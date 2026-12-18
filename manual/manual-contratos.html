@@ -18,9 +18,9 @@
  <p class="intro-mod">Este manual documenta el <strong>módulo de Contratos</strong> de Livestock Manager.
  Los contratos registran los acuerdos comerciales con compradores: condiciones de venta,
  tipos de producto (carne/leche/mixto), períodos de vigencia, IVA y precios pactados.</p>
- <p class="intro-mod">Los contratos aparecen automáticamente en las <strong>liquidaciones</strong> de ventas,
- en los <strong>análisis de precios</strong> y en el detalle de cada comprador para garantizar
- que todas las operaciones respetan los términos acordados.</p>
+<p class="intro-mod">El flujo de venta puede consultar el contrato activo del comprador y guardar su referencia.
+La aplicación no aplica automáticamente todos los precios pactados: comprueba en el asistente de venta
+los campos que se completan desde el contrato y los que deben introducirse por separado.</p>
 
  <div class="indice"><h3>Índice</h3>
  <ol><li><a href="#que-es">¿Qué es un contrato?</a></li>
@@ -46,8 +46,8 @@
  <li>Los precios pactados por categoría o tipo de animal</li></ul></p>
  <p>Los contratos permiten:
  <ul><li><strong>Registrar acuerdos a largo plazo</strong> con clientes habituales</li>
- <li><strong>Comparar precios pactados vs. precios reales</strong> en cada venta</li>
- <li><strong>Automatizar cálculos</strong> de ingresos en liquidaciones</li>
+<li>Consultar las condiciones pactadas al gestionar una venta</li>
+<li>Conservar los datos del acuerdo para su consulta</li>
  <li><strong>Garantizar trazabilidad</strong> de los términos comerciales</li></ul></p>
 
  <div class="nota"><strong>Nota:</strong> Un comprador puede tener <strong>varios contratos activos</strong>
@@ -114,8 +114,9 @@
  <tr><td><span class="campo">precio_unitario</span></td><td>Decimal</td><td>Precio por kg o unidad (sin IVA)</td></tr>
  <tr><td><span class="campo">moneda</span></td><td>Enum</td><td>EUR (por defecto)</td></tr></table>
 
- <div class="info-tecnica"><strong>Nota técnica:</strong> Los precios se guardan sin IVA. Al liquidar una venta,
- el sistema aplica automáticamente el IVA del contrato vigente.</div></section>
+<div class="info-tecnica"><strong>Nota técnica:</strong> En Venta Masiva, el contrato activo puede aportar
+los porcentajes de IVA y retención. El precio unitario se introduce en un campo independiente; el código
+no acredita que la tabla de precios del contrato se aplique automáticamente.</div></section>
 
  <!-- ============================================================= -->
  <!-- 5. TIPOS -->
@@ -177,18 +178,20 @@
  <!-- ============================================================= -->
  <section class="seccion" id="liquidaciones"><span class="fase-tag">Integración</span>
  <h2 class="modulo">8. Contratos en liquidaciones</h2>
- <p class="intro-mod">Cuando liquidas una venta (Venta Masiva o Albarán de Leche), el sistema
- selecciona automáticamente el contrato vigente del comprador y aplica sus precios.</p>
+ <p class="intro-mod">El asistente de Venta Masiva consulta si el comprador tiene un contrato activo de carne.
+ Cuando lo encuentra, muestra su referencia y copia los porcentajes de IVA y retención. El precio unitario
+ se mantiene como dato separado y debe revisarse en el propio asistente; no se ha verificado que la tabla de
+ precios del contrato complete automáticamente las líneas.</p>
 
- <ol class="pasos"><li><strong>Al seleccionar comprador:</strong> El sistema busca contratos vigentes</li>
- <li><strong>Aplica automáticamente:</strong> Los precios del contrato a cada línea de venta</li>
- <li><strong>Calcula IVA:</strong> Según el porcentaje especificado en el contrato</li>
- <li><strong>Muestra comparativa:</strong> Precio pactado vs. precio final liquidado</li>
- <li><strong>Guarda referencia:</strong> El número de contrato aparece en la factura</li></ol>
+ <ol class="pasos"><li><strong>Selecciona el comprador:</strong> el asistente consulta el contrato activo de carne</li>
+ <li><strong>Revisa la referencia y el estado:</strong> se muestra el número y, cuando procede, el aviso de vencimiento</li>
+ <li><strong>Comprueba IVA y retención:</strong> sus porcentajes se copian desde el contrato</li>
+ <li><strong>Introduce o revisa el precio unitario:</strong> es un campo independiente del contrato</li>
+ <li><strong>Albarán de leche:</strong> permite elegir una referencia de contrato de leche; no se debe asumir que importa sus precios</li></ol>
 
- <div class="info-tecnica"><strong>En la liquidación:</strong> Aparece un campo "Contrato" mostrando el número
- del contrato utilizado. Si el comprador no tiene contrato vigente, puedes registrar
- los precios manualmente o crear un contrato rápido.</div></section>
+ <div class="info-tecnica"><strong>Alcance comprobado:</strong> estas indicaciones describen los campos y comportamientos
+ implementados en los asistentes, no una garantía de que toda liquidación o factura incorpore automáticamente
+ las condiciones contractuales.</div></section>
 
  <!-- ============================================================= -->
  <!-- 9. ANÁLISIS -->
@@ -244,8 +247,8 @@
  Puedes usarlos como referencia para crear los tuyos propios.</div></section>
 
  <section class="seccion" id="capturas"><span class="fase-tag">Capturas</span>
- <h2 class="modulo">11. Capturas reales en app (demo CHAMORRO)</h2>
- <p class="intro-mod">Capturas del flujo de contratos dentro de la ficha del comprador.</p>
+ <h2 class="modulo">11. Capturas históricas en app (demo CHAMORRO)</h2>
+ <p class="intro-mod">Imágenes de referencia no verificadas contra la versión actual. No usar como evidencia del estado vigente de las pantallas.</p>
 
  
     <div class="workflow-stepper">

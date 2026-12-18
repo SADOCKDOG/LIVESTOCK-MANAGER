@@ -12,29 +12,29 @@
       <img src="../icons/Logo%20aplicaci%C3%B3n.png" alt="Logo" style="max-height: 80px; width: auto; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35));">
     </div>
     <h1>Gestión Documental</h1>
-    <p class="sub">Guías DIMOE, Documentos ICA y Archivo Oficial · Guía v4.8.7</p>
-    <div class="badge">TRAZABILIDAD DOCUMENTAL OFICIAL</div>
+    <p class="sub">Consulta del archivo documental y acceso a la emisión de guías</p>
+    <div class="badge">REGISTRO DOCUMENTAL DE LA APLICACIÓN</div>
   </header>
 
   <div class="wrap">
 
     <figure style="margin:24px auto; text-align:center; max-width:320px;">
       <img src="img/sc_13_wizard_guia_movimiento.png" alt="Guías de Movimiento" style="max-width:100%; border:3px solid #1a1a1a; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.15);">
-      <figcaption style="font-size:.82rem; color:#777; margin-top:8px; font-style:italic;">Listado y emisión de guías DIMOE y documentos sanitarios ICA.</figcaption>
+      <figcaption style="font-size:.82rem; color:#777; margin-top:8px; font-style:italic;">Captura histórica: no acredita la interfaz actual ni representa necesariamente el archivo de documentos.</figcaption>
     </figure>
     
     <section class="seccion">
       <h2 class="modulo">1. Introducción a la Gestión Documental</h2>
-      <p class="intro-mod">La pantalla Documentos reúne registros y archivos de distintos tipos; no todos son autorizaciones oficiales ni se generan automáticamente. Las guías DIMOE se tramitan desde ExPro → Trámites → Guías DIMOE. Para consultar el archivo, abre Más → Informes y Documentación → Documentos DIMOE (<code>#/documentos</code>).</p>
+      <p class="intro-mod">La vista <strong>Documentos DIMOE</strong> (<code>#/documentos</code>) permite consultar registros documentales disponibles localmente en la aplicación. En Android se accede desde <strong>Más → Documentos DIMOE</strong>; en Tauri, desde el grupo <strong>Informes → Documentos DIMOE</strong>. La emisión de guías es una pantalla diferente: <strong>ExPro → Trámites → Guías DIMOE</strong>. La presencia de un registro en esta vista no certifica que sea un documento oficial emitido o presentado ante una administración.</p>
     </section>
 
     <section class="seccion">
-      <h2 class="modulo">2. Documentos Obligatorios</h2>
-      <p class="intro-mod">El sistema gestiona de forma centralizada los siguientes ficheros:</p>
+      <h2 class="modulo">2. Tipos y controles de la vista</h2>
+      <p class="intro-mod">La vista combina registros procedentes de distintos almacenes de la aplicación. El listado y los filtros dependen de los datos existentes en la finca activa; no constituyen una lista garantizada de documentos emitidos:</p>
       <ol class="pasos">
-        <li><strong>Guías DIMOE</strong>: aparecen en el archivo cuando se han generado o registrado en la aplicación. La emisión se inicia desde ExPro → Trámites → Guías DIMOE; el archivo permite filtrar por tipo.</li>
-        <li><strong>Otros tipos disponibles como filtros</strong>: albaranes de carne y leche, facturas, certificados, DIB/identificación, pedidos de crotales, contratos, informes oficiales, borradores/pendientes y todos los documentos.</li>
-        <li><strong>Disponibilidad</strong>: el tipo y el estado del documento dependen de los registros existentes; no se debe asumir que cada operación crea automáticamente todos los documentos enumerados.</li>
+        <li><strong>Tipos que aparecen como filtros en esta vista</strong>: Todos, DIMOE, Facturas, Certificados, DIB y Crotales. En los registros agregados también pueden figurar otros tipos, por ejemplo albaranes, contratos o pedidos, según los datos que la vista recopile.</li>
+        <li><strong>Acciones visibles</strong>: buscar por tipo, número o fecha; elegir un tipo; consultar/imprimir y exportar el listado. Las opciones concretas de un registro dependen de su tipo y contenido.</li>
+        <li><strong>Disponibilidad y carácter oficial</strong>: la vista muestra datos de la aplicación. No verifica por sí misma la aceptación, presentación o vigencia administrativa de un documento, ni implica que cada operación genere automáticamente todos los documentos posibles.</li>
       </ol>
     </section>
 
@@ -52,7 +52,7 @@
         <div class="workflow-step">
           <div class="workflow-step-num">2</div>
           <div class="workflow-step-title">Consulta</div>
-          <div class="workflow-step-desc">Más → Informes y Documentación → Documentos DIMOE</div>
+          <div class="workflow-step-desc">Android: Más → Documentos DIMOE · Tauri: Informes → Documentos DIMOE</div>
         </div>
         <div class="workflow-arrow">➔</div>
         <div class="workflow-step">
@@ -68,11 +68,10 @@
         </div>
       </div>
 
-      <p>Consulta el archivo desde <span class="ruta">Más → Informes y Documentación → Documentos DIMOE</span>. Para emitir una guía, ve a <span class="ruta">ExPro → Trámites → Guías DIMOE</span>. La tabla de documentos ofrece filtros y puede alternarse entre tarjetas y tabla; las acciones de detalle dependen del registro.</p>
+      <p>Consulta el archivo desde <span class="ruta">Más → Documentos DIMOE</span> en Android o <span class="ruta">Informes → Documentos DIMOE</span> en Tauri. Para iniciar la emisión de una guía, ve a <span class="ruta">ExPro → Trámites → Guías DIMOE</span>. La vista permite alternar entre tarjetas y tabla; el acceso a consulta/impresión y las acciones disponibles dependen del registro. La ruta y los controles descritos se cotejaron con el código; no se verificó la tramitación con servicios administrativos remotos.</p>
     </section>
 
-    <div class="pie-manual">Livestock Manager Premium · v4.8.7 · Guía del Usuario Oficial</div>
-  <div class="pie-manual">Livestock Manager Premium · v4.8.7 · Guía del Usuario Oficial</div>
+      <div class="pie-manual">LIVESTOCK MANAGER — Gestión Documental</div>
 </div>
 </body>
 </html>

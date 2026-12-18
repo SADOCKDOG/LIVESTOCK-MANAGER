@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cuaderno Digital Ganadero · Guía Premium v4.8.7 · Livestock Manager</title>
+  <title>Cuaderno Digital · Manual LIVESTOCK MANAGER</title>
   <link rel="stylesheet" href="estilo-manuales.css">
 </head>
 <body style="--acento: #c9851f; --acento-claro: #e0a83a;">
@@ -12,41 +12,38 @@
       <img src="../icons/Logo%20aplicaci%C3%B3n.png" alt="Logo" style="max-height: 80px; width: auto; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35));">
     </div>
     <h1>Cuaderno Digital Ganadero</h1>
-    <p class="sub">Cumplimiento del Real Decreto 787/2023 · Guía v4.8.7</p>
-    <div class="badge">REGISTRO OFICIAL AUTOMATIZADO</div>
+    <p class="sub">Pantalla local de consulta, impresión y exportación · ruta <code>#/cuaderno</code></p>
+    <div class="badge">CUADERNO DIGITAL</div>
   </header>
 
   <div class="wrap">
 
     <figure style="margin:24px auto; text-align:center; max-width:320px;">
-      <img src="img/sc_15_wizard_censo_oficial.png" alt="Generación de Censo Oficial" style="max-width:100%; border:3px solid #1a1a1a; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.15);">
-      <figcaption style="font-size:.82rem; color:#777; margin-top:8px; font-style:italic;">Validación del censo y movimientos antes de la exportación del Cuaderno Digital.</figcaption>
+      <img src="img/sc_15_wizard_censo_oficial.png" alt="Captura histórica de un asistente de censo, no del Cuaderno Digital" style="max-width:100%; border:3px solid #1a1a1a; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.15);">
+      <figcaption style="font-size:.82rem; color:#777; margin-top:8px; font-style:italic;">Captura histórica de otro flujo; no representa ni valida la interfaz actual del Cuaderno Digital.</figcaption>
     </figure>
     
     <section class="seccion">
       <h2 class="modulo">1. Introducción al Cuaderno Digital</h2>
-      <p class="intro-mod">El Cuaderno Digital de Explotación Ganadera es una obligación legal en España que unifica todos los datos operativos de la finca en un único expediente oficial para auditorías y saneamientos.</p>
-      <p>La aplicación Livestock Manager recopila de forma totalmente transparente e integrada los datos introducidos en el día a día para consolidarlos automáticamente, evitando la doble entrada de datos por parte del ganadero.</p>
+      <p class="intro-mod">La pantalla Cuaderno Digital (<code>#/cuaderno</code>) presenta datos disponibles localmente para su consulta, impresión o exportación. El contenido se recopila de distintos registros de la aplicación y puede estar incompleto si esos registros no existen o no se han actualizado.</p>
+      <p>La generación de un PDF o CSV desde la aplicación no acredita por sí sola el cumplimiento de obligaciones legales, la aceptación por SIGGAN ni la presentación ante una autoridad. Comprueba el contenido y los requisitos oficiales aplicables antes de utilizar o presentar los archivos.</p>
     </section>
 
     <section class="seccion">
       <h2 class="modulo">2. Estructura del Informe</h2>
-      <p class="intro-mod">El cuaderno generado abarca 8 bloques obligatorios estructurados secuencialmente:</p>
+      <p class="intro-mod">La vista de impresión del PDF incluye secciones cuyo contenido se construye a partir de los datos locales. El CSV generado es un fichero de exportación con ocho bloques identificados en el código; no se afirma que sean ocho bloques legales obligatorios ni que el formato esté aceptado por una administración:</p>
       <ol class="pasos">
-        <li><strong>Datos de Explotación</strong>: Información general de la finca, código REGA del censo ganadero y datos del titular/ADSG.</li>
-        <li><strong>Censo Ganadero</strong>: Cómputo total de animales activos desglosados por especie, sexo y categorías zootécnicas.</li>
-        <li><strong>Movimientos de Ganado</strong>: Altas (compras/nacimientos) y bajas (ventas/muertes) del ciclo actual.</li>
-        <li><strong>Historial Sanitario</strong>: Libro de tratamientos veterinarios, medicamentos recetados, veterinario a cargo y control de periodos de supresión.</li>
-        <li><strong>Reproducción</strong>: Datos reproductivos consolidados (cubriciones, diagnósticos y partos).</li>
-        <li><strong>Producción</strong>: Rendimiento de producción cárnica (pesajes) y láctea (entregas de tanque).</li>
-        <li><strong>Alimentación</strong>: Registro de pienso consumido e imputaciones de pastoreo por rebaño.</li>
-        <li><strong>Incidencias</strong>: Mortalidades, pérdidas de crotales o bajas accidentales registradas.</li>
+        <li><strong>Identificación</strong>: datos de explotación incluidos en el CSV.</li>
+        <li><strong>Censo a fecha</strong>: recuento por especie y total.</li>
+        <li><strong>Entradas</strong> y <strong>Salidas</strong>: movimientos de ganado que estén disponibles.</li>
+        <li><strong>Nacimientos</strong> y <strong>Muertes</strong>: registros encontrados por el recopilador.</li>
+        <li><strong>Tratamientos</strong> y <strong>Saneamientos</strong>: registros sanitarios incluidos en la exportación.</li>
       </ol>
     </section>
 
     <section class="seccion">
       <h2 class="modulo">3. Flujo de Generación y Exportación</h2>
-      <p class="intro-mod">El proceso de consolidación y generación del informe consta de los siguientes pasos:</p>
+      <p class="intro-mod">El comportamiento de interfaz comprobado en el código ofrece estas acciones; no se ha validado la aceptación de los archivos en sistemas externos:</p>
       
       <div class="workflow-stepper">
         <div class="workflow-step">
@@ -63,8 +60,8 @@
         <div class="workflow-arrow">➔</div>
         <div class="workflow-step">
           <div class="workflow-step-num">3</div>
-          <div class="workflow-step-title">Validar</div>
-          <div class="workflow-step-desc">Chequeo de REGA y sanitarios</div>
+          <div class="workflow-step-title">Revisar</div>
+          <div class="workflow-step-desc">Comprueba los datos mostrados</div>
         </div>
         <div class="workflow-arrow">➔</div>
         <div class="workflow-step">
@@ -75,16 +72,16 @@
         <div class="workflow-arrow">➔</div>
         <div class="workflow-step">
           <div class="workflow-step-num">5</div>
-          <div class="workflow-step-title">Compartir</div>
-          <div class="workflow-step-desc">Envío nativo a correo u OCA</div>
+          <div class="workflow-step-title">Guardar o compartir</div>
+          <div class="workflow-step-desc">Según las opciones disponibles del dispositivo</div>
         </div>
       </div>
 
-      <p>Para acceder, dirígete a <span class="ruta">Más → Cuaderno Digital</span> (<code>#/cuaderno</code>). Al abrir la pantalla se recopilan los datos y aparecen las acciones <strong>Exportar PDF Completo</strong>, <strong>Exportar CSV (SIGGAN)</strong> e <strong>Imprimir</strong>.</p>
+      <p>Abre <span class="ruta">Más → Cuaderno Digital</span> en Android o el acceso Cuaderno Digital del grupo Informes en Tauri (<code>#/cuaderno</code>). La vista ofrece acciones para exportar PDF, exportar CSV e imprimir. En escritorio el CSV puede abrir un selector de guardado y, si no está disponible, utiliza la descarga; el PDF usa las opciones de compartir/descarga implementadas para la plataforma. Los nombres exactos y el contenido se cotejaron con <code>js/views/cuaderno-view.js</code>.</p>
+      <p class="intro-mod"><strong>Alcance:</strong> se documenta la interfaz y la estructura generada por el cliente. No se verificaron obligaciones legales, exactitud de los datos de una finca real, conexión con SIGGAN ni aceptación o validez oficial de PDF/CSV.</p>
     </section>
 
-    <div class="pie-manual">Livestock Manager Premium · v4.8.7 · Guía del Usuario Oficial</div>
-  <div class="pie-manual">Livestock Manager Premium · v4.8.7 · Guía del Usuario Oficial</div>
+    <div class="pie-manual">LIVESTOCK MANAGER · Manual de Cuaderno Digital</div>
 </div>
 </body>
 </html>

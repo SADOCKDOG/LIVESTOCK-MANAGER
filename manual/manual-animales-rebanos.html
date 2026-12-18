@@ -18,10 +18,10 @@
 
     <figure style="margin:24px auto; text-align:center; max-width:320px;">
       <img src="img/sc_test_animales_btn.png" alt="Listado de Animales" style="max-width:100%; border:3px solid #1a1a1a; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.15);">
-      <figcaption style="font-size:.82rem; color:#777; margin-top:8px; font-style:italic;">Consola del censo con el listado completo de cabezas de ganado.</figcaption>
+      <figcaption style="font-size:.82rem; color:#777; margin-top:8px; font-style:italic;">Captura histórica; la interfaz actual debe confirmarse en la aplicación instalada.</figcaption>
     </figure>
     <section class="seccion"><h2 class="modulo">Introducción al Módulo de Animales</h2>
- <p class="intro-mod">La gestión de <strong>Animales</strong> es el corazón de Livestock Manager. En la versión 4.8.0 Premium, hemos rediseñado el listado y las fichas para ofrecer una visión 360° de cada individuo, integrando trazabilidad, sanidad y producción en una sola interfaz.</p>
+ <p class="intro-mod">La gestión de <strong>Animales</strong> permite consultar el censo, abrir fichas individuales y acceder a registros relacionados. Esta guía describe funciones observadas en el código actual; la presentación visual puede variar entre Android y Tauri.</p>
 
  <div class="indice"><h3>Índice de Animales</h3>
  <ol><li><a href="#hub">Acceso desde Hub Ganadería</a></li>
@@ -29,19 +29,18 @@
  <li><a href="#filtros">Búsqueda y Filtros de Especie</a></li>
  <li><a href="#alta">Alta Individual (Wizard Premium)</a></li>
  <li><a href="#escaner">Uso de Escáner y NFC</a></li>
- <li><a href="#ficha">Ficha Animal 360°</a></li>
- <li><a href="#trazabilidad">Trazabilidad y SIGGAN</a></li></ol></div></section>
+ <li><a href="#ficha">Ficha Animal 360° y acceso a trazabilidad</a></li></ol></div></section>
 
  <!-- ============================================================= -->
  <section class="seccion" id="hub"><span class="fase-tag hub">Hub Ganadería</span>
  <h2 class="modulo hub">1. Acceso al Hub</h2>
- <p class="intro-mod">La puerta de entrada a tus animales es <span class="ruta">Ganadería</span> en la navegación principal. La ubicación visual puede variar entre las presentaciones móvil y escritorio; ambas llevan al mismo módulo funcional.</p>
+  <p class="intro-mod">Abre <span class="ruta">Ganadería → Animales</span>. En el código, Android presenta los submódulos de Ganadería en un carrusel y Tauri los ofrece en su navegación lateral; no se presupone que los controles tengan idéntica presentación.</p>
  
     <div class="workflow-stepper">
       <div class="workflow-step">
         <div class="workflow-step-num">1</div>
         <div class="workflow-step-title">Identificación</div>
-        <div class="workflow-step-desc">Escanear o escribir Crotal (ES+12)</div>
+        <div class="workflow-step-desc">Identificador según especie y tipo</div>
       </div>
       <div class="workflow-arrow">➔</div>
       <div class="workflow-step">
@@ -67,7 +66,7 @@
       <div class="workflow-step">
         <div class="workflow-step-num">1</div>
         <div class="workflow-step-title">Identificación</div>
-        <div class="workflow-step-desc">Escanear o escribir Crotal (ES+12)</div>
+        <div class="workflow-step-desc">Identificador según especie y tipo</div>
       </div>
       <div class="workflow-arrow">➔</div>
       <div class="workflow-step">
@@ -83,8 +82,8 @@
       </div>
     </div>
     
- <ol class="pasos"><li><strong>Tarjetas de Animal</strong>: Cada tarjeta es un resumen vivo. El color del borde izquierdo indica el estado sanitario o comercial.</li>
- <li><strong>Resumen por Especie</strong>: Los badges superiores indican cuántas cabezas tienes de cada especie (Vacas, Ovejas, etc.).</li>
+  <ol class="pasos"><li><strong>Vistas</strong>: El listado permite alternar entre tarjetas y tabla; la tabla incluye identificación, especie, sexo, raza, rebaño y estado.</li>
+  <li><strong>Resumen por Especie</strong>: La cabecera muestra cantidades por especie, además de los totales y estados del censo.</li>
  <li><strong>Acceso a Ficha</strong>: Pulsa sobre cualquier tarjeta para abrir la visión detallada del animal.</li></ol></section>
 
  <!-- ============================================================= -->
@@ -98,13 +97,13 @@
  <!-- ============================================================= -->
  <section class="seccion" id="alta"><span class="fase-tag">Registro</span>
  <h2 class="modulo">4. Alta de Animal (Wizard Premium)</h2>
- <p class="intro-mod">El nuevo asistente de alta garantiza que no olvides ningún dato legal.</p>
+ <p class="intro-mod">Abre la ficha nueva desde el listado de Animales. El formulario reúne identificación, especie, raza, sexo, datos de alta, rebaño y otros campos; cuáles se muestran depende de la especie y de la opción seleccionada.</p>
  
     <div class="workflow-stepper">
       <div class="workflow-step">
         <div class="workflow-step-num">1</div>
         <div class="workflow-step-title">Identificación</div>
-        <div class="workflow-step-desc">Escanear o escribir Crotal (ES+12)</div>
+        <div class="workflow-step-desc">Identificación según especie y tipo</div>
       </div>
       <div class="workflow-arrow">➔</div>
       <div class="workflow-step">
@@ -116,13 +115,13 @@
       <div class="workflow-step">
         <div class="workflow-step-num">3</div>
         <div class="workflow-step-title">Ubicación</div>
-        <div class="workflow-step-desc">Asignar a Zona y Rebaño</div>
+        <div class="workflow-step-desc">Datos del animal y ubicación</div>
       </div>
     </div>
     
- <ol class="pasos"><li><strong>Validación de Crotal</strong>: Introduce el número. Si el formato es ES + 12 dígitos, el campo brilla en dorado. Si el animal ya existe, la app te avisará.</li>
- <li><strong>Asociación de Rebaño</strong>: Es obligatorio asociar el animal a un rebaño existente para que herede su ubicación (Zona).</li>
- <li><strong>Datos de Producción</strong>: Indica peso inicial y fecha de nacimiento para activar el cálculo automático de GMD (Ganancia Media Diaria).</li></ol></section>
+ <ol class="pasos"><li><strong>Identificación</strong>: Selecciona la especie y el tipo de identificador que correspondan y completa los campos solicitados. No todos los identificadores siguen el formato ES + 12 dígitos.</li>
+  <li><strong>Rebaño</strong>: Puedes asignar el animal a un rebaño desde el campo correspondiente; no se presenta como requisito universal del formulario.</li>
+  <li><strong>Datos</strong>: El formulario contempla, entre otros, peso inicial y fecha de nacimiento. El cálculo de GMD se basa en registros de pesaje, no se activa por introducir esos dos campos.</li></ol></section>
 
  <!-- ============================================================= -->
  <section class="seccion" id="escaner"><span class="fase-tag">Tecnología</span>
@@ -141,7 +140,7 @@
       <div class="workflow-step">
         <div class="workflow-step-num">1</div>
         <div class="workflow-step-title">Identificación</div>
-        <div class="workflow-step-desc">Escanear o escribir Crotal (ES+12)</div>
+        <div class="workflow-step-desc">Identificador según especie y tipo</div>
       </div>
       <div class="workflow-arrow">➔</div>
       <div class="workflow-step">

@@ -3,340 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>06. Configuración & Documentos — Manual LIVESTOCK MANAGER v4.10.4</title>
+  <title>Configuración y documentos — Manual LIVESTOCK MANAGER</title>
   <link rel="stylesheet" href="css/estilo-manual.css">
   <link rel="stylesheet" href="../css/design-tokens.css">
 </head>
 <body>
   <header class="manual-header">
     <div class="header-content">
-      <a href="index.html" class="back-link" aria-label="Volver al indice">&larr;</a>
+      <a href="index.html" class="back-link" aria-label="Volver al índice">&larr;</a>
       <div class="title-block">
-        <h1>06. Configuración & Documentos</h1>
-        <p class="version">Multi-finca Free/Premium &middot; 8 Documentos Unificados &middot; Trazabilidad 360° &middot; RFID</p>
+        <h1>Configuración y documentos</h1>
+        <p class="version">Ajustes, seguridad, archivo DIMOE y rutas relacionadas</p>
       </div>
     </div>
   </header>
 
-  <nav class="module-toc" aria-label="Tabla de contenidos del modulo">
+  <nav class="module-toc" aria-label="Tabla de contenidos">
     <ul>
-      <li><a href="#ajustes">1. Ajustes Generales & Multi-finca</a></li>
-      <li><a href="#fincas">2. Gestion Fincas (Free 1 / Premium Ilimitadas)</a></li>
-      <li><a href="#documentos">3. 8 Tipos Documentos Unificados</a></li>
-      <li><a href="#cuaderno">4. Cuaderno Digital RD 787/2023 (CSV SIGGAN 8 Secciones)</a></li>
-      <li><a href="#trazabilidad">5. Trazabilidad 360° (6 Fuentes)</a></li>
-      <li><a href="#subexplotaciones">6. Subexplotaciones SIGGAN / BADIGEX</a></li>
-      <li><a href="#agenda">7. Agenda & Recordatorios</a></li>
-      <li><a href="#patrimonio">8. Patrimonio & ICA por Animal</a></li>
-      <li><a href="#rfid">9. Importador RFID desde Excel/CSV</a></li>
-      <li><a href="#demo">10. Datos Demo CHAMORRO</a></li>
-      <li><a href="manual-herramientas.html">Guía actualizada de Herramientas, Agenda y soporte &rarr;</a></li>
+      <li><a href="#ajustes">1. Ajustes</a></li>
+      <li><a href="#sistema">2. Sistema y seguridad</a></li>
+      <li><a href="#documentos">3. Documentos DIMOE</a></li>
+      <li><a href="#cuaderno">4. Cuaderno Digital</a></li>
+      <li><a href="#alcance">5. Alcance y fuentes</a></li>
+      <li><a href="#pendientes">6. Cobertura documental pendiente</a></li>
     </ul>
   </nav>
 
   <main class="manual-main">
-
-    <!-- 1. AJUSTES GENERALES -->
     <section id="ajustes" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-orange">Ajustes</span>
-        <h2>1. Ajustes Generales & Multi-finca</h2>
-        <p class="section-desc">La pantalla <code>#/ajustes</code> reúne el sistema de promoción (si aplica), resumen del sistema, finca activa, fincas, ADSG, objetivos, especies, alertas, guías interactivas y ayuda/soporte. Desde «Gestionar Sistema» se accede a <code>#/sistema</code>, con las pestañas Interfaz, Seguridad y Auditoría. Las opciones de backup están en Sistema → Seguridad, no directamente en Ajustes.</p>
-        <div class="route-info"><code>js/views/ajustes-view.js</code> &middot; <code>window.AjustesView</code></div>
+        <h2>1. Ajustes</h2>
+        <p class="section-desc">Abre <code>#/ajustes</code>. La vista agrupa opciones de la finca activa, preferencias de la aplicación, ayuda y soporte.</p>
+        <div class="route-info"><code>js/views/ajustes-view.js</code> · <code>js/app.js</code></div>
       </div>
-
-      <h3>1.1 Áreas visibles en Ajustes</h3>
-      <table class="feature-table">
-        <thead><tr><th>Seccion</th><th>Contenido</th><th>Acciones</th></tr></thead>
-        <tbody>
-          <tr><td>Finca activa y Mis fincas</td><td>Resumen de la finca activa, edición y selección de finca</td><td>Editar datos, gestionar zonas y cambiar de finca</td></tr>
-          <tr><td>Sanidad ganadera (ADSG)</td><td>Listado de ADSG asociadas a la explotación</td><td>Añadir o editar registros</td></tr>
-          <tr><td>Objetivos y especies</td><td>Configuración de objetivos productivos y especies</td><td>Modificar objetivos y gestionar especies</td></tr>
-          <tr><td>Alertas y guías interactivas</td><td>Preferencias de avisos y guías de la aplicación</td><td>Activar o desactivar opciones y reiniciar guías</td></tr>
-          <tr><td>Soporte y ayuda</td><td>Estado de licencia del soporte y accesos de ayuda</td><td>Consultar el estado y abrir recursos de ayuda</td></tr>
-          <tr><td>Sistema y Seguridad</td><td>Entrada a la pantalla <code>#/sistema</code></td><td>Abrir las pestañas Interfaz, Seguridad y Auditoría</td></tr>
-        </tbody>
-      </table>
-      <div class="screenshot-placeholder" data-shot="ajustes-general">
-  <img src="img/ajustes-general.png" alt="Pantalla ajustes con banner FREE, secciones colapsables, selector finca activo" loading="lazy">
-  <span class="shot-label">[CAPTURA] ajustes-general.png</span>
-  <span class="shot-desc">Pantalla ajustes con banner FREE, secciones colapsables, selector finca activo</span>
-</div>
+      <p>En Android, Ajustes está en el menú <strong>Más</strong>. En Tauri, aparece en el grupo lateral <strong>Herramientas</strong>. La ruta es compartida, aunque la ubicación visual cambia.</p>
+      <p>Entre las áreas representadas por la vista están los datos de la finca activa y el acceso a sus zonas, el selector de fincas, ADSG, objetivos, especies, preferencias de alertas y guías interactivas, y accesos de ayuda/soporte. Los controles que se muestran pueden depender del contexto de la finca y de las condiciones de plan que evalúa el cliente.</p>
+      <p>Desde el resumen <strong>Sistema y Seguridad</strong> se abre <code>#/sistema</code>. Los controles para exportar e importar una copia se encuentran en su pestaña <strong>Seguridad</strong>, no directamente en la pantalla principal de Ajustes.</p>
     </section>
 
-    <!-- 2. GESTION FINCAS -->
-    <section id="fincas" class="module-section">
+    <section id="sistema" class="module-section">
       <div class="section-header">
-        <span class="section-badge badge-gold">Fincas</span>
-        <h2>2. Gestion Fincas (Free 1 / Premium Ilimitadas)</h2>
-        <p class="section-desc">Modelo <code>Fincas</code> + <code>PremiumManager</code>. Limites en <code>.save()</code> verificados por <code>PremiumQA.runAll()</code>.</p>
+        <span class="section-badge badge-purple">Sistema</span>
+        <h2>2. Sistema y seguridad</h2>
+        <p class="section-desc"><code>#/sistema</code> muestra las pestañas Interfaz, Seguridad y Auditoría.</p>
+        <div class="route-info"><code>js/views/config-sistema-view.js</code> · <code>js/app.js</code></div>
       </div>
-
-      <h3>2.1 Limites Free vs Premium</h3>
-      <table class="feature-table">
-        <thead><tr><th>Recurso</th><th>FREE</th><th>PREMIUM</th><th>Validacion</th></tr></thead>
-        <tbody>
-          <tr><td>Fincas simultaneas</td><td>1</td><td>Ilimitadas</td><td><code>Fincas.count() >= 1 && isFree()</code> bloquea nueva</td></tr>
-          <tr><td>Animales por finca</td><td>15</td><td>Ilimitados</td><td><code>Animales.count(fincaId) >= 15 && isFree()</code> bloquea alta</td></tr>
-          <tr><td>Gastos por finca</td><td>30</td><td>Ilimitados</td><td><code>Gastos.count(fincaId) >= 30 && isFree()</code> bloquea gasto</td></tr>
-          <tr><td>Copias de seguridad</td><td>Exportar/importar bloqueados por el plan; la preferencia automática aparece en Seguridad</td><td>Exportar/importar disponibles; también aparece la preferencia automática</td><td>No se confirma en esta guía el calendario ni el resultado automático; consulta Herramientas → Sistema → Seguridad</td></tr>
-          <tr><td>Informes multi-finca</td><td>No</td><td>Si</td><td>Selector finca en InformesView</td></tr>
-          <tr><td>Export PDF completo</td><td>No</td><td>Si</td><td>Boton exportar informes</td></tr>
-          <tr><td>Export Excel multi-hoja</td><td>No</td><td>Si</td><td>InformesView.exportExcel()</td></tr>
-          <tr><td>CSV SIGGAN completo</td><td>No</td><td>Si</td><td>Cuaderno digital 8 secciones</td></tr>
-        </tbody>
-      </table>
-
-      <h3>2.2 Wizard Finca (Nueva / Editar)</h3>
-      <p>Ver Modulo 01, seccion 6.3. Dos modos: <strong>Nueva Finca (1 paso)</strong> y <strong>Editar Finca Activa (3 pasos)</strong>.</p>
       <ul class="feature-list">
-        <li><strong>Paso 1 Datos Generales + ADSG:</strong> Nombre, propietario, REGA (input-rega-std max 14), CEA, NIF/CIF, telefono, direccion, capacidad max, CCAA, tipo explotacion SIGGAN/BADIGEX, sistema explotacion, flags leche/carne, calificacion sanitaria, Guia 365, especies autorizadas, Explotacion Lidia, ADSG completa</li>
-        <li><strong>Paso 2 Contrato Lacteo INFOLAC:</strong> N&ordm; contrato, fecha fin, comprador, N&ordm; INFOLAC. Aviso si tipo explotacion leche/mixto: contrato obligatorio 1 ano minimo</li>
-        <li><strong>Paso 3 Instalaciones Lacteas Letra Q:</strong> Solo si flag LECHE. Codigo Letra Q (T-PP-NNNNN), Clasificacion zootecnica compatible, Plazas vacuno leche, Cubiculos, Superficie descanso, Comedero lineal. Si >300 plazas: balsa purines, evaluacion ambiental</li>
+        <li><strong>Interfaz:</strong> preferencias visuales y regionales, incluidos tema, formatos de fecha/moneda y color de acento.</li>
+        <li><strong>Seguridad:</strong> controles para exportar e importar datos locales, una preferencia de copia automática al cerrar sesión y una acción para limpiar la caché.</li>
+        <li><strong>Auditoría:</strong> consulta de los registros locales de actividad disponibles para la finca.</li>
       </ul>
-
-      <h3>2.3 Cambio Finca Activa</h3>
-      <ul class="feature-list">
-        <li>Selector en Ajustes + Header Dashboard (click nombre finca)</li>
-        <li><code>App.setFincaActiva(fincaId)</code> -> recarga navegacion menu + vistas + flags modo</li>
-        <li>Persiste <code>fincaActivaId</code> en <code>Configuracion</code> (IndexedDB)</li>
-        <li>Recarga carruseles Ganaderia/Explotacion/Comercializacion con auto-fallback tabs</li>
-      </ul>
+      <p>La exportación/importación actúa sobre datos locales. Antes de importar, conserva una copia independiente y comprueba la procedencia del archivo: los registros con identificadores coincidentes pueden actualizarse. No se recomienda ensayar una restauración sobre datos reales.</p>
+      <p>La interfaz comprueba condiciones de plan antes de algunas acciones. Esta auditoría no consultó Google Play ni Microsoft Store y no valida compras, licencias, derechos Premium, activación ni disponibilidad comercial. El control visible en una pantalla no acredita el estado de una cuenta o una tienda.</p>
     </section>
 
-    <!-- 3. DOCUMENTOS UNIFICADOS -->
     <section id="documentos" class="module-section">
       <div class="section-header">
-        <span class="section-badge badge-purple">Documentos</span>
-        <h2>3. 8 Tipos Documentos Unificados (<code>documentos_legales</code>)</h2>
-        <p class="section-desc">Modelo unico para todos los documentos legales/administrativos. Tipo discrimina estructura y validaciones. <code>DocumentViewer</code> comun para PDFs.</p>
-        <div class="route-info"><code>js/models/documentos-legales.js</code> &middot; <code>App.DocumentosLegales</code></div>
-      </div>
-
-      <h3>3.1 Tabla Tipos Documento</h3>
-      <table class="feature-table">
-        <thead><tr><th>Tipo</th><th>Descripcion</th><th>Generado Desde</th><th>Campos Especificos</th></tr></thead>
-        <tbody>
-          <tr><td>DECLARACION_CENSAL</td><td>Censo anual oficial (1 enero)</td><td>Wizard Censo (3 pasos)</td><td>Fecha referencia, desglose especie/categoria, estado tramitacion, &ordm; registro, acuse</td></tr>
-          <tr><td>CENSO_ANUAL</td><td>Censo periodico complementario</td><td>Tramites -> Censo</td><td>Mismo esquema DECLARACION_CENSAL</td></tr>
-          <tr><td>PEDIDO_CROTALES</td><td>Solicitud oficial crotales ADSG</td><td>Wizard Crotales (2 pasos)</td><td>Especie, tipo, cantidad, ADSG, veterinario, CCAA destino SIGGAN/BADIGEX</td></tr>
-          <tr><td>GUIA_MOVIMIENTO</td><td>Guia sanitaria movimiento animales</td><td>Wizard Guia / Venta Masiva</td><td>Origen/Destino REGA, animales (crotales), transportista, guia oficial, motivo, CCAA</td></tr>
-          <tr><td>DIMOE</td><td>Doc. Identificacion Movimiento Orden Expedicion</td><td>Auto: Wizard Venta Masiva</td><td>Numero DIMOE-{ALBARAN}, ICA, guia, comprador, transportista, veterinario auth</td></tr>
-          <tr><td>INFOLAC_DECLARACION</td><td>Declaracion lactea oficial</td><td>Auto: Albaran Leche Wizard</td><td>Estado tramitacion, fecha presentacion, &ordm; registro, acuse, Nº INFOLAC finca</td></tr>
-          <tr><td>ALBARAN_LECHE</td><td>Registro/documento de salida láctea</td><td>Asistente de salida láctea</td><td>Datos de recogida y, según el flujo, analítica y liquidación. No constituye por sí solo certificación normativa.</td></tr>
-          <tr><td>ALBARAN_CARNE</td><td>Albaran venta carne (PDF imprimible)</td><td>Auto: Wizard Venta Masiva</td><td>Animales, ICA, DIMOE, SEUROP, peso canal, precio, comprador, transportista</td></tr>
-        </tbody>
-      </table>
-
-      <h3>3.2 Tramitacion Administrativa (Estados Comunes)</h3>
-      <ul class="feature-list">
-        <li><strong>borrador:</strong> Editables, sin &ordm; registro</li>
-        <li><strong>presentado:</strong> Enviado a administracion, pendiente acuse</li>
-        <li><strong>validado / aceptado:</strong> Confirmado por administracion, <code>acuse_recibo</code> almacenado</li>
-        <li><strong>rechazado / error:</strong> Requiere correccion, motivo almacenado</li>
-        <li><strong>anulado:</strong> Cancelado por usuario, auditoria conservada</li>
-      </ul>
-      <p>Acciones contextuales: Editar (borrador), Reenviar (rechazado), Imprimir (presentado+), Anular (cualquiera menos anulado).</p>
-    </section>
-
-    <!-- 4. CUADERNO DIGITAL -->
-    <section id="cuaderno" class="module-section">
-      <div class="section-header">
-        <span class="section-badge badge-orange">Cuaderno</span>
-        <h2>4. Cuaderno Digital</h2>
-        <p class="section-desc">Pantalla independiente accesible desde Más → Cuaderno Digital (<code>#/cuaderno</code>). La vista actual ofrece acciones para exportar PDF completo, exportar CSV (SIGGAN) e imprimir. No confundirla con la categoría Libros de Informes.</p>
-      </div>
-
-      <h3>4.1 Estructura Export ZIP</h3>
-      <ul class="feature-list">
-        <li><code>TRATAMIENTOS.csv</code> — Fecha, Animal, Producto, Dosis, Via, Veterinario, Retiro carne/leche, Lote, Receta</li>
-        <li><code>VACUNACIONES.csv</code> — Fecha, Animal/Rebaño, Vacuna, Lote, Veterinario, Dosis, Via, Proxima revacunacion</li>
-        <li><code>CENSO_ANUAL.csv</code> — Fecha referencia, Especie, Categoria, Cabezas, REGA, Certificado</li>
-        <li><code>CROTALES.csv</code> — Fecha pedido, Especie, Tipo, Cantidad, ADSG, Veterinario, Estado</li>
-        <li><code>MOVIMIENTOS.csv</code> — Fecha, Tipo, Origen/Destino REGA, Animales (crotales), Guia, Motivo</li>
-        <li><code>SANEAMIENTOS.csv</code> — Fecha, Tipo (TB/BRU/LEUCO/IBR/PARA), Rebaño, Animales, Resultado, Veterinario, CCAA</li>
-        <li><code>FITOSANITARIOS.csv</code> — Fecha, Parcela, Producto, Dosis, Plazo seguridad, Apto comercializacion, Operador</li>
-        <li><code>AGENDA.csv</code> — Fecha, Tipo, Titulo, Descripcion, Prioridad, Estado, Recordatorio (seccion complementaria)</li>
-        <li><code>README.md</code> — Instrucciones importacion SIGGAN/BADIGEX/SIA/PIGGAN, version app, fecha generacion</li>
-      </ul>
-
-      <h3>4.2 Validacion Pre-Flight (Bloqueantes)</h3>
-      <div class="callout callout-warning">
-        <strong>[AVISO] Exportacion BLOQUEADA si falla cualquiera:</strong>
+        <span class="section-badge badge-info">Documentos</span>
+        <h2>3. Archivo de documentos DIMOE</h2>
+        <p class="section-desc">El archivo se abre en <code>#/documentos</code> y reúne registros disponibles en la aplicación. No es la pantalla para iniciar la emisión de una guía.</p>
+        <div class="route-info"><code>js/views/documentos-view.js</code> · <code>js/erp-shell.js</code> · <code>index.html</code></div>
       </div>
       <ol class="step-list">
-        <li>REGA finca formato ES + 12 digitos valido (<code>ComunidadesService.validarFormatoREGA</code>)</li>
-        <li>ADSG registrada completa: nombre, codigo, veterinario, colegiado, NIF, vencimiento > hoy</li>
-        <li>NIF/CIF titular valido (formato ESP)</li>
-        <li>Todos los tratamientos: lote medicamento + via + veterinario + colegiado</li>
-        <li>Animales implicados: crotal 15 digitos ISO 11784 completo</li>
-        <li>Movimientos: guia oficial + REGA destino valido + tipo operador destino permitido</li>
-        <li>Vacunaciones: lote vacuna + veterinario + programa ADSG</li>
+        <li>En Android, abre <strong>Más → Documentos DIMOE</strong>. En Tauri, abre <strong>Informes → Documentos DIMOE</strong>.</li>
+        <li>Busca por tipo, número o fecha, o utiliza el selector de tipo. Los filtros visibles son Todos, DIMOE, Facturas, Certificados, DIB y Crotales.</li>
+        <li>Usa <strong>Consultar / Imprimir</strong> para abrir la consulta de registros o <strong>Exportar Todo</strong> para exportar el listado. Las opciones de cada fila dependen del registro.</li>
       </ol>
-      <p>Resultado: Toast verde "Cuaderno digital exportado: CUADERNO_DIGITAL_{REGA}_{YYYYMMDD}.zip" o Modal error detallado por seccion.</p>
+      <p>Para iniciar el flujo de emisión de guías, entra en <strong>ExPro → Trámites → Guías DIMOE</strong>; ese destino es distinto del archivo. Los tipos y estados que aparezcan dependen de los registros existentes y de los almacenes locales que la vista agrega.</p>
+      <p class="callout callout-warning"><strong>Importante:</strong> ver un registro, estado o archivo en la aplicación no demuestra que haya sido presentado, aceptado o validado por SIGGAN, BADIGEX u otra autoridad. No se probaron servicios administrativos remotos.</p>
     </section>
 
-    <!-- 5. TRAZABILIDAD 360° -->
-    <section id="trazabilidad" class="module-section">
+    <section id="cuaderno" class="module-section">
       <div class="section-header">
-        <span class="section-badge badge-info">Trazabilidad</span>
-        <h2>5. Trazabilidad 360° (6 Fuentes Unificadas)</h2>
-        <p class="section-desc">Vista <code>#/trazabilidad</code> o widget en ficha animal. Consolida 6 fuentes en timeline cronologico unico. <code>MotorTrazabilidad</code> + <code>Trazabilidad</code> services.</p>
-        <div class="route-info"><code>js/services/trazabilidad.js</code> &middot; <code>js/services/motortrazabilidad.js</code></div>
+        <span class="section-badge badge-success">Cuaderno</span>
+        <h2>4. Cuaderno Digital</h2>
+        <p class="section-desc">Ruta <code>#/cuaderno</code>. Android lo ofrece desde Más; Tauri, desde el grupo Informes.</p>
+        <div class="route-info"><code>js/views/cuaderno-view.js</code> · <code>js/erp-shell.js</code> · <code>index.html</code></div>
       </div>
-
-      <h3>5.1 Las 6 Fuentes de Trazabilidad</h3>
-      <table class="feature-table">
-        <thead><tr><th>Fuente</th><th>Coleccion/Tabla</th><th>Eventos Tipo</th><th>Identificador Animal</th></tr></thead>
-        <tbody>
-          <tr><td>Produccion Leche</td><td>produccion_leche</td><td>ordeño, entrega_tanque, balance_lacteo</td><td>animal_id (hembras lecheras)</td></tr>
-          <tr><td>Produccion Carne</td><td>pesajes / comercializacion_carne</td><td>pesaje_individual, pesaje_lote, venta</td><td>animal_id / crotal</td></tr>
-          <tr><td>Sanidad</td><td>sanitarios</td><td>tratamiento, vacunacion, saneamiento</td><td>animal_id / rebaño_id</td></tr>
-          <tr><td>Reproduccion</td><td>reproduccion / animales</td><td>celo, ia, diagnostico, parto, aborto, secado</td><td>animal_id (madre/cria)</td></tr>
-          <tr><td>Movimientos</td><td>movimientos / documentos_legales</td><td>entrada, salida, traslado, DIMOE, ICA</td><td>crotal (lista 15 dig)</td></tr>
-          <tr><td>Gastos Imputados</td><td>gastos + registro_eventos</td><td>alimentacion, sanidad, fitosanitario, silo_consumo</td><td>rebaño_id / zona_id / animal_id</td></tr>
-        </tbody>
-      </table>
-
-      <h3>5.2 Vista Trazabilidad Animal (Widget Ficha)</h3>
-      <ul class="feature-list">
-        <li>Timeline cronologico inverso (mas reciente arriba)</li>
-        <li>Icono + color por fuente: Leche (azul), Carne (naranja), Sanidad (rojo), Repro (rosa), Movimientos (verde), Gastos (gris)</li>
-        <li>Expandible: Click -> detalle completo (dosis, veterinario, precio, analitica, etc.)</li>
-        <li>Filtros: Fuente, Fecha rango, Tipo evento</li>
-        <li>Enlace "Ver registro origen" -> navega a vista/edicion correspondiente</li>
-      </ul>
-
-      <h3>5.3 Funciones Clave MotorTrazabilidad</h3>
-      <ul class="feature-list">
-        <li><code>checkSupresion(animalId, tipo: 'carne'|'leche')</code> -> {activa: boolean, diasRestantes: number, motivo: string}</li>
-        <li><code>getTimeline(animalId)</code> -> array unificado 6 fuentes ordenado</li>
-        <li><code>verificarRetiroLeche(rebañoId)</code> -> boolean (bloquea Albaran Leche)</li>
-        <li><code>generarEstructuraAlbaran(tipo, datos)</code> -> estructura PDF Albaran Leche/Carne</li>
-        <li><code>generarDIMOE(ventaData)</code> -> documento DIMOE auto numerado</li>
-      </ul>
+      <p>La pantalla recopila datos locales y proporciona acciones de exportación PDF, exportación CSV e impresión. El PDF imprimible presenta varias secciones de explotación y registros; el CSV se construye con los bloques Identificación, Censo a fecha, Entradas, Salidas, Nacimientos, Muertes, Tratamientos y Saneamientos.</p>
+      <p>Los resultados dependen de la información disponible en la finca activa. Revisa los datos antes de guardar o compartir el archivo. La generación de un PDF/CSV no certifica por sí misma integridad, cumplimiento legal, aceptación por SIGGAN ni presentación ante una autoridad.</p>
     </section>
 
-    <!-- 6. SUBEXPLOTACIONES -->
-    <section id="subexplotaciones" class="module-section">
+    <section id="alcance" class="module-section">
       <div class="section-header">
-        <span class="section-badge badge-purple">SubEx</span>
-        <h2>6. Subexplotaciones SIGGAN / BADIGEX</h2>
-        <p class="section-desc">Gestion de subexplotaciones (explotaciones vinculadas a la principal). REGA propio, ADSG propia, tipo explotacion independiente. Cumple RD 787/2023 y normativa CCAA.</p>
+        <span class="section-badge badge-warning">Alcance</span>
+        <h2>5. Alcance y fuentes</h2>
       </div>
-
-      <h3>6.1 Datos Subexplotacion</h3>
-      <ul class="feature-list">
-        <li>Nombre, REGA propio (ES + 12 dig, validador CCAA), CEA</li>
-        <li>Tipo explotacion SIGGAN/BADIGEX (selector obligatorio)</li>
-        <li>ADSG propia (nombre, codigo, veterinario, colegiado, vencimiento)</li>
-        <li>Especies autorizadas, Capacidad maxima</li>
-        <li>Flags leche/carne independientes de finca principal</li>
-        <li>Estado: Activa / Inactiva / Baja</li>
-      </ul>
-
-      <h3>6.2 Integracion</h3>
-      <ul class="feature-list">
-        <li>Selector subexplotacion en: Wizard Movimiento, Wizard Guia, Venta Masiva (destino), Alta animal (origen)</li>
-        <li>Movimientos entre subexplotaciones: tipo 'traslado', motivo 'traslado_subexplotacion', genera DIMOE interno</li>
-        <li>Censo consolidado: Suma finca principal + subexplotaciones activas</li>
-        <li>Export CSV cuaderno digital incluye subexplotaciones en seccion MOVIMIENTOS</li>
-      </ul>
+      <p>Esta revisión contrasta estáticamente rutas y controles definidos en el cliente. No se ejecutó la aplicación en Android ni en Tauri/WebView2, no se probaron compras/licencias y no se conectó con Worker, SIGGAN, BADIGEX ni otros servicios remotos.</p>
+      <p>Para otras herramientas consulta <a href="manual-herramientas.html">Herramientas</a>, para el archivo documental <a href="manual-gestion-documental.html">Gestión Documental</a>, y para el detalle de soporte <a href="manual-soporte-ia.html">Soporte técnico con IA</a>.</p>
+      <p>Los temas que antes se agrupaban en esta guía tienen manuales propios: <a href="manual-animales-rebanos.html">gestión de animales y registros por animal</a>, <a href="manual-trazabilidad.html">trazabilidad</a>, <a href="manual-zonas.html">zonas de explotación</a> y <a href="manual-herramientas.html">Agenda e importación RFID</a>. La disponibilidad concreta depende de la navegación y configuración de la aplicación.</p>
+      <p>Fuentes de interfaz: <code>js/views/ajustes-view.js</code>, <code>js/views/config-sistema-view.js</code>, <code>js/views/documentos-view.js</code>, <code>js/views/cuaderno-view.js</code>, <code>js/erp-shell.js</code>, <code>js/app.js</code> e <code>index.html</code>.</p>
     </section>
 
-    <!-- 7. AGENDA -->
-    <section id="agenda" class="module-section">
+    <section id="pendientes" class="module-section">
       <div class="section-header">
-        <span class="section-badge badge-pink">Agenda</span>
-        <h2>7. Agenda & Recordatorios</h2>
-      <p class="section-desc">Lista de tareas de la finca activa, con filtros por módulo y estado. Puede integrarse como widget en otras vistas. <code>AgendaView</code> y <code>AgendaService</code>. No se documenta como calendario mensual ni se da por confirmada aquí la programación de notificaciones push.</p>
+        <span class="section-badge badge-warning">Pendiente</span>
+        <h2>6. Cobertura documental pendiente</h2>
       </div>
-
-      <h3>7.1 Filtros y acciones</h3>
-      <p>La vista actual ofrece las pestañas Todos, Animales, Rebaños, Sanidad, Carne y Leche; filtros Pendientes/Completadas; búsqueda por tarea, módulo o descripción; y selector de prioridad. Permite crear, editar, completar y eliminar tareas. La eliminación solicita confirmación. Consulta <a href="manual-herramientas.html#agenda">Herramientas → Agenda</a> para el mapa actualizado.</p>
-    </section>
-
-    <!-- 8. PATRIMONIO & ICA -->
-    <section id="patrimonio" class="module-section">
-      <div class="section-header">
-        <span class="section-badge badge-gold">Patrimonio</span>
-        <h2>8. Patrimonio & ICA por Animal (Solo Flag CARNE)</h2>
-        <p class="section-desc">Inventario valorado del ganado (ICA - Indice de Capacidad Aprovisionamiento). Solo visible si <code>flag CARNE = true</code>. Ver Modulo 01, seccion 4 Patrimoio.</p>
-      </div>
-
-      <h3>8.1 Calculo ICA por Animal</h3>
+      <p>Esta guía antes reunía temas que aún no tienen aquí una descripción detallada cotejada. No se consideran cubiertos por el mero hecho de conservar guías antiguas:</p>
       <ul class="feature-list">
-        <li><strong>Valor base:</strong> Segun especie, categoria, raza, edad (tabla referencias MAPA/SIGGAN)</li>
-        <li><strong>Plusvalia produccion:</strong> Leche (litros x precio), Carne (pesajes x GMD x precio canal)</li>
-        <li><strong>Depreciacion:</strong> Edad > optima (vacas > 6 anos, terneros > 18m) -5%/ano</li>
-        <li><strong>Costes acumulados:</strong> Compra + Sanidad + Alimentacion (imputados)</li>
-        <li><strong>ICA FINAL = Valor base + Plusvalia - Depreciacion - Costes</strong></li>
-      </ul>
-
-      <h3>8.2 Vista Patrimonio (Ganaderia Submodulo)</h3>
-      <ul class="feature-list">
-        <li>Tabla: Animal, Crotal, Especie, Categoria, Edad, ICA actual, Valor compra, Costes totales, Plusvalia, Depreciacion</li>
-        <li>Totales: ICA total finca, Inversion total, Plusvalia neta, ROI %</li>
-        <li>Grafica evolucion ICA 6 meses (linea por rebaño)</li>
-        <li>Filtros: Rebaño, Especie, Categoria, Rango ICA</li>
-        <li>Export Excel/CSV para analisis contable</li>
+        <li><strong>Gestión de fincas y límites por plan:</strong> pendiente revisar el asistente de alta/edición y contrastar las condiciones actuales. <a href="guia-free-premium.html">La guía Free/Premium es heredada y no está validada.</a></li>
+        <li><strong>Subexplotaciones SIGGAN/BADIGEX:</strong> pendiente contrastar el flujo y sus estados. <a href="guia-siggan-badigex.html">La guía existente requiere auditoría.</a></li>
+        <li><strong>Patrimonio/ICA:</strong> pendiente cotejar fórmulas, métricas, filtros y exportaciones con el renderizador actual.</li>
+        <li><strong>Datos demo CHAMORRO:</strong> cualquier flujo descrito en la <a href="guia-demo-chamorro.html">guía demo</a> se considera histórico hasta volver a probarlo con datos controlados.</li>
       </ul>
     </section>
 
-    <!-- 9. Importación RFID -->
-    <section id="rfid" class="module-section">
-      <div class="section-header">
-        <span class="section-badge badge-success">RFID</span>
-        <h2>9. Importador RFID desde Excel/CSV</h2>
-        <p class="section-desc">La herramienta actual importa registros de actividad desde archivos Excel/CSV reconocidos. No equivale a importar una lista genérica de crotales ni confirma por sí sola el uso de NFC o Bluetooth.</p>
-      </div>
-      <p>Acceso: Herramientas → Importar RFID (<code>#/importar-rfid</code>). Selecciona un archivo <code>.xlsx</code>, <code>.xls</code> o <code>.csv</code>. El sistema detecta el tipo por las cabeceras; si la detección es ambigua, selecciónalo manualmente. Pulsa Importar y revisa el resumen de filas correctas y errores. Los animales deben estar dados de alta previamente. No se publican aquí columnas universales: consulta <a href="manual-herramientas.html#rfid">la guía del importador RFID</a> y el formato que exporta el equipo lector.</p>
-    </section>
-
-    <!-- 10. DEMO CHAMORRO -->
-    <section id="demo" class="module-section">
-      <div class="section-header">
-        <span class="section-badge badge-info">Demo</span>
-        <h2>10. Datos Demo CHAMORRO — Configuracion & Documentos</h2>
-        <p class="section-desc">Finca demo con todos los datos para probar configuracion multi-finca, documentos, cuaderno digital, trazabilidad, RFID.</p>
-      </div>
-
-      <h3>10.1 Precarga Configuracion</h3>
-      <div class="demo-grid">
-        <div class="demo-item"><strong>Finca Principal:</strong> "Ganaderia CHAMORRO (DEMO)" Andalucia + Subexplotacion Extremadura</div>
-        <div class="demo-item"><strong>ADSG Principal:</strong> Codigo, veterinario, colegiado, vigente > 1 ano</div>
-        <div class="demo-item"><strong>Subexplotacion:</strong> "CHAMORRO EXTREMADURA" REGA propio, ADSG propia, flags independientes</div>
-        <div class="demo-item"><strong>Documentos Legales:</strong> 2 Declaraciones censal (borrador/presentado), 1 Pedido crotales, 3 Guias movimiento, 2 DIMOE, 3 INFOLAC, 5 Albaranes leche, 4 Albaranes carne</div>
-        <div class="demo-item"><strong>Cuaderno Digital:</strong> 8 secciones CSV listas, pre-flight OK -> ZIP exportable</div>
-        <div class="demo-item"><strong>Trazabilidad:</strong> 6 fuentes pobladas para 8 animales -> timeline completo</div>
-        <div class="demo-item"><strong>Agenda:</strong> 10+ eventos: supresiones, vacunaciones, saneamientos, contratos, PAC</div>
-        <div class="demo-item"><strong>Patrimonio:</strong> 8 animales con ICA calculado, grafica evolucion 6 meses</div>
-        <div class="demo-item"><strong>RFID:</strong> 5 animales con rfid_uid simulado, 3 sin RFID (para probar creacion)</div>
-      </div>
-
-      <h3>10.2 Pruebas Clave en Demo</h3>
-      <ul class="feature-list">
-        <li>Cambio finca Principal <-> Subexplotacion -> recarga flags, navegacion, carruseles</li>
-        <li>Export Cuaderno Digital -> ZIP 8 CSV + README, pre-flight verde</li>
-        <li>Trazabilidad animal (ficha edicion) -> 6 fuentes timeline, enlaces origen</li>
-        <li>NFC Scan (simulado) -> busca animal por rfid_uid, rellena ficha</li>
-        <li>Importar Crotales CSV -> valida 15 dig, crea animales, reporte errores</li>
-        <li>Wizard Finca Editar Paso 3 Letra Q -> validaciones condicionales >300 plazas</li>
-        <li>Agenda -> recordatorios push locales (simulados), tap -> deep link vista</li>
-      </ul>
-    </section>
-
-    <!-- Navegación final -->
     <nav class="module-nav-bottom">
-      <a href="manual-sanidad-reproduccion.html" class="nav-btn">&larr; Anterior: Sanidad & Reproduccion</a>
-      <a href="index.html" class="nav-btn nav-btn-primary">Volver al Indice General &rarr;</a>
+      <a href="manual-herramientas.html" class="nav-btn">&larr; Herramientas</a>
+      <a href="index.html" class="nav-btn nav-btn-primary">Volver al índice general &rarr;</a>
     </nav>
-
   </main>
 
   <footer class="manual-footer">
-    <p>LIVESTOCK MANAGER v4.10.4 — Manual Profesional &middot; Modulo 06/06</p>
-    <p class="copyright">SIGGAN &middot; BADIGEX &middot; RD 787/2023 &middot; RD 989/2022 &middot; Generado 2026-08-07</p>
+    <p>LIVESTOCK MANAGER — Configuración y documentos</p>
+    <p class="copyright">Rutas e interfaz cotejadas con el código local; servicios externos no verificados.</p>
   </footer>
 </body>
 </html>
