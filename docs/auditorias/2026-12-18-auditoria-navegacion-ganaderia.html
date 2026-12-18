@@ -43,6 +43,36 @@
       <p>Comprobaciones realizadas en <code>index.html</code>, <code>js/app.js</code>, <code>js/erp-shell.js</code>, <code>js/views/ganaderia-view.js</code>, <code>js/views/animales-view.js</code>, <code>js/views/rebanos-view.js</code>, <code>js/views/sanidad-view.js</code> y <code>js/reproduccion.js</code>. Rutas relevantes: tabla de rutas y manejadores de navegación en <code>js/app.js</code>; selectores de pestaña en <code>js/erp-shell.js</code>; formulario e historial reproductivo en <code>js/views/animales-view.js</code> y <code>js/app.js</code>.</p>
       <p>Queda pendiente cotejar línea por línea los controles, tabs efectivos y acciones de cada formulario sanitario, además de verificar en la ejecución las etiquetas visibles y la equivalencia visual entre Android y WebView2/Tauri. La revisión del código no acredita por sí sola el estado de una compilación publicada.</p>
     </section>
+    <section class="seccion">
+      <h2 class="modulo">Ampliación de auditoría · ExPro, Informes y CoMer</h2>
+      <p>Revisión estática adicional de los catálogos de navegación en <code>js/views/explotacion-view.js</code>, <code>js/views/informes-view.js</code> y <code>js/views/comercializacion-view.js</code>, y contraste con <code>manual/manual-explotacion-produccion.html</code> y <code>manual/manual-informes.html</code>. La lista confirma navegación declarada en código, no la prueba visual/funcional en dispositivos.</p>
+      <table>
+        <thead><tr><th>Área</th><th>Resultado contrastado</th><th>Estado documental / pendiente</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>ExPro, carrusel principal</td>
+            <td>El código declara siete claves: ExPro, Láctea, Silos, Fitosanitarios, Finanzas, Proveedores y Trámites. Láctea contiene cinco subpestañas; Trámites contiene Guías DIMOE, Censo Anual, Crotales, Traslados, Infolac y Archivo.</td>
+            <td>El manual ya enumera siete y seis respectivamente. La imagen llamada <code>explotacion-carrusel-11tabs.png</code> es histórica y no demuestra el carrusel actual; revisar/renovar la captura. No se verificaron todos los campos, validaciones ni estados de cada pantalla y wizard.</td>
+          </tr>
+          <tr>
+            <td>Informes, navegación</td>
+            <td>El catálogo actual tiene cinco categorías y 32 claves de pestaña: General (5), GeGan (6), ExPro (9), CoMer (6) y Libros (6).</td>
+            <td>La suma y los nombres del primer catálogo del manual coinciden. En secciones posteriores se detectan conteos y descripciones contradictorios: General anuncia ocho pestañas aunque el catálogo contiene cinco; GeGan anuncia seis y lista ocho elementos; CoMer anuncia seis y lista siete. Las descripciones de contenido, KPIs y gráficos no se han validado contra cada método de renderizado y deben considerarse pendientes, no inventario actual.</td>
+          </tr>
+          <tr>
+            <td>CoMer, pantalla Comercialización</td>
+            <td>El código construye el carrusel desde las claves leche, carne, compradores, contratos y transportistas, filtradas por módulos permitidos para la explotación.</td>
+            <td>El manual de Informes mezcla reportes de CoMer con pantallas/acciones de venta y albaranes; no son pestañas del carrusel de Comercialización. Falta cotejar la disponibilidad condicional y el contenido de cada vista, formulario y acción.</td>
+          </tr>
+          <tr>
+            <td>Herramientas y Soporte IA</td>
+            <td>Existen guías añadidas en esta fase. Soporte tiene rutas de formulario e historial diferenciadas en el enrutador.</td>
+            <td>La documentación está redactada, pero esta auditoría no constituye una prueba de compras/licencias ni del flujo remoto del Worker. Quedan pendientes verificación en Maestro Android y en Tauri/WebView2, con estados de licencia y respuestas sintéticas.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Prioridad de corrección:</strong> reparar primero las contradicciones objetivas de las secciones General, GeGan y CoMer de Informes; después revisar la exactitud de cada descripción de reporte y sus controles contra las funciones de renderizado. Mantener el changelog histórico, identificando explícitamente las capturas antiguas.</p>
+    </section>
     <nav><a href="../../manual/index.html">Volver al índice de manuales</a></nav>
   </main>
 </body>
