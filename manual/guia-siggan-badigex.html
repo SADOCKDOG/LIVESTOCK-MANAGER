@@ -25,6 +25,7 @@
         <h2>1. Afirmaciones de la documentación de origen</h2>
       </div>
       <p>Esta guía procede de la documentación de LIVESTOCK MANAGER v4.10.4 y conserva afirmaciones de aquella revisión. No demuestra el cumplimiento actual de SIGGAN o BADIGEX ni que cada trámite se presente, valide o envíe a la Administración. Comprueba la pantalla y los requisitos oficiales de tu comunidad antes de usar estos datos.</p>
+      <div class="callout callout-warning"><strong>No usar las secciones siguientes como instrucciones vigentes para tramitar.</strong> Se conservan como material histórico. Una validación local, un PDF/CSV o un estado interno como «presentado» no prueba transmisión, registro ni aceptación por SIGGAN/BADIGEX.</div>
       <table class="feature-table">
         <thead><tr><th>Área descrita</th><th>Afirmación histórica (no revalidada aquí)</th><th>Referencia de origen</th></tr></thead>
         <tbody>
@@ -98,7 +99,7 @@
         <li><strong>Transportista:</strong> ID, Nombre, Matricula, ATG vigente, Desinsectacion vigente</li>
         <li><strong>Fecha:</strong> Fecha sacrificio (Paso 2)</li>
         <li><strong>CCAA:</strong> segun finca origen</li>
-        <li><strong>Estado Tramite:</strong> 'presentado'</li>
+        <li><strong>Estado interno:</strong> el valor histórico «presentado» no acredita presentación ante una autoridad</li>
         <li><strong>Notas:</strong> 'Venta comercial {ALBARAN} · DIMOE DIMOE-{ALBARAN}'</li>
       </ul>
 
@@ -133,7 +134,7 @@
       <ul class="feature-list">
         <li><code>codigo_letra_q</code>: Formato <code>T-PP-NNNNN</code> (ej: E-41-00123) - validacion MAPA</li>
         <li>Aplicable a: Tanque, Cisterna, Muestra</li>
-        <li><code>tipo_movimiento_letra_q</code> (7 tipos RD 989/2022): explotacion_a_cisterna, explotacion_a_rechazo, explotacion_a_establecimiento, cisterna_a_cisterna, cisterna_a_rechazo, cisterna_a_establecimiento</li>
+        <li><code>tipo_movimiento_letra_q</code>: la lista histórica enumera seis valores aunque afirma siete; catálogo y correspondencia normativa pendientes de cotejo</li>
         <li><code>estado_letra_q</code> (4 estados): pendiente, comunicado, rechazado, exento</li>
         <li><code>fecha_limite_comunicacion_letra_q</code>: Calculo automatico <code>MotorLacteo</code> segun tipo agente destino</li>
         <li>Recibo Letra Q: Identificacion productor, Codigo explotacion, Fecha/hora, Litros, Operador, Muestra</li>
@@ -145,7 +146,7 @@
         <li>Fecha presentacion, Numero registro, Acuse recibo</li>
         <li>Numero INFOLAC finca (configurable en Wizard Finca Paso 2)</li>
         <li>Documento legal tipo <code>infolac_declaracion</code> generado auto en Albaran Leche Wizard</li>
-        <li>Contrato lacteo obligatorio 1 ano minimo (tipo explotacion leche/mixto)</li>
+        <li>La afirmación histórica de contrato lácteo obligatorio por un año no se ha validado con el código ni con la normativa; no usar como requisito confirmado</li>
       </ul>
 
       <h3>4.3 Controles Lechero Oficiales DHI</h3>
@@ -157,8 +158,7 @@
 
       <h3>4.4 Calidad Leche (Umbrales por Especie/CCAA)</h3>
       <ul class="feature-list">
-        <li><code>ComunidadesService.getUmbralesCalidadEspecie(ccaa, especie)</code> -> grasa_min, proteina_min, germenes_max, somaticas_max</li>
-        <li><code>ComunidadesService.evaluarCalidadLecheEspecie</code> -> Bloqueante/Alertas semaforo</li>
+        <li>La afirmación de umbrales por CCAA y el carácter bloqueante no están revalidados aquí; no presentarlos como reglas vigentes</li>
         <li>Aflatoxina M1 (Plan PIVCA): Metodo kit_rapido / ELISA / HPLC</li>
         <li>Inhibidores in situ: no_realizada / conforme / no_conforme</li>
         <li>Laboratorios oficiales por CCAA (<code>getLaboratoriosLeche</code>)</li>
@@ -190,10 +190,9 @@
 
       <h3>5.2 Subexplotaciones Multi-CCAA</h3>
       <ul class="feature-list">
-        <li>Finca principal Andalucia + Subexplotacion Extremadura (Demo CHAMORRO)</li>
-        <li>Cada una con REGA propio, ADSG propia, Flags independientes</li>
-        <li>Movimientos entre subexplotaciones: DIMOE interno, tipo 'traslado_subexplotacion'</li>
-        <li>Censo consolidado = Principal + Subexplotaciones activas</li>
+        <li>El seed actual define subexplotaciones dentro de una finca, asociadas a especie. No define con ello una finca extremeña independiente ni acredita REGA, ADSG o flags propios por subexplotación.</li>
+        <li>El modelo permite subdivisiones opcionales y limita a una subexplotación activa por especie. No se verificó un movimiento/traslado entre subexplotaciones ni un DIMOE interno para ese fin.</li>
+        <li>La consolidación del censo entre finca y subexplotaciones, así como el flujo de alta/edición, requieren validación específica; pendiente.</li>
       </ul>
     </section>
 
@@ -225,9 +224,9 @@
     <section class="module-section">
       <div class="section-header">
         <span class="section-badge badge-danger">Pendiente</span>
-      <h2>7. Unico Pendiente: NIF Cebadero (No Aplica)</h2>
+      <h2>7. Cobertura pendiente; no es el único pendiente</h2>
       </div>
-      <p>Marcado como <strong>NO APLICA</strong> en auditoria: El NIF de cebadero no es campo obligatorio en normativa actual SIGGAN/BADIGEX para movimientos de venta a matadero. El comprador (matadero/operador) ya tiene NIF válido. No se implementa campo adicional.</p>
+      <p>La afirmación heredada sobre el NIF de cebadero no está revalidada y no debe tratarse como conclusión normativa. También queda pendiente cotejar los flujos y campos de movimientos, subexplotaciones, Patrimonio/ICA, exportaciones y preguntas frecuentes contra las pantallas/código actuales y las fuentes oficiales aplicables. No se ha comprobado el envío real ni la aceptación de trámites en SIGGAN o BADIGEX.</p>
     </section>
   </main>
 

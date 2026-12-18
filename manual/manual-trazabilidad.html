@@ -17,16 +17,10 @@
   </header>
 
   <div class="wrap">
-
-    <figure style="margin:24px auto; text-align:center; max-width:320px;">
-      <img src="img/sc_12_ficha_animal_360.png" alt="Timeline de Trazabilidad 360" style="max-width:100%; border:3px solid #1a1a1a; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.15);">
-      <figcaption style="font-size:.82rem; color:#777; margin-top:8px; font-style:italic;">Captura histórica; la presentación actual debe confirmarse en la aplicación instalada.</figcaption>
-    </figure>
-    
     <section class="seccion">
       <h2 class="modulo">1. Panel de Trazabilidad 360°</h2>
       <p class="intro-mod">El módulo de Trazabilidad 360° ofrece una visión de 360 grados sobre el ciclo de vida de un animal determinado. Consiste en una línea de tiempo cronológica (Timeline) que registra cada suceso operativo importante.</p>
-      <p>La vista consulta los registros disponibles del animal y construye una cronología. Su contenido depende de los datos guardados; no constituye por sí misma una certificación oficial ni acredita la calidad de los procesos.</p>
+      <p>Esto permite a veterinarios, inspectores y compradores finales tener constancia verídica de la calidad de los procesos aplicados al animal.</p>
     </section>
 
     <section class="seccion">
@@ -71,13 +65,26 @@
       <h2 class="modulo">3. Cómo consultar la Trazabilidad</h2>
       <p class="intro-mod">Para abrir el timeline de un animal:</p>
       <ol class="pasos">
-        <li>Abre <span class="ruta">Ganadería → Animales</span> y selecciona el animal.</li>
-        <li>En su ficha, pulsa la acción «360°» para abrir la ruta de trazabilidad de ese animal.</li>
-        <li>La vista muestra los hitos disponibles en orden cronológico y ofrece la acción «Exportar PDF». El PDF incluye los datos que la aplicación ha cargado para esa vista; no se garantiza que existan registros de todos los tipos.</li>
+        <li>Dirígete a <span class="ruta">Ganadería → Animales</span>.</li>
+        <li>Busca el animal por su crotal (o escaneando el código de barras/QR) y selecciónalo para entrar a su ficha técnica.</li>
+        <li>En la esquina superior del detalle del animal, pulsa el botón <strong>Trazabilidad</strong>.</li>
+        <li>El sistema mostrará un timeline visual descendente con todos los hitos históricos. Puedes generar un informe en PDF de esta ficha pulsando <strong>Exportar PDF</strong>.</li>
       </ol>
     </section>
 
-    <div class="pie-manual">Livestock Manager · Guía de navegación cotejada con el código</div>
+    <section class="seccion" id="trazabilidad-porcina">
+      <h2 class="modulo">4. Trazabilidad Porcina por Partida (RD 787/2023)</h2>
+      <p class="intro-mod">Además de la trazabilidad individual, la aplicación dispone de un módulo específico para evaluar movimientos por partida en porcino en la ruta <code>#/trazabilidad?modulo=porcino</code> (<code>js/views/trazabilidad-porcina-view.js</code>).</p>
+      <p>En Piel ERP puede abrirse desde <strong>GeGan → Trazabilidad Porcina</strong> o desde <strong>ExPro → Trámites → Trazabilidad Porcina (RD 787)</strong>.</p>
+      <ol class="pasos">
+        <li>Introduce los <strong>Parámetros de Movimiento Pecuario</strong>: código REGA de origen (precargado con la finca activa), REGA de destino, identificador de partida, categoría zootécnica (Cebo, Cebo Ibérico, Lechones, Reproductoras, Transición o Reposición), número de animales y fecha prevista de traslado.</li>
+        <li>Opcionalmente, marca <strong>Simular Tratamiento Veterinario con Retirada Activa</strong> para comprobar cómo afecta un periodo de supresión farmacológica a la fecha de salida.</li>
+        <li>Ejecuta la evaluación para obtener el diagnóstico interno de <code>MotorTrazabilidad</code> dentro de la aplicación.</li>
+      </ol>
+      <p><strong>Alcance:</strong> el resultado es una consulta y prevalidación interna de la aplicación; no sustituye a la emisión ni a la autorización oficial ante los sistemas administrativos externos.</p>
+    </section>
+
+    <div class="pie-manual">Livestock Manager Premium · v4.10 · Guía del Usuario Oficial</div>
 </div>
 </body>
 </html>

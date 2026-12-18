@@ -19,17 +19,18 @@
   <div class="wrap">
     <section class="seccion">
       <h2 class="modulo">1. Panel de Inteligencia Analítica</h2>
-      <p class="intro-mod">El módulo de Informes Premium centraliza toda la analítica avanzada de Livestock Manager para proporcionarte una visión de negocio clara y facilitar la toma de decisiones estratégicas y contables.</p>
+    <p class="intro-mod">La pantalla de Informes reúne resúmenes y desgloses calculados a partir de los registros de la explotación activa. Las métricas disponibles dependen de la pestaña y de los datos registrados; sus resultados son informativos y no sustituyen una comprobación contable o normativa.</p>
     </section>
 
     <section class="seccion">
       <h2 class="modulo">2. Categorías de Informes</h2>
       <p class="intro-mod">La pantalla actual <code>#/informes</code> se organiza en cinco categorías. Las subpestañas exactas se enumeran en <code>manual-informes.html</code>; este documento resume áreas temáticas, no nombres de pestañas.</p>
       <ol class="pasos">
-        <li><strong>Resumen General</strong>: Indicadores clave (KPIs), comparativa de rendimiento por finca y buzón de alertas críticas del sistema.</li>
-        <li><strong>Producción</strong>: Gráficos de evolución del peso cárnico, curvas de lactación y producción del tanque de leche, eficiencia reproductiva y libro fitosanitario.</li>
-        <li><strong>Finanzas</strong>: Balances contables de Pérdidas y Ganancias (P y G), flujos de caja históricos, cálculo del punto de equilibrio (Break-even), subvenciones de la PAC e imputación analítica de costes unitarios por animal.</li>
-        <li><strong>Comercial</strong>: Historial de ventas, rotación de censo, aforos de carga y desglose comercial de proveedores y compradores.</li>
+        <li><strong>General</strong>: resumen, desglose por finca, alertas, eficiencia y rentabilidad por especie.</li>
+        <li><strong>GeGan</strong>: informes de censo, rotación, reproducción, sanidad, producción cárnica y coste por animal.</li>
+        <li><strong>ExPro</strong>: informes de producción, leche, curvas, aforos, fitosanitarios, silos, trámites, proveedores y gastos.</li>
+        <li><strong>CoMer</strong>: informes de ventas, márgenes, compradores, contratos, transportistas y albaranes.</li>
+        <li><strong>Libros</strong>: P y G, flujo de caja, punto de equilibrio, subvenciones, exportación y REGA. «Exportar» ofrece ficheros desde el cliente; su generación no demuestra presentación o aceptación en un sistema externo.</li>
       </ol>
     </section>
 
@@ -41,7 +42,7 @@
         <div class="workflow-step">
           <div class="workflow-step-num">1</div>
           <div class="workflow-step-title">Filtrar</div>
-          <div class="workflow-step-desc">Seleccionar fechas y fincas</div>
+          <div class="workflow-step-desc">Elegir categoría e informe; se consulta la finca activa</div>
         </div>
         <div class="workflow-arrow">➔</div>
         <div class="workflow-step">
@@ -53,21 +54,20 @@
         <div class="workflow-step">
           <div class="workflow-step-num">3</div>
           <div class="workflow-step-title">Exportar</div>
-          <div class="workflow-step-desc">Generar Excel o PDF Premium</div>
+          <div class="workflow-step-desc">Usar PDF por sección, PDF completo o Excel donde aparezcan esas acciones</div>
         </div>
         <div class="workflow-arrow">➔</div>
         <div class="workflow-step">
           <div class="workflow-step-num">4</div>
           <div class="workflow-step-title">Compartir</div>
-          <div class="workflow-step-desc">Envío nativo a socios o asesor</div>
+          <div class="workflow-step-desc">La opción de compartir puede depender de la plataforma</div>
         </div>
       </div>
 
-      <p>Accede desde <span class="ruta">Más → Informes</span> (<code>#/informes</code>). La categoría «Libros» incluye la subpestaña «Exportar». Las opciones y formatos disponibles se muestran en esa pantalla; no se garantiza que todas las exportaciones sean compatibles con cualquier hoja de cálculo.</p>
+      <p>Accede desde <span class="ruta">Más → Informes</span> (<code>#/informes</code>). Los controles comunes de exportación ofrecen PDF de la sección, Excel y PDF completo; la acción de compartir intenta usar los mecanismos disponibles y puede ofrecer un reintento. Los filtros y periodos no son uniformes: dependen de cada informe. La subpestaña «Exportar» de Libros es distinta y ofrece exportaciones de censo/REGA, movimientos y producción; generar esos ficheros no acredita su compatibilidad efectiva ni su envío o aceptación por plataformas externas.</p>
     </section>
 
-    <div class="pie-manual">Livestock Manager Premium · v4.8.7 · Guía del Usuario Oficial</div>
-  <div class="pie-manual">Livestock Manager Premium · v4.8.7 · Guía del Usuario Oficial</div>
+    <div class="pie-manual">Livestock Manager · Guía informativa; versión de interfaz y capturas pendientes de validación visual</div>
 </div>
 </body>
 </html>

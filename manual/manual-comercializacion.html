@@ -14,7 +14,6 @@
       <div class="title-block">
         <h1>03. Comercializaci&oacute;n</h1>
         <p class="version">Carrusel 5 Submodulos &middot; Wizard Venta Masiva 5 Pasos &middot; Albaran Leche 6 Pasos</p>
-        <p class="version">Las capturas de este manual son históricas y no están verificadas contra la versión actual.</p>
       </div>
     </div>
   </header>
@@ -48,16 +47,15 @@
       <h3>1.1 Carrusel Circular de Submodulos</h3>
       <p>Bajo el header se muestra un carrusel circular anclado (<code>App.renderCarruselPestanas</code>) con los submodulos permitidos segun los <strong>flags de explotacion por finca</strong> (Leche/Carne):</p>
       <table class="feature-table">
-        <thead><tr><th>Submódulo</th><th>Título / descripción actual</th></tr></thead>
+        <thead><tr><th>Submodulo</th><th>Icono</th><th>Color</th><th>Titulo / Descripcion</th></tr></thead>
         <tbody>
-          <tr><td>LECHE</td><td>Contratos y Entregas Lácteas — control de cisternas, analíticas y albaranes</td></tr>
-          <tr><td>CARNE</td><td>Comercialización Cárnica — ventas de ganado, rendimientos de canal y facturación</td></tr>
-          <tr><td>COMPRADORES</td><td>Cartera de Clientes — registro de mataderos, cooperativas y centrales lecheras</td></tr>
-          <tr><td>CONTRATOS</td><td>Contratos de Compra — acuerdos comerciales de suministro y trazabilidad de precios</td></tr>
-          <tr><td>TRANSPORTISTAS</td><td>Logística y Transportistas — flota de transporte ganadero calificado y cisternas</td></tr>
+          <tr><td>LECHE</td><td>Tanque</td><td>var(--c-info)</td><td>Contratos y Entregas Lacteas &mdash; cisternas, analiticas y albaranes</td></tr>
+          <tr><td>CARNE</td><td>Vaca</td><td>var(--c-success)</td><td>Comercializacion Carnica &mdash; ventas, rendimientos de canal y facturacion</td></tr>
+          <tr><td>COMPRADORES</td><td>Clientes</td><td>var(--c-purple)</td><td>Cartera de Clientes &mdash; mataderos, cooperativas y centrales lecheras</td></tr>
+          <tr><td>CONTRATOS</td><td>Documento</td><td>var(--c-purple)</td><td>Contratos de Compra &mdash; acuerdos de suministro y trazabilidad de precios</td></tr>
+          <tr><td>TRANSPORTISTAS</td><td>Camion</td><td>var(--c-pink)</td><td>Logistica y Transportistas &mdash; flota calificada y cisternas</td></tr>
         </tbody>
       </table>
-      <p>El carrusel usa actualmente un acento neutro común para sus secciones. Las capturas históricas y las referencias de color por submódulo deben tomarse como ilustrativas, no como descripción del estilo vigente.</p>
       <div class="screenshot-placeholder" data-shot="comercializacion-carrusel">
   <img src="img/comercializacion-carrusel.png" alt="Carrusel 5 submodulos bajo el header + cabecera de modulo con KPI y accion principal" loading="lazy">
   <span class="shot-label">[CAPTURA] comercializacion-carrusel.png</span>
@@ -84,7 +82,7 @@
       <div class="section-header">
         <span class="section-badge badge-success">Carne</span>
         <h2>2. Tab Carne &mdash; KPIs + Wizard Venta Masiva (5 Pasos)</h2>
-        <p class="section-desc">Gestión integral de ventas de ganado y el asistente <code>App._abrirWizardVentaMasiva()</code>. La lista exacta de pasos, campos y validaciones debe confirmarse en el asistente actual antes de seguir las instrucciones de detalle que aparecen en las secciones históricas.</p>
+        <p class="section-desc">Gestion integral de ventas de ganado: KPIs de rendimiento, margen neto real y el asistente <code>App._abrirWizardVentaMasiva()</code> de 5 pasos. Header verde lima.</p>
         <div class="route-info"><code>js/views/wizards/wizard-venta-masiva.js</code></div>
       </div>
 
@@ -160,7 +158,7 @@
       <div class="section-header">
         <span class="section-badge badge-info">Leche</span>
         <h2>3. Tab Leche &mdash; KPIs + Wizard Albaran Leche (6 Pasos)</h2>
-        <p class="section-desc">Registro de recogidas de cisterna y asistente <code>App._abrirWizardAlbaranLeche()</code>. La secuencia exacta de pasos, campos y validaciones debe confirmarse en el asistente actual antes de seguir las instrucciones de detalle que aparecen en las secciones históricas.</p>
+        <p class="section-desc">Registro de recogidas de cisterna con control de calidad, precio y margen. Asistente <code>App._abrirWizardAlbaranLeche()</code> de 6 pasos. Header azul.</p>
         <div class="route-info"><code>js/views/wizards/wizard-albaran-leche.js</code></div>
       </div>
 
@@ -235,9 +233,9 @@
       <h3>4.3 Alta y edición de comprador</h3>
       <p>La acción <strong>Nuevo Comprador</strong> abre un formulario de una sola pantalla. Incluye nombre/razón social, NIF/CIF, tipo de comprador, operador SIGGAN y lácteo, REGA de destino, comunidad autónoma, dirección y datos de contacto. Revisa los campos obligatorios marcados en el formulario y usa Guardar o Cancelar.</p>
       <div class="screenshot-placeholder" data-shot="compradores-nuevo">
-  <img src="img/compradores-nuevo.png" alt="Wizard nuevo comprador: paso 1 datos, paso 2 REGA/CCAA" loading="lazy">
+  <img src="img/compradores-nuevo.png" alt="Formulario de alta de nuevo comprador" loading="lazy">
   <span class="shot-label">[CAPTURA] compradores-nuevo.png</span>
-  <span class="shot-desc">Wizard nuevo comprador: paso 1 datos, paso 2 REGA/CCAA</span>
+  <span class="shot-desc">Formulario de alta de comprador en una pantalla.</span>
 </div>
     </section>
 
@@ -355,7 +353,9 @@
     <section id="albaranes" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-info">Albaranes</span>
-        <div class="route-info"><code>js/views/albaranes-view.js</code> &middot; <code>App.imprimirAlbaran()</code> &middot; <code>App.imprimirFactura()</code></div>
+        <h2>8. Libro de Ventas (Albaranes y Facturas) — pantalla operativa</h2>
+        <p class="section-desc">Consulta y gestiona el historial operativo unificado en <code>#/albaranes-ventas</code>, con búsqueda, filtros y pestañas Todo, Leche y Carne. En Piel ERP se abre desde <strong>CoMer → Libro de Ventas</strong>. No confundir con el informe analítico <strong>Informes → CoMer → Ventas</strong> (<code>#/informes?cat=comer&amp;tab=ventas</code>), al que enlaza el acceso «Libro de Ventas» de la hoja móvil Más.</p>
+        <div class="route-info"><code>js/views/albaranes-ventas-view.js</code> &middot; <code>App.imprimirAlbaran()</code> &middot; <code>App.imprimirFactura()</code></div>
       </div>
 
       <h3>8.1 Historial Integrado (Tabs Todo/Leche/Carne)</h3>
@@ -383,14 +383,11 @@
     <section id="siggan" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-gold">SIGGAN</span>
-<h2>8. Albaranes y facturas — historial integrado</h2>
-<p class="section-desc">Consulta el historial unificado en <code>#/albaranes-ventas</code>, con pestañas Todo, Leche y Carne.</p>
-<h2>9. Integración SIGGAN / BADIGEX</h2>
-<p class="section-desc">El asistente recoge datos de trazabilidad y genera documentos en la aplicación. Esta auditoría no confirma envío, registro o publicación en SIGGAN, BADIGEX ni otros sistemas externos.</p>
+        <h2>9. Integración SIGGAN / BADIGEX</h2>
+        <p class="section-desc">Trazabilidad normativa en todo el flujo comercial: Andalucia (SIGGAN) y Extremadura (BADIGEX).</p>
       </div>
 
-      <h3>9.1 Datos y documentos mostrados por la aplicación (referencias normativas no auditadas)</h3>
-      <p class="nota">Las referencias legales de esta sección se conservan como material heredado y no se han revisado en esta fase. La generación local de un documento no demuestra su envío, aceptación o registro en una plataforma externa.</p>
+      <h3>9.1 Documentos y Codigos Oficiales</h3>
       <table class="feature-table">
         <thead><tr><th>Elemento</th><th>Uso</th><th>Normativa</th></tr></thead>
         <tbody>

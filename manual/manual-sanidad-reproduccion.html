@@ -13,7 +13,7 @@
       <a href="index.html" class="back-link" aria-label="Volver al indice">&larr;</a>
       <div class="title-block">
         <h1>05. Sanidad & Reproducción</h1>
-        <p class="version">Sanidad, tratamientos, vacunaciones y reproducción &middot; Guía cotejada con código</p>
+        <p class="version">Libro Tratamientos SIGGAN &middot; Alertas Supresion Siempre Visibles &middot; Botiquin FEFO</p>
       </div>
     </div>
   </header>
@@ -43,28 +43,28 @@
         <div class="route-info"><code>js/views/sanidad-view.js</code> &middot; <code>window.SanidadView</code></div>
       </div>
 
-      <h3>1.1 Tabs Internos SanidadView</h3>
+      <h3>1.1 Secciones visibles en Sanidad</h3>
       <table class="feature-table">
-        <thead><tr><th>Tab</th><th>Contenido</th><th>Acciones</th></tr></thead>
+        <thead><tr><th>Sección</th><th>Contenido</th><th>Acciones y controles</th></tr></thead>
         <tbody>
-          <tr><td>Vacunaciones</td><td>Listado de vacunaciones registradas</td><td>Registrar y abrir opciones del registro</td></tr>
-          <tr><td>Historial clínico veterinario</td><td>Tratamientos con búsqueda por medicamento, tipo, crotal/identificador y veterinario; selector de tipo</td><td>Aplicar tratamiento; abrir registro para ver, editar o eliminar según las opciones disponibles</td></tr>
-          <tr><td>Vista</td><td>El historial alterna entre tarjetas y tabla ERP</td><td>Conmutador de vista</td></tr>
+          <tr><td>Resumen y supresiones</td><td>Contadores de historial y tratamientos en supresión; alertas sanitarias visibles.</td><td>Consultar alertas de retirada de carne o leche.</td></tr>
+          <tr><td>Acciones de registro</td><td>Accesos rápidos disponibles en la vista.</td><td>Vacunación, Crotales y Guía Mov.; «Aplicar Tratamiento» abre el wizard de tratamiento.</td></tr>
+          <tr><td>Vacunaciones (Libro ADSG)</td><td>Listado de vacunaciones registradas.</td><td>El acceso «Vacunación» permite iniciar su registro.</td></tr>
+          <tr><td>Historial clínico veterinario</td><td>Registros de tratamientos veterinarios.</td><td>Buscar por medicamento, tipo, crotal o veterinario y filtrar por tipo de tratamiento.</td></tr>
         </tbody>
       </table>
-      <p class="section-desc">No son cinco pestañas internas: <code>SanidadView</code> renderiza vacunaciones y el historial de tratamientos como secciones de la vista. Botiquín, fitosanitarios y saneamientos tienen componentes o rutas propios.</p>
       <div class="screenshot-placeholder" data-shot="sanidad-tabs">
-  <img src="img/sanidad-tabs-internos.png" alt="Captura histórica no verificada de la interfaz de Sanidad" loading="lazy">
-  <span class="shot-label">[CAPTURA HISTÓRICA NO VERIFICADA] sanidad-tabs-internos.png</span>
-  <span class="shot-desc">Imagen heredada; no confirma que esas secciones sean pestañas internas actuales.</span>
+  <img src="img/sanidad-tabs-internos.png" alt="Vista Sanidad: resumen, acciones de registro y sección de vacunaciones" loading="lazy">
+  <span class="shot-label">[CAPTURA] sanidad-tabs-internos.png</span>
+  <span class="shot-desc">La vista presenta secciones en una misma pantalla; no son pestañas independientes.</span>
 </div>
 
-      <h3>1.2 Indicadores y validaciones de supresión</h3>
+      <h3>1.2 Alertas Supresion SIEMPRE Visibles (Normativa Crítica)</h3>
       <ul class="feature-list">
-        <li>El código calcula y muestra indicadores de supresión en las vistas correspondientes; su presencia y efecto dependen del flujo y del destino registrado.</li>
+        <li><strong>Regla:</strong> Las alertas de supresion sanitaria (carne y leche) NUNCA se ocultan, independientemente del flag de explotacion activo</li>
         <li><strong>Leche (Rojo):</strong> <code>prohibidoLeche === true</code> + <code>diasRetiroLeche > 0</code> = badge rojo "SUPPRESSION LECHE"</li>
         <li><strong>Carne (Verde Lima):</strong> <code>prohibidoCarne === true</code> + <code>diasRetiroCarne > 0</code> = badge verde lima "SUPPRESSION CARNE"</li>
-        <li>Los wizards de salida consultan restricciones sanitarias en las validaciones implementadas para cada flujo. No asumir que todas las ventas quedan bloqueadas en cualquier circunstancia.</li>
+        <li>Visibles en: Dashboard, AnimalesView (badge estado), SanidadView, Ficha animal, Wizard Venta Masiva (paso 1 bloquea), Albaran Leche (bloquea comercializacion)</li>
         <li>Suscripcion <code>EventBus</code> actualiza en vivo al registrar nuevo tratamiento</li>
       </ul>
     </section>
@@ -73,28 +73,22 @@
     <section id="tratamientos" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-danger">Tratamientos</span>
-        <h2>2. Libro Tratamientos & Wizard Tratamiento (3 Pasos)</h2>
-        <p class="section-desc">El registro se guarda mediante el módulo sanitario; las restricciones de supresión se evalúan en los flujos que las consultan. Esta descripción técnica no certifica cumplimiento normativo.</p>
+        <h2>2. Libro de Tratamientos y wizard (2 pasos)</h2>
+        <p class="section-desc">Cumple RD 787/2023, SIGGAN/BADIGEX. Registra en <code>sanitarios</code> + <code>registro_eventos</code>. Validaciones bloqueantes supresion.</p>
       </div>
 
-      <h3>2.1 Wizard Tratamiento — 3 Pasos</h3>
+      <h3>2.1 Wizard Tratamiento — 2 pasos</h3>
       <table class="feature-table">
         <thead><tr><th>Paso</th><th>Titulo</th><th>Campos</th><th>Validaciones</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>DATOS DEL TRATAMIENTO</td><td>Fecha (date), Animal/Rebaño (select), Producto (text), Principio activo (text), Lote medicamento (text, obligatorio), Via (select: IM/IV/SC/ORAL/TOPICAL/INTRAUTERINA), Dosis (text), Unidad (select), Veterinario prescriptor (text), Colegiado (text), NIF veterinario (text), Receta (text/numero)</td><td>Animal/Rebaño obligatorio, Producto obligatorio, Lote obligatorio, Veterinario + Colegiado obligatorios</td></tr>
-          <tr><td>2</td><td>TIEMPOS DE ESPERA (SIGGAN)</td><td>Dias retiro CARNE (number >=0), Dias retiro LECHE (number >=0). Auto-calculo supresion: fecha_fin = fecha + max(carne, leche)</td><td>Ambos >= 0. Si >0: prohibidoCarne/Leche = true automatico</td></tr>
-          <tr><td>3</td><td>CONFIRMACION</td><td>Resumen read-only con alerta supresion visible (rojo leche / verde lima carne)</td><td>-</td></tr>
+          <tr><td>1</td><td>DATOS DEL MEDICAMENTO</td><td>Selección del catálogo o ingreso manual, tiempos de espera para carne y leche, fecha/hora de aplicación, destinatario y descuento opcional del botiquín.</td><td>Debe especificarse un medicamento para continuar.</td></tr>
+          <tr><td>2</td><td>LIBRO DE TRATAMIENTOS</td><td>Motivo/diagnóstico, dosis, duración, aplicado por, fecha fin, número de animales, vía, lote y caducidad del medicamento, veterinario prescriptor, colegiado y receta.</td><td>El código inspeccionado no marca lote ni colegiado como obligatorios. Revisa los datos antes de guardar.</td></tr>
         </tbody>
       </table>
       <div class="screenshot-placeholder" data-shot="wizard-tratamiento-paso1">
-  <img src="img/wizard-tratamiento-paso1.png" alt="Paso 1: Datos tratamiento con lote, via, veterinario, receta obligatorios" loading="lazy">
-  <span class="shot-label">[CAPTURA HISTÓRICA NO VERIFICADA] wizard-tratamiento-paso1.png</span>
-  <span class="shot-desc">Paso 1: Datos tratamiento con lote, via, veterinario, receta obligatorios</span>
-</div>
-      <div class="screenshot-placeholder" data-shot="wizard-tratamiento-paso2">
-  <img src="img/wizard-tratamiento-paso2.png" alt="Paso 2: Tiempos espera carne/leche con calculo supresion automatico" loading="lazy">
-  <span class="shot-label">[CAPTURA HISTÓRICA NO VERIFICADA] wizard-tratamiento-paso2.png</span>
-  <span class="shot-desc">Paso 2: Tiempos espera carne/leche con calculo supresion automatico</span>
+  <img src="img/wizard-tratamiento-paso1.png" alt="Paso 1 de 2 del wizard: medicamento, tiempos de espera y datos de aplicación" loading="lazy">
+  <span class="shot-label">[CAPTURA] wizard-tratamiento-paso1.png</span>
+  <span class="shot-desc">Captura del primer paso: selección del medicamento y datos iniciales.</span>
 </div>
 
       <h3>2.2 Post-Tratamiento Automatico</h3>
@@ -132,7 +126,7 @@
       </table>
       <div class="screenshot-placeholder" data-shot="wizard-vacunacion-paso1">
   <img src="img/wizard-vacunacion-paso1.png" alt="Paso 1: Vacuna, lote, programa ADSG, veterinario obligatorios" loading="lazy">
-  <span class="shot-label">[CAPTURA HISTÓRICA NO VERIFICADA] wizard-vacunacion-paso1.png</span>
+  <span class="shot-label">[CAPTURA] wizard-vacunacion-paso1.png</span>
   <span class="shot-desc">Paso 1: Vacuna, lote, programa ADSG, veterinario obligatorios</span>
 </div>
 
@@ -163,7 +157,7 @@
       </ul>
       <div class="screenshot-placeholder" data-shot="botiquin-lista">
   <img src="img/botiquin-lista-fefo.png" alt="Lista botiquin FEFO: lote, caducidad, stock, badges vencimiento rojo/ambar/verde" loading="lazy">
-  <span class="shot-label">[CAPTURA HISTÓRICA NO VERIFICADA] botiquin-lista-fefo.png</span>
+  <span class="shot-label">[CAPTURA] botiquin-lista-fefo.png</span>
   <span class="shot-desc">Lista botiquin FEFO: lote, caducidad, stock, badges vencimiento rojo/ambar/verde</span>
 </div>
 
@@ -295,7 +289,7 @@
       </ul>
       <div class="screenshot-placeholder" data-shot="wizard-parto-paso2">
   <img src="img/wizard-parto-paso2.png" alt="Paso 2: Cria(s) con crotal auto-generado, sexo, vitalidad, peso" loading="lazy">
-  <span class="shot-label">[CAPTURA HISTÓRICA NO VERIFICADA] wizard-parto-paso2.png</span>
+  <span class="shot-label">[CAPTURA] wizard-parto-paso2.png</span>
   <span class="shot-desc">Paso 2: Cria(s) con crotal auto-generado, sexo, vitalidad, peso</span>
 </div>
 

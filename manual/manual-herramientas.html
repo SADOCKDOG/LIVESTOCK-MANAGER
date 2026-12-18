@@ -25,7 +25,7 @@
       <li><a href="#seguridad">3. Sistema, seguridad y copias</a></li>
       <li><a href="#rfid">4. Importar RFID desde Excel</a></li>
       <li><a href="#agenda">5. Agenda</a></li>
-      <li><a href="#zonas">6. Zonas y SIGPAC</a></li>
+      <li><a href="#zonas">6. Tema relacionado: Zonas y SIGPAC (en Ganadería / Finca)</a></li>
       <li><a href="#soporte">7. Soporte con asistencia por IA</a></li>
       <li><a href="#pendiente">8. Verificación pendiente</a></li>
     </ul>
@@ -36,7 +36,7 @@
       <div class="section-header">
         <span class="section-badge badge-info">Navegación</span>
         <h2>1. Grupo Herramientas</h2>
-        <p class="section-desc">En la piel ERP, el grupo «Herramientas» del menú lateral contiene Ajustes, Importar RFID y Agenda. La navegación del grupo se define en <code>js/erp-shell.js</code>; las rutas se resuelven en <code>js/app.js</code>. Las funciones y rutas son compartidas, pero la ubicación del acceso cambia según el marco: en Android, Ajustes y Agenda aparecen en «Más» y «Importar RFID» está en el desplegable del encabezado; no busques un grupo lateral llamado «Herramientas» en esa interfaz.</p>
+        <p class="section-desc">En la piel ERP, el grupo «Herramientas» del menú lateral contiene Ajustes, Importar RFID y Agenda. La navegación del grupo se define en <code>js/erp-shell.js</code> y las rutas se resuelven en <code>js/app.js</code>, compartiendo árbol de navegación y vistas base entre el Maestro web/Android y la piel ERP (Tauri); cualquier diferencia visual o de integración nativa depende de cada plataforma.</p>
       </div>
       <table class="feature-table">
         <thead><tr><th>Entrada</th><th>Ruta</th><th>Vista/controlador</th></tr></thead>
@@ -46,7 +46,7 @@
           <tr><td>Agenda</td><td><code>#/agenda</code></td><td><code>AgendaView</code></td></tr>
         </tbody>
       </table>
-      <p>Las direcciones anteriores identifican rutas de la aplicación, no una posición fija en pantalla. El mismo destino puede estar en un lugar distinto del menú lateral Tauri y de la navegación Android.</p>
+      <p>En Android puede cambiar la ubicación visual de la navegación. Las direcciones anteriores identifican las rutas de la aplicación, no una posición fija en pantalla.</p>
     </section>
 
     <section id="ajustes" class="module-section">
@@ -85,8 +85,8 @@
       <p>Permite configurar el modo oscuro y, en modo claro, su paleta; mostrar textos de contexto; elegir listados en tarjetas o tabla; configurar retroiluminación (incluido su asistente avanzado); formato de fecha, moneda y color de acento.</p>
       <h3>3.2 Seguridad</h3>
       <ul class="feature-list">
-        <li><strong>Exportar:</strong> el código de la interfaz aplica una condición de plan antes de exportar. Cuando permite la acción, genera un JSON con los datos locales y metadatos de versión, base y fecha. En Android intenta guardar en caché y abrir el diálogo para compartir; en navegador/escritorio descarga el archivo. No se verificó la compra ni el derecho de plan con una tienda.</li>
-        <li><strong>Importar:</strong> la interfaz también condiciona esta acción por plan. Selecciona un JSON compatible. La restauración procesa los registros de los almacenes incluidos por identificador; no equivale a borrar indiscriminadamente toda la base local. El flujo y el efecto sobre datos deben verificarse primero con una copia de prueba; no se probó aquí sobre datos reales.</li>
+        <li><strong>Exportar:</strong> disponible en Premium. Genera un JSON con los almacenes de datos locales y metadatos de versión, base y fecha. En Android intenta guardar en caché y abrir el diálogo para compartir; en navegador/escritorio descarga el archivo. El nombre incluye la fecha.</li>
+        <li><strong>Importar:</strong> disponible en Premium. Selecciona un JSON válido que contenga fincas y estructura compatible. En esta pantalla la restauración inserta/actualiza registros por sus identificadores en los almacenes presentes en el archivo; no vacía de forma general los almacenes antes de importar. Al finalizar, la aplicación selecciona la finca cuando solo hay una y recarga.</li>
         <li><strong>Backup automático al cerrar sesión:</strong> hay una preferencia para activarlo. Esta revisión confirma el control, no valida de extremo a extremo cuándo ni dónde se crea el archivo automático; no lo tomes como sustituto de exportar una copia manual comprobable.</li>
         <li><strong>Limpiar Caché del Sistema:</strong> acción de mantenimiento que solicita confirmación.</li>
       </ul>
@@ -181,7 +181,7 @@
       <ul class="feature-list">
         <li>Comprobar visualmente en Android y en Tauri que los controles y textos de las vistas coinciden con este mapa; la fuente de lógica es compartida, pero esta auditoría documental no es una prueba de ejecución en ambos dispositivos.</li>
         <li>Confirmar con archivos de ejemplo los esquemas de importación RFID admitidos y el tratamiento de errores por tipo.</li>
-        <li>Validar en una instalación de prueba el flujo de restauración de backup, el acceso según licencia y el comportamiento en cada plataforma; las comprobaciones de este manual son estáticas y no probaron las tiendas ni la restauración con datos.</li>
+        <li>Validar en una instalación de prueba el flujo de restauración de backup; no probar con datos reales porque la restauración puede afectar la información local.</li>
         <li>Verificar mediante casos de prueba la ruta del PDF Catastro, los duplicados y las decisiones de actualización/omisión de zonas.</li>
         <li>La búsqueda/indexación de este manual en el catálogo interno de la pantalla Manuales requiere un cambio separado en ese catálogo; aquí queda enlazado desde el índice web de <code>manual/index.html</code>.</li>
       </ul>

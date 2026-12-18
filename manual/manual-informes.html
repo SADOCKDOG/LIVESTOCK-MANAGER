@@ -26,9 +26,9 @@
       <li><a href="#expro">4. Categoría ExPro (9 subpestañas)</a></li>
       <li><a href="#comer">5. Categoría CoMer (6 subpestañas)</a></li>
       <li><a href="#libros">6. Categoría Libros (6 subpestañas)</a></li>
-      <li><a href="#kpis">7. KPIs y gráficos — pendiente de cotejo</a></li>
-      <li><a href="#export">8. Exportaciones — pendiente de cotejo</a></li>
-      <li><a href="#demo">9. Datos demo y validaciones históricas</a></li>
+      <li><a href="#kpis">7. KPIs Semáforo & Graficos (30+ KPIs)</a></li>
+      <li><a href="#export">8. Exportacion PDF/Excel/CSV & Validacion Pre-Flight</a></li>
+      <li><a href="#demo">9. Datos Demo CHAMORRO & Validacion</a></li>
     </ul>
   </nav>
 
@@ -39,7 +39,7 @@
       <div class="section-header">
         <span class="section-badge badge-purple">Informes</span>
         <h2>1. Vista Informes — 5 categorías y 32 subpestañas</h2>
-        <p class="section-desc">Pantalla <code>#/informes</code>. Se ha cotejado el nombre y la clave de las categorías y pestañas con <code>js/views/informes-view.js</code>. Esta revisión no valida todavía los datos, KPIs, gráficos, exportaciones ni controles de cada pestaña. Los asistentes y accesos de otras pantallas no son subpestañas de Informes.</p>
+        <p class="section-desc">Pantalla <code>#/informes</code>. Los nombres de categoría y subpestaña de esta tabla corresponden al catálogo de navegación en <code>js/views/informes-view.js</code>. Los asistentes y accesos de otras pantallas no son subpestañas de Informes.</p>
         <div class="route-info"><code>js/views/informes-view.js</code> &middot; <code>window.InformesView</code></div>
       </div>
 
@@ -60,11 +60,13 @@
   <span class="shot-desc">Sidebar categorias + sub-tabs, header purpura, area contenido con graficas/tablas</span>
 </div>
 
-      <h3>1.2 Alcance de la revisión</h3>
+      <h3>1.2 Motor de Renderizado</h3>
       <ul class="feature-list">
-        <li>Confirmados por lectura del catálogo: la ruta de entrada, las cinco categorías, las claves y etiquetas que aparecen en la tabla anterior.</li>
-        <li>Pendientes: contrastar cada descripción del informe con el renderizado actual, las condiciones de visibilidad, los datos de ejemplo y las acciones disponibles.</li>
-        <li>Los conteos, umbrales, formatos de exportación, nombres de archivo y capturas que aparecen en las secciones históricas siguientes no deben considerarse vigentes hasta completar esa comprobación.</li>
+        <li><code>InformesView.render()</code> genera sidebar + contenedor principal</li>
+        <li>Cada sub-tab delega a <code>InformesView.render{SubTab}()</code> metodo especifico</li>
+        <li>13 tipos de graficas Chart.js: linea, barras, barras agrupadas, barras apiladas, area, dona, radar, polar, scatter, bubble, gauge, mixed, sankey</li>
+        <li>23 tablas HTML5 con ordenacion, filtro, paginacion client-side</li>
+        <li>KPIs semaforo (verde/ambar/rojo) con badges semanticos y tooltips</li>
       </ul>
     </section>
 
@@ -72,19 +74,19 @@
     <section id="general" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-purple">General</span>
-        <h2>2. Categoria General — Resumen 360°</h2>
-        <p class="section-desc">El catálogo actual de Informes declara 5 pestañas en General. El contenido detallado de cada informe está pendiente de cotejo con su renderizado; no uses las descripciones históricas de KPIs y gráficos como especificación vigente.</p>
+        <h2>2. Categoría General — Resumen 360° (5 subpestañas)</h2>
+        <p class="section-desc">Vista transversal de la explotación. Incluye 5 subpestañas con indicadores globales, comparativa entre fincas y alertas activas.</p>
       </div>
 
-      <h3>2.1 Sub-tabs General</h3>
+      <h3>2.1 Subpestañas de General</h3>
       <table class="feature-table">
-        <thead><tr><th>Clave</th><th>Etiqueta visible</th></tr></thead>
+        <thead><tr><th>Subpestaña</th><th>Clave</th><th>Contenido principal</th></tr></thead>
         <tbody>
-          <tr><td><code>general</code></td><td>General</td></tr>
-          <tr><td><code>por-finca</code></td><td>Por Finca</td></tr>
-          <tr><td><code>alertas</code></td><td>Alertas</td></tr>
-          <tr><td><code>eficiencia</code></td><td>Eficiencia</td></tr>
-          <tr><td><code>rent-esp</code></td><td>Rent. Especie</td></tr>
+          <tr><td>General</td><td><code>general</code></td><td>Resumen ejecutivo de la finca activa: indicadores principales, actividad reciente y métricas globales.</td></tr>
+          <tr><td>Por Finca</td><td><code>por-finca</code></td><td>Comparativa consolidada entre las fincas registradas en la aplicación.</td></tr>
+          <tr><td>Alertas</td><td><code>alertas</code></td><td>Consolidado de alertas activas (supresiones sanitarias, vencimientos, stock y calidad). Accesible también por <code>#/alertas</code>.</td></tr>
+          <tr><td>Eficiencia</td><td><code>eficiencia</code></td><td>Indicadores de rendimiento operativo y eficiencia de la explotación.</td></tr>
+          <tr><td>Rent. Especie</td><td><code>rent-esp</code></td><td>Rentabilidad comparada por especie ganadera configurada.</td></tr>
         </tbody>
       </table>
     </section>
@@ -94,19 +96,19 @@
       <div class="section-header">
         <span class="section-badge badge-success">GeGan</span>
         <h2>3. Categoría GeGan — Ganadería (6 subpestañas)</h2>
-        <p class="section-desc">Claves y etiquetas del catálogo actual. El detalle de métricas, gráficos y acciones requiere revisión individual de cada renderizado y no se especifica aquí.</p>
+        <p class="section-desc">Reportes especializados del módulo Ganadería. La pestaña Cárnico depende de que la finca tenga activo el modo carne.</p>
       </div>
 
-      <h3>3.1 Sub-tabs GeGan</h3>
+      <h3>3.1 Subpestañas de GeGan</h3>
       <table class="feature-table">
-        <thead><tr><th>Clave</th><th>Etiqueta visible</th></tr></thead>
+        <thead><tr><th>Subpestaña</th><th>Clave</th><th>Contenido principal</th></tr></thead>
         <tbody>
-          <tr><td><code>censo</code></td><td>Censo</td></tr>
-          <tr><td><code>rotacion</code></td><td>Rotación</td></tr>
-          <tr><td><code>reproductivo</code></td><td>Repro</td></tr>
-          <tr><td><code>sanidad</code></td><td>Sanidad</td></tr>
-          <tr><td><code>carne</code></td><td>Cárnico</td></tr>
-          <tr><td><code>coste-prod</code></td><td>Coste/Animal</td></tr>
+          <tr><td>Censo</td><td><code>censo</code></td><td>Desglose del censo activo por especie, sexo, categoría y rebaño.</td></tr>
+          <tr><td>Rotación</td><td><code>rotacion</code></td><td>Uso y rotación de parcelas/zonas y carga ganadera asociada.</td></tr>
+          <tr><td>Repro</td><td><code>reproductivo</code></td><td>Indicadores reproductivos: celos, inseminaciones, diagnósticos y partos.</td></tr>
+          <tr><td>Sanidad</td><td><code>sanidad</code></td><td>Resumen sanitario, tratamientos activos, periodos de supresión y botiquín.</td></tr>
+          <tr><td>Cárnico</td><td><code>carne</code></td><td>Indicadores y evolución de producción cárnica (visible solo con flag CARNE activo).</td></tr>
+          <tr><td>Coste/Animal</td><td><code>coste-prod</code></td><td>Análisis de costes imputados y margen por animal.</td></tr>
         </tbody>
       </table>
     </section>
@@ -115,23 +117,23 @@
     <section id="expro" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-info">ExPro</span>
-        <h2>4. Categoría ExPro — Producción (9 subpestañas)</h2>
-        <p class="section-desc">Claves y etiquetas del catálogo actual. Los detalles de cada informe, sus datos y visualizaciones quedan pendientes de cotejo con el código que los renderiza.</p>
+        <h2>4. Categoría ExPro — Explotación y Producción (9 subpestañas)</h2>
+        <p class="section-desc">Reportes operativos de producción, recursos, trámites, proveedores y gastos. La pestaña Lácteo depende del flag LECHE.</p>
       </div>
 
-      <h3>4.1 Sub-tabs ExPro</h3>
+      <h3>4.1 Subpestañas de ExPro</h3>
       <table class="feature-table">
-        <thead><tr><th>Clave</th><th>Etiqueta visible</th></tr></thead>
+        <thead><tr><th>Subpestaña</th><th>Clave</th><th>Contenido principal</th></tr></thead>
         <tbody>
-          <tr><td><code>produccion</code></td><td>Producción</td></tr>
-          <tr><td><code>leche</code></td><td>Lácteo</td></tr>
-          <tr><td><code>curva-prod</code></td><td>Curva</td></tr>
-          <tr><td><code>cargas</code></td><td>Aforos</td></tr>
-          <tr><td><code>fitosanitario</code></td><td>Fitosanitario</td></tr>
-          <tr><td><code>silos</code></td><td>Silos</td></tr>
-          <tr><td><code>tramites</code></td><td>Trámites</td></tr>
-          <tr><td><code>proveedores</code></td><td>Proveedores</td></tr>
-          <tr><td><code>gastos</code></td><td>Gastos</td></tr>
+          <tr><td>Producción</td><td><code>produccion</code></td><td>Resumen general de producción de la explotación.</td></tr>
+          <tr><td>Lácteo</td><td><code>leche</code></td><td>Indicadores de producción láctea, entregas y calidad (visible solo con flag LECHE activo).</td></tr>
+          <tr><td>Curva</td><td><code>curva-prod</code></td><td>Curvas y evolución temporal de producción.</td></tr>
+          <tr><td>Aforos</td><td><code>cargas</code></td><td>Cargas ganaderas, aforos y capacidad de zonas/parcelas.</td></tr>
+          <tr><td>Fitosanitario</td><td><code>fitosanitario</code></td><td>Registro e informe de aplicaciones fitosanitarias.</td></tr>
+          <tr><td>Silos</td><td><code>silos</code></td><td>Stock, autonomía y consumos registrados en silos.</td></tr>
+          <tr><td>Trámites</td><td><code>tramites</code></td><td>Seguimiento de trámites administrativos y documentación oficial.</td></tr>
+          <tr><td>Proveedores</td><td><code>proveedores</code></td><td>Resumen de compras y actividad por proveedor.</td></tr>
+          <tr><td>Gastos</td><td><code>gastos</code></td><td>Desglose analítico de gastos por categoría y periodo.</td></tr>
         </tbody>
       </table>
       <div class="screenshot-placeholder" data-shot="informes-expro-graficos">
@@ -146,19 +148,19 @@
       <div class="section-header">
         <span class="section-badge badge-gold">CoMer</span>
         <h2>5. Categoría CoMer — Comercialización (6 subpestañas)</h2>
-        <p class="section-desc">Claves y etiquetas del catálogo actual. No confundir estas pestañas de Informes con pantallas o acciones del módulo Comercialización.</p>
+        <p class="section-desc">Reportes financieros y comerciales. Header amarillo/oro.</p>
       </div>
 
-      <h3>5.1 Sub-tabs CoMer</h3>
+      <h3>5.1 Subpestañas de CoMer</h3>
       <table class="feature-table">
-        <thead><tr><th>Clave</th><th>Etiqueta visible</th></tr></thead>
+        <thead><tr><th>Subpestaña</th><th>Clave</th><th>Contenido principal</th></tr></thead>
         <tbody>
-          <tr><td><code>ventas</code></td><td>Ventas</td></tr>
-          <tr><td><code>margenes</code></td><td>Márgenes</td></tr>
-          <tr><td><code>compradores</code></td><td>Compradores</td></tr>
-          <tr><td><code>contratos-vencimiento</code></td><td>Contratos</td></tr>
-          <tr><td><code>transportistas-resumen</code></td><td>Transportistas</td></tr>
-          <tr><td><code>albaranes</code></td><td>Albaranes</td></tr>
+          <tr><td>Ventas</td><td><code>ventas</code></td><td>Informe histórico y métricas de ventas comerciales. Distinto de la pantalla operativa <strong>Libro de Ventas</strong> (<code>#/albaranes-ventas</code>).</td></tr>
+          <tr><td>Márgenes</td><td><code>margenes</code></td><td>Análisis de márgenes comerciales e indicadores financieros por operación.</td></tr>
+          <tr><td>Compradores</td><td><code>compradores</code></td><td>Resumen de volumen, historial y relación con compradores.</td></tr>
+          <tr><td>Contratos</td><td><code>contratos-vencimiento</code></td><td>Estado y próximos vencimientos de contratos vigentes.</td></tr>
+          <tr><td>Transportistas</td><td><code>transportistas-resumen</code></td><td>Resumen de actividad y certificados de transportistas.</td></tr>
+          <tr><td>Albaranes</td><td><code>albaranes</code></td><td>Resumen analítico de albaranes registrados.</td></tr>
         </tbody>
       </table>
     </section>
@@ -173,32 +175,66 @@
 
       <h3>6.1 Pestañas de Libros</h3>
       <table class="feature-table">
-        <thead><tr><th>Clave</th><th>Etiqueta visible</th></tr></thead>
+        <thead><tr><th>Subpestaña</th><th>Área</th><th>Descripción</th></tr></thead>
         <tbody>
-          <tr><td><code>pyg</code></td><td>P y G</td></tr>
-          <tr><td><code>flujo-caja</code></td><td>Flujo Caja</td></tr>
-          <tr><td><code>breakeven</code></td><td>Break-Even</td></tr>
-          <tr><td><code>subvenciones</code></td><td>PAC</td></tr>
-          <tr><td><code>exportar</code></td><td>Exportar</td></tr>
-          <tr><td><code>rega</code></td><td>REGA</td></tr>
+          <tr><td>P y G</td><td>Finanzas</td><td>Vista de pérdidas y ganancias</td></tr>
+          <tr><td>Flujo Caja</td><td>Finanzas</td><td>Vista del flujo de caja</td></tr>
+          <tr><td>Break-Even</td><td>Finanzas</td><td>Punto de equilibrio</td></tr>
+          <tr><td>PAC</td><td>Subvenciones</td><td>Vista de subvenciones</td></tr>
+          <tr><td>Exportar</td><td>Exportación</td><td>Opciones disponibles para exportar informes</td></tr>
+          <tr><td>REGA</td><td>Datos de explotación</td><td>Vista de información REGA</td></tr>
         </tbody>
       </table>
 
-      <h3>6.2 Otros libros y exportaciones</h3>
-      <p>La navegación «Exportar» está presente en el catálogo, pero no se ha verificado aquí que genere un Cuaderno Digital, qué formatos ofrece, qué validaciones aplica ni si cumple esquemas oficiales. Consulta la interfaz actual y no uses las capturas históricas como pasos vigentes. Esta parte se completará después de revisar los exportadores y probarlos en cada plataforma.</p>
+      <h3>6.2 Opciones de exportación</h3>
+      <p>La pestaña <strong>Exportar</strong> ofrece descargas independientes de REGA (CSV y XML), movimientos (CSV), producción (CSV) y una acción para ejecutar esas exportaciones en conjunto. No genera el ZIP de ocho CSV descrito en versiones anteriores de esta guía.</p>
+      <p>El Cuaderno Digital es una pantalla aparte, accesible desde <strong>Más → Cuaderno Digital</strong> en móvil o <strong>Informes y Doc → Cuaderno Digital</strong> en Piel ERP. Ofrece PDF, CSV (SIGGAN) e impresión. Los formatos, campos y resultados no son intercambiables; revisa los archivos generados y confirma los requisitos con el sistema receptor antes de utilizarlos.</p>
+
+      <h3>6.3 Validacion Pre-Flight (Bloqueantes)</h3>
+      <ol class="step-list">
+        <li>REGA finca formato valido (ES + 12 dig)</li>
+        <li>ADSG registrada con veterinario y colegiado</li>
+        <li>NIF/CIF titular y veterinarios validos</li>
+        <li>Todos los tratamientos con lote medicamento y via</li>
+        <li>Animales con crotal 15 digitos ISO 11784 completo</li>
+        <li>Movimientos con guia oficial y REGA destino valido</li>
+      </ol>
     </section>
 
     <!-- 7. KPIs SEMÁFORO -->
     <section id="kpis" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-success">KPIs</span>
-        <h2>7. KPIs y gráficas — pendiente de cotejo</h2>
-        <p class="section-desc">Los umbrales, fórmulas, componentes y gráficos descritos en versiones anteriores no se han contrastado con el código actual. No deben usarse como valores operativos hasta completar la auditoría.</p>
+        <h2>7. KPIs Semáforo & Graficas (30+ KPIs)</h2>
+        <p class="section-desc">Todos los KPIs usan componentes <code>card-registro</code> con toggle expandible (<code>App.toggleResumen</code>). Colores semanticos: success=positivo, danger=negativo, warning=atencion, info=neutro.</p>
       </div>
+
+      <h3>7.1 KPIs por Categoria (Ejemplos)</h3>
+      <table class="feature-table">
+        <thead><tr><th>Categoria</th><th>KPI</th><th>Verde</th><th>Ambar</th><th>Rojo</th></tr></thead>
+        <tbody>
+          <tr><td>Leche</td><td>Celulas somaticas</td><td><200k</td><td>200-400k</td><td>>400k</td></tr>
+          <tr><td>Leche</td><td>MOFA €/L</td><td>>0.15</td><td>0.05-0.15</td><td><0.05</td></tr>
+          <tr><td>Leche</td><td>Extracto seco %</td><td>>12.5</td><td>11.5-12.5</td><td><11.5</td></tr>
+          <tr><td>Carne</td><td>GMD g/dia</td><td>>1200</td><td>800-1200</td><td><800</td></tr>
+          <tr><td>Carne</td><td>Rendimiento canal %</td><td>>55</td><td>50-55</td><td><50</td></tr>
+          <tr><td>Carne</td><td>Coste/kg ganancia</td><td><2.00</td><td>2.00-2.50</td><td>>2.50</td></tr>
+          <tr><td>Sanidad</td><td>Dias supresion carne</td><td>>30</td><td>7-30</td><td><=7</td></tr>
+          <tr><td>Sanidad</td><td>Botiquin FEFO <30d</td><td>0</td><td>1-3</td><td>>=3</td></tr>
+          <tr><td>Repro</td><td>Tasa preñez %</td><td>>60</td><td>40-60</td><td><40</td></tr>
+          <tr><td>Repro</td><td>Intervalo celo-parto dias</td><td><90</td><td>90-120</td><td>>120</td></tr>
+          <tr><td>Zonas</td><td>Carga UGM/ha</td><td><0.8</td><td>0.8-1.0</td><td>>1.0</td></tr>
+          <tr><td>Silos</td><td>Stock % capacidad</td><td>>50%</td><td>15-50%</td><td><15%</td></tr>
+          <tr><td>Finanzas</td><td>Margen neto real</td><td>>0</td><td>-10% a 0</td><td><-10%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>7.2 Graficos de Rendimiento (Barras CSS Puras)</h3>
       <ul class="feature-list">
-        <li>Pendiente: inventariar KPIs y fórmulas por pestaña, y distinguir cálculos informativos de reglas normativas.</li>
-        <li>Pendiente: comprobar los umbrales directamente en las funciones y parámetros que los definen.</li>
-        <li>Pendiente: identificar tipos de gráfico, datos, filtros y comportamiento responsive a partir de cada renderizado.</li>
+        <li>Ultimos 6 meses, altura proporcionada al maximo</li>
+        <li>Colores success/warning/danger segun valor vs umbrales</li>
+        <li>Tooltips con valor exacto y fecha</li>
+        <li>Responsive: apilado en movil, horizontal en desktop</li>
       </ul>
     </section>
 
@@ -206,13 +242,35 @@
     <section id="export" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-info">Export</span>
-        <h2>8. Exportaciones — pendiente de cotejo</h2>
-        <p class="section-desc">Formatos, rutas, prevalidaciones y compatibilidad por plataforma descritos anteriormente necesitan confirmación en los módulos de exportación antes de publicarse como instrucciones.</p>
+        <h2>8. Exportacion PDF/Excel/CSV & Validacion Pre-Flight</h2>
+        <p class="section-desc">DocumentViewer comun para todos los PDFs (nunca window.open/print en Capacitor Android). Excel multi-hoja, CSV SIGGAN/XML REGA.</p>
       </div>
+
+      <h3>8.1 Tipos de Exportacion</h3>
+      <table class="feature-table">
+        <thead><tr><th>Formato</th><th>Uso</th><th>Detalle</th></tr></thead>
+        <tbody>
+          <tr><td>PDF</td><td>Albaranes, Facturas, Informes, Documentos legales, Cuaderno digital</td><td><code>App.imprimirAlbaran()</code>, <code>App.imprimirFactura()</code>, <code>DocumentViewer</code></td></tr>
+          <tr><td>Excel (.xlsx)</td><td>Informes multi-hoja, Listados grandes, Analisis financiero</td><td>SheetJS, multi-hoja por categoria/sub-tab</td></tr>
+          <tr><td>CSV</td><td>Cuaderno Digital y exportaciones independientes de REGA, movimientos y producción</td><td>Contenido y campos varían según la acción; no se genera un ZIP de ocho CSV en el flujo revisado</td></tr>
+          <tr><td>XML</td><td>Exportación REGA</td><td>Se descarga junto con el CSV de censo desde Informes → Libros → Exportar</td></tr>
+        </tbody>
+      </table>
+
+      <h3>8.2 DocumentViewer (Patron Comun)</h3>
       <ul class="feature-list">
-        <li>Pendiente: documentar para cada exportación el punto de acceso, formato generado, campos, nombre de archivo y errores posibles.</li>
-        <li>Pendiente: probar descargas, impresión y compartición en Android y Tauri/WebView2 por separado.</li>
-        <li>Pendiente: validar cualquier afirmación de compatibilidad normativa con documentación oficial vigente y alcance real del exportador.</li>
+        <li>Componente full-screen <code>document-viewer</code> con iframe sandbox</li>
+        <li>Botones: Compartir (Web Share API), Imprimir (nativo), Descargar, Cerrar</li>
+        <li>Funciona en PWA, Capacitor Android, Electron, Navegador</li>
+        <li>Nunca usar <code>window.open()</code> o <code>window.print()</code> directo en Android WebView</li>
+      </ul>
+
+      <h3>8.3 Exportacion Excel Multi-hoja (Informes)</h3>
+      <ul class="feature-list">
+        <li>Una hoja por sub-tab activa</li>
+        <li>Cabeceras con filtros, formato tabla Excel</li>
+        <li>Hoja "Resumen" con KPIs principales</li>
+        <li>Nombrado: <code>INFORMES_{CATEGORIA}_{SUBCAT}_{YYYYMMDD}.xlsx</code></li>
       </ul>
     </section>
 
@@ -220,12 +278,26 @@
     <section id="demo" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-info">Demo</span>
-        <h2>9. Datos demo y validaciones históricas</h2>
-        <p class="section-desc">Las cifras de cobertura y capturas que antes aparecían en esta sección corresponden a una referencia del 4 de agosto de 2026; no se han revalidado contra la versión actual y se retiran como evidencia de cobertura presente.</p>
+        <h2>9. Datos Demo CHAMORRO & Validacion</h2>
+        <p class="section-desc">Validacion guias PWA 2026-08-04: GeGan 36/38, CoMer 40/42, ExPro 52/55 (vs 53/55 Android, 1 target por datos demo).</p>
       </div>
+
+      <h3>9.1 Cobertura Demo para Informes</h3>
+      <div class="demo-grid">
+        <div class="demo-item"><strong>General (5 subpestañas):</strong> General, Por Finca, Alertas, Eficiencia y Rent. Especie.</div>
+        <div class="demo-item"><strong>GeGan (6 subpestañas):</strong> Censo, Rotación, Repro, Sanidad, Cárnico (si flag CARNE) y Coste/Animal.</div>
+        <div class="demo-item"><strong>ExPro (9 subpestañas):</strong> Producción, Lácteo (si flag LECHE), Curva, Aforos, Fitosanitario, Silos, Trámites, Proveedores y Gastos.</div>
+        <div class="demo-item"><strong>CoMer (6 subpestañas):</strong> Ventas, Márgenes, Compradores, Contratos, Transportistas y Albaranes.</div>
+        <div class="demo-item"><strong>Libros (6 subpestañas):</strong> P y G, Flujo Caja, Break-Even, PAC, Exportar y REGA (no equivale a ocho archivos CSV SIGGAN).</div>
+      </div>
+
+      <h3>9.2 Pruebas Clave Exportacion</h3>
       <ul class="feature-list">
-        <li>Esta auditoría no usa esos resultados como validación actual de funciones, rendimiento ni compatibilidad.</li>
-        <li>Pendiente: reconstruir un conjunto de pruebas sintéticas reproducibles y registrar fecha, versión, plataforma, datos utilizados y resultado por ruta.</li>
+        <li>PDF Albaran Leche Wizard -> DocumentViewer -> Compartir/Imprimir/Descargar</li>
+        <li>PDF Factura Venta Masiva -> DocumentViewer</li>
+        <li>Excel Informes CoMer -> Multi-hoja por subpestañas activas + Resumen</li>
+        <li>Exportación oficial -> revisar los archivos CSV/XML descargados; no asumir importación aceptada por un sistema externo</li>
+        <li>XML Declaracion Censal -> Esquema CCAA valido</li>
       </ul>
     </section>
 

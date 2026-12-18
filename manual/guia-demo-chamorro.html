@@ -13,7 +13,7 @@
       <a href="index.html" class="back-link" aria-label="Volver al indice">&larr;</a>
       <div class="title-block">
         <h1>Guia: Demo CHAMORRO</h1>
-        <p class="version">Replicar capturas exactas del manual — Validacion PWA 2026-08-04</p>
+        <p class="version">Guía histórica de datos de ejemplo. La carga, el contenido y las capturas deben comprobarse en la versión instalada.</p>
       </div>
     </div>
   </header>
@@ -24,6 +24,7 @@
         <span class="section-badge badge-info">Demo</span>
         <h2>1. Cargar la Demo</h2>
       </div>
+      <div class="callout callout-warning"><strong>No son datos reales ni oficiales.</strong> CHAMORRO es un conjunto local de demostración. No usar sus REGA, certificados, movimientos, expedientes, validaciones o documentos como ejemplo normativo, ni asumir que la carga está disponible en todas las plataformas. La ruta y el efecto sobre los datos existentes requieren verificación visual en la versión objetivo.</div>
       <ol class="step-list">
         <li>Abrir app -> <strong>Ajustes</strong> (engranaje header)</li>
         <li>Seccion <strong>Asistente Configuracion</strong></li>
@@ -32,7 +33,7 @@
         <li>App recarga automaticamente con finca "Ganaderia CHAMORRO (DEMO)"</li>
       </ol>
       <div class="callout callout-info">
-        <strong>[INFO]</strong> La demo incluye finca principal Andalucia (Huelva/Almonte) + Subexplotacion Extremadura (Badajoz/Caceres). Ambas con REGA, ADSG, flags independientes.
+        <strong>[Dato del seed, no registro real]</strong> El código de seed define una finca de ejemplo en Huelva y añade dos entradas de subexplotación por especie. No demuestra una finca/subexplotación registrada en Extremadura, ni REGA o ADSG propios para cada subexplotación.
       </div>
     </section>
 
@@ -42,9 +43,9 @@
         <h2>2. Que Incluye la Demo (Resumen)</h2>
       </div>
       <div class="demo-grid">
-        <div class="demo-item"><strong>Finca:</strong> "Ganaderia CHAMORRO (DEMO)" - Huelva/Almonte (Andalucia) + Subexplotacion Badajoz/Caceres (Extremadura)</div>
-        <div class="demo-item"><strong>3 Rebaños:</strong> Vacas Frisonas (leche, 3 hembras), Terneros Cebo (carne, 2 machos), Ovejas Merinas (carne, 3 hembras)</div>
-        <div class="demo-item"><strong>8 Animales:</strong> Crotales ES 12 digitos, razas FEGA oficiales, estados Activo/Vendido/Baja</div>
+        <div class="demo-item"><strong>Finca:</strong> El seed define "Ganadería CHAMORRO (DEMO)" en Huelva/Almonte y dos subexplotaciones por especie; no define una explotación extremeña independiente.</div>
+        <div class="demo-item"><strong>3 Rebaños:</strong> El seed contiene Vacas Frisonas, Terneros Cebo y Ovejas Merinas. La cantidad y estado de animales mostrados pueden variar por errores de carga o límites de licencia.</div>
+        <div class="demo-item"><strong>Animales:</strong> El seed declara nueve animales; no presentar los datos, identificadores o razas de ejemplo como registros oficiales ni afirmar un censo cargado sin comprobar la instalación.</div>
         <div class="demo-item"><strong>4 Zonas:</strong> 86 ha totales, UGM/ha, codigo PAC, distancia agua. Auto-crea 'Cercado de Cebo 1ha' (sobrepastoreo 2.0 UGM/ha)</div>
         <div class="demo-item"><strong>3 Compradores:</strong> Carnico (rojo), Lacteo (azul), Hibrido (verde lima, Extremadura)</div>
         <div class="demo-item"><strong>2 Transportistas:</strong> Camion + Cisterna (ATG, desinsectacion, bienestar vigentes)</div>
@@ -72,7 +73,7 @@
           <tr><td>ExPro (Produccion)</td><td>52</td><td>55</td><td>94.5%</td></tr>
         </tbody>
       </table>
-      <p class="demo-note">Diferencia vs Android nativo: 1 target (ExPro 53/55) por limitaciones datos demo. Spec completa en <code>Private/VALIDACION-GUIAS-DEMO-CHAMORRO.md</code>.</p>
+      <p class="demo-note">Las cifras de cobertura y la comparación PWA/Android proceden de una validación fechada en agosto de 2026 y no se han repetido aquí. Se conservan como referencia histórica, no como estado actual. No se pudo confirmar en esta revisión la disponibilidad del documento de especificación citado.</p>
     </section>
 
     <section class="module-section">
@@ -128,7 +129,7 @@
       <ul class="feature-list">
         <li><strong>Contrato Carne CT-2026-001:</strong> Auto-ajustado a expirar en 15 dias al renderizar ComercializacionView (setTimeout 100ms) para probar banner alerta vencimiento</li>
         <li><strong>Cercado de Cebo 1ha:</strong> Auto-creada si finca.nombre incluye 'CHAMORRO' -> dispara sobrepastoreo 2.0 UGM/ha</li>
-        <li><strong>Subexplotacion Extremadura:</strong> Flags independientes, REGA propia, ADSG propia para probar multi-finca/CCAA</li>
+        <li><strong>Subexplotaciones:</strong> El seed define subdivisiones por especie dentro del registro de finca; no acredita flags, REGA ni ADSG independientes ni un flujo de movimientos entre subexplotaciones.</li>
         <li><strong>Botiquin FEFO:</strong> 5 productos: 2 caducados, 1 <30d (rojo pulsing), 2 >90d (verde) - prueba alertas Dashboard</li>
       </ul>
     </section>
