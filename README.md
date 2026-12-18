@@ -3,10 +3,10 @@
 </p>
 
 <h1 align="center">Livestock Manager Premium</h1>
-<h3 align="center">Sistema Integral de Gestión Ganadera · v4.10.13 (candidato)</h3>
+<h3 align="center">Sistema Integral de Gestión Ganadera · v4.10.13 (535)</h3>
 
 <p align="center">
-  <em>4.10.13 (535) es el candidato Android / Google Play; producción continúa en 4.10.8 (530) hasta publicar. La versión nativa de Windows (Tauri) usa su propio esquema de versión 4.11.x.</em>
+  <em>4.10.13 (535) es la versión Android / Google Play validada en prueba cerrada (18 dic 2026). La versión nativa de Windows (Tauri / MS Store) usa su propio esquema de versión 4.11.x (actualmente 4.11.30.0).</em>
 </p>
 
 <p align="center">
@@ -56,13 +56,13 @@ La custodia técnica, validación de políticas y automatización del ciclo de v
   *Panel de control de escritorio para Windows para supervisión de servicios, ciclo de vida Kanban de Livestock Manager, gestión de incidencias AI-GRC y exportación forense.*
 - **Normativa y Manifiesto Local:** [.software-factory/project.yaml](.software-factory/project.yaml) y [docs/AI_GRC_LIFECYCLE.md](docs/AI_GRC_LIFECYCLE.md).
 
-#### Autorización de propietario y operaciones de desarrollo
+#### Autorización de propietario y operaciones de desarrollo (AI-GRC v2 · ADR-0006)
 
-La fuente documental canónica para la autorización de integración de Pull Requests y el diseño del Dev Operations Intermediary (DOI) está en el repositorio Factory: [Owner Authorization](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/OWNER_AUTHORIZATION.md), [Dev Operations Intermediary](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/security/DEV_OPERATIONS_INTERMEDIARY.md) y [especificaciones DOI](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/tree/main/docs/specifications/doi/).
+La gobernanza de este repositorio sigue el modelo remoto por niveles de riesgo definido en [ADR-0006](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/decisions/ADR/ADR-0006-frontera-remota-y-gobernanza-por-riesgo.md) y [Owner Authorization](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/OWNER_AUTHORIZATION.md):
 
-Esta referencia documenta el modelo de separación de identidades Owner (FIDO) → App Exec → GitHub merge y las reservas de implementación. No afirma que el DOI, App Dev o App Exec estén operativos ni activa capacidades de autorización o integración para este producto.
-
-**Estado explícito:** diseño documentado; integración del desarrollo pendiente de revisión; validación operativa pendiente. En la base revisada de Console (`c67d62ab12103752071f9fbfa2b317ae3d470062`), la aprobación local puede marcar una tarea `DONE` y la promoción contempla merge y sincronización/limpieza sin estar protegidos por el flujo FIDO/DOI documentado. Esta PR es solo documental: no implementa ni corrige ese gap ni valida la seguridad de Console.
+- **Protección activa en GitHub (`master`):** Branch Protection (`enforce_admins`, bloqueo de force-push y borrado), CI obligatorio (`.github/workflows/ci.yml` — 141 tests unitarios + coherencia de `manual/search-index.json`), `CODEOWNERS` y Environment protegido `production-merge`.
+- **Sincronización automática post-merge:** `.github/workflows/post-merge-sync.yml` emite evidencia JSON AI-GRC en cada merge a `master` y, si cambian manuales (`manual/*`), dispara `manuals-updated` hacia `livestock-manager-support-api` para reindexar automáticamente la base vectorial de soporte en Cloudflare KV.
+- **Frontera remota de merge:** GitHub App dedicada `sdogfarm-doi-executor` (`App ID 6285631`, sin permisos de `administration`), validada en vivo según el expediente `Autonomous-Doc-Compliance/governance/EXPEDIENTE_PILOTO_OWNER_AUTH_V2.md`.
 
 ---
 
@@ -70,10 +70,10 @@ Esta referencia documenta el modelo de separación de identidades Owner (FIDO) �
 
 | Plataforma | Versión | Estado | Coste |
 |---|---|---|---|
-| Windows (Microsoft Store) | 4.10.526 | Publicada | Gratuita, sin límites de fincas ni animales |
-| Windows nativa (Tauri) | 4.11.24.0 | Distribuida con el paquete «Activación Licencia de Soporte» de Partner Center (canal de vuelo, subido y publicado el 26 oct 2026; trae los fixes de exportaciones del maestro PR #188); incluye el soporte con IA | Gratuita, sin límites; el soporte es opcional |
-| Android (Google Play) | Producción: 4.10.8 (530); candidato: 4.10.13 (535) | Prueba cerrada con testers; el candidato aún no está publicado | Versión Free gratuita, con límites (1 finca, 15 animales); Premium por compra única dentro de la app |
-| Soporte técnico con IA | — | Integrado en la app ([`livestock-manager-support-api`](https://github.com/SADOCKDOG/livestock-manager-support-api)) | Complemento opcional con suscripción mensual renovable; límites diarios de incidencias y mensajes por usuario |
+| Windows (Microsoft Store · PWA) | 4.10.526 | Publicada (listado público PWA) | Gratuita, sin límites de fincas ni animales |
+| Windows nativa (Tauri · MS Store) | 4.11.30.0 (554) | Publicada y validada en producción (18 dic 2026): buscador offline de manuales, Cuaderno multi-finca, fix PDF DIMOE y soporte IA | Gratuita, sin límites; el soporte IA es opcional |
+| Android (Google Play) | 4.10.13 (535) | Publicada y validada en prueba cerrada con testers (18 dic 2026) | Versión Free gratuita, con límites (1 finca, 15 animales); Premium por compra única dentro de la app |
+| Soporte técnico con IA | — | Integrado en la app ([`livestock-manager-support-api`](https://github.com/SADOCKDOG/livestock-manager-support-api)), reindexado automático desde `master` | Complemento opcional con suscripción mensual renovable; límites diarios de incidencias y mensajes por usuario |
 
 > El nombre «Premium» de la ficha de Microsoft Store designa la edición completa, sin límites; no implica coste. Los límites de la sección [Free / Premium](#free--premium) corresponden a la versión de Android.
 
