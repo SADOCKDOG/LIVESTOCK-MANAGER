@@ -1313,7 +1313,7 @@
         {
           "id": "",
           "heading": "3. Cómo consultar la Trazabilidad",
-          "text": "3. Cómo consultar la Trazabilidad Para abrir el timeline de un animal: Dirígete a Ganadería → Animales . Busca el animal por su crotal (o escaneando el código de barras/QR) y selecciónalo para entrar a su ficha técnica. En la esquina superior del detalle del animal, pulsa el botón Trazabilidad . El sistema mostrará un timeline visual descendente con todos los hitos históricos. Puedes generar un informe en PDF de esta ficha pulsando Exportar PDF ."
+          "text": "3. Cómo consultar la Trazabilidad Para abrir el timeline de un animal: Dirígete a Ganadería → Animales . Busca el animal por su crotal (o escaneando el código de barras/QR) y selecciónalo para entrar a su ficha técnica. En la barra inferior de la Ficha Animal (junto a BITÁCORA ), pulsa el botón 360° . El sistema mostrará un timeline visual descendente con todos los hitos históricos. Puedes generar un informe en PDF de esta ficha pulsando Exportar PDF ."
         },
         {
           "id": "trazabilidad-porcina",
