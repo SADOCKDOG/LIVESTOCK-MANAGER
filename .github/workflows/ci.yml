@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests-and-manuals:
+    name: Product tests & manual index
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Node unit test suite (17 suites)
+        run: npm test
+      - name: Verify manual/search-index.json is in sync with manual/*.html
+        run: |
+          npm run manual:index
+          git diff --exit-code manual/search-index.json

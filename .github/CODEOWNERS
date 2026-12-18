@@ -1,0 +1,12 @@
+# Gobernanza por nivel de riesgo (Spec AI-GRC v2)
+# Nivel 3 (Alto riesgo: workflows, pagos, compilacion tiendas, service worker)
+/.github/workflows/ @SADOCKDOG
+/js/purchase-manager.js @SADOCKDOG
+/js/premium-manager.js @SADOCKDOG
+/android/app/build.gradle @SADOCKDOG
+/sw.js @SADOCKDOG
+
+# Nivel 2 (Riesgo medio: logica de dominio, vistas, servicios, gobernanza)
+/js/ @SADOCKDOG
+/.factory/ @SADOCKDOG
+/.software-factory/ @SADOCKDOG
