@@ -36,7 +36,7 @@
       <div class="section-header">
         <span class="section-badge badge-info">Navegación</span>
         <h2>1. Grupo Herramientas</h2>
-        <p class="section-desc">En la piel ERP, el grupo «Herramientas» del menú lateral contiene Ajustes, Importar RFID y Agenda. La navegación del grupo se define en <code>js/erp-shell.js</code>; las rutas se resuelven en <code>js/app.js</code>. Es el mismo producto y las mismas vistas en Android y en la piel Tauri: cambia la presentación del marco, no la función documentada aquí.</p>
+        <p class="section-desc">En la piel ERP, el grupo «Herramientas» del menú lateral contiene Ajustes, Importar RFID y Agenda. La navegación del grupo se define en <code>js/erp-shell.js</code>; las rutas se resuelven en <code>js/app.js</code>. Las funciones y rutas son compartidas, pero la ubicación del acceso cambia según el marco: en Android, Ajustes y Agenda aparecen en «Más» y «Importar RFID» está en el desplegable del encabezado; no busques un grupo lateral llamado «Herramientas» en esa interfaz.</p>
       </div>
       <table class="feature-table">
         <thead><tr><th>Entrada</th><th>Ruta</th><th>Vista/controlador</th></tr></thead>
@@ -46,7 +46,7 @@
           <tr><td>Agenda</td><td><code>#/agenda</code></td><td><code>AgendaView</code></td></tr>
         </tbody>
       </table>
-      <p>En Android puede cambiar la ubicación visual de la navegación. Las direcciones anteriores identifican las rutas de la aplicación, no una posición fija en pantalla.</p>
+      <p>Las direcciones anteriores identifican rutas de la aplicación, no una posición fija en pantalla. El mismo destino puede estar en un lugar distinto del menú lateral Tauri y de la navegación Android.</p>
     </section>
 
     <section id="ajustes" class="module-section">
