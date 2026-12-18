@@ -91,3 +91,15 @@ Los operadores, desarrolladores y responsables tecnicos disponen de una aplicaci
   - Actor: `director_tecnico_veterinario`
   - Firma SHA-256: `9490814df9d0a9c55e5716fc575af6b5f59c57d50c54b81f90b361379fbe4dda`
   - Estado: `DONE` (Registrado en `factory.db`).
+
+
+---
+
+## Actualización v2 (2026-12-18 · ADR-0006)
+
+- **CI obligatoria en GitHub Actions (`.github/workflows/ci.yml`):** ejecuta `npm test` (17 suites unitarias Node, 141 pruebas) y verifica que `manual/search-index.json` esté sincronizado con `manual/*.html`.
+- **Gobernanza por 3 niveles de riesgo (`.github/CODEOWNERS`):**
+  - Nivel 1 (manuales, docs, tests): CI verde + aprobación estándar.
+  - Nivel 2 (`js/`, `.factory/`, `.software-factory/`): CI verde + CodeQL + revisión de `@SADOCKDOG`.
+  - Nivel 3 (`.github/workflows/`, pagos, `android/app/build.gradle`, `sw.js`): CI verde + CodeQL + aprobación en GitHub Environment protegido (Passkey/FIDO2).
+- **Automatización post-merge (`.github/workflows/post-merge-sync.yml`):** emite artefacto JSON de evidencia AI-GRC en cada merge a `master` y dispara la reindexación vectorial de `conocimiento:indice` en `livestock-manager-support-api` cuando cambian los manuales.
