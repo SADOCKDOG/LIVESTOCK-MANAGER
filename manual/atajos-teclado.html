@@ -28,6 +28,18 @@
       <p>La auditoría del código confirma un atajo específico en la Piel ERP de escritorio: <kbd>Alt</kbd> + <kbd>S</kbd> pliega o despliega el menú lateral, salvo que el foco esté en un campo editable. No se encontraron implementaciones para los atajos globales de navegación y acciones que aparecían en versiones anteriores de este apartado; por ello no se documentan como funciones disponibles.</p>
       <p>Para el resto de la interfaz, usa los controles visibles y la navegación estándar del teclado del sistema. Los atajos propios de formularios o wizards solo se añadirán aquí cuando estén implementados y verificados.</p>
 
+      <h3>1.1 Buscador Global en el Banner Superior (solo Piel ERP · Escritorio)</h3>
+      <p>En la versión de escritorio con Piel ERP (ventanas de 1024 px o más), la barra superior incluye el buscador rápido <strong>Buscar por crotal, CNI o nombre…</strong>:</p>
+      <table class="feature-table">
+        <thead><tr><th>Capacidad / Tecla</th><th>Comportamiento verificado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Búsqueda en vivo (desde 2 caracteres)</strong></td><td>Despliega hasta 8 coincidencias instantáneas de la <strong>finca activa</strong> buscando por crotal, CNI, nombre, chip, UELN o identificadores extendidos (sin distinguir mayúsculas ni acentos y excluyendo bajas anuladas). Si no hay coincidencias en la finca activa pero sí en otra explotación, muestra un aviso informativo.</td></tr>
+          <tr><td><kbd>Flecha Arriba</kbd> / <kbd>Flecha Abajo</kbd></td><td>Recorre los resultados del desplegable sin perder el foco del buscador.</td></tr>
+          <tr><td><kbd>Enter</kbd> o clic en un resultado</td><td>Abre directamente la ficha del animal seleccionado (<code>#/animal?id=...</code>). Si pulsas <kbd>Enter</kbd> con múltiples coincidencias o usas <em>Ver los N resultados en Animales ➔</em>, abre <strong>GeGan → Animales</strong> con el filtro aplicado.</td></tr>
+          <tr><td><kbd>Escape</kbd> o clic fuera</td><td>Cierra el desplegable de resultados.</td></tr>
+        </tbody>
+      </table>
+
       <h3>1.2 Acciones Rapidas (Desde Cualquier Vista)</h3>
       <table class="feature-table">
         <thead><tr><th>Atajo</th><th>Accion</th><th>Condicion</th></tr></thead>
