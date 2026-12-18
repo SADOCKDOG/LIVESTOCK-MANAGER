@@ -108,18 +108,25 @@ const DocumentViewer = {
       if (txt) txt.textContent = text.toUpperCase();
     };
 
-    let tempContainer;
+    let pdfHost;
     try {
       updateProgress(20, 'Preparando documento...');
 
-      // Renderizar en un contenedor A4 dentro del viewport (necesario para que
-      // html2canvas lo capture; posicionarlo fuera de pantalla produce un PDF en
-      // blanco). Queda oculto visualmente detrás del loader (z-index superior).
-      tempContainer = document.createElement('div');
-      tempContainer.style.cssText = 'position:fixed; left:0; top:0; width:800px; background:#fff; color:#000; padding:30px; box-sizing:border-box; z-index:1;';
+      // Renderizar en un contenedor con ancho útil A4 (190mm ≈ 718px a 96dpi)
+      // dentro de un host fijo oculto tras el loader. El nodo pasado a html2pdf
+      // NO debe llevar position:fixed: en ventanas anchas de escritorio (Tauri),
+      // html2pdf centra su contenedor interno y un hijo fixed se desancla a x=0,
+      // provocando que html2canvas recorte el margen izquierdo del PDF.
+      const A4_CONTENT_PX = 718;
+      pdfHost = document.createElement('div');
+      pdfHost.style.cssText = `position:fixed; left:0; top:0; width:${A4_CONTENT_PX}px; background:#fff; z-index:1; pointer-events:none;`;
+
+      const tempContainer = document.createElement('div');
+      tempContainer.style.cssText = `position:static; width:${A4_CONTENT_PX}px; max-width:${A4_CONTENT_PX}px; margin:0; padding:16px; background:#fff; color:#000; box-sizing:border-box;`;
       tempContainer.innerHTML = sourceEl.innerHTML;
       tempContainer.querySelectorAll('*').forEach(el => { el.style.color = '#000'; });
-      document.body.appendChild(tempContainer);
+      pdfHost.appendChild(tempContainer);
+      document.body.appendChild(pdfHost);
 
       if (typeof html2pdf === 'undefined' && !(await App._ensureHtml2Pdf())) {
         App.toastError('Librería PDF no disponible');
@@ -128,6 +135,7 @@ const DocumentViewer = {
 
       updateProgress(60, 'Generando PDF...');
       const pdfFilename = `${filename}.pdf`;
+      const contentHeight = Math.max(tempContainer.scrollHeight, 100);
       const opt = {
         margin: [12, 10, 12, 10],
         filename: pdfFilename,
@@ -136,12 +144,14 @@ const DocumentViewer = {
           scale: 2,
           useCORS: true,
           backgroundColor: '#ffffff',
-          width: 800,
-          windowWidth: 800,
+          width: A4_CONTENT_PX,
+          windowWidth: A4_CONTENT_PX,
+          x: 0,
+          y: 0,
           scrollX: 0,
           scrollY: 0,
-          height: tempContainer.scrollHeight,
-          windowHeight: tempContainer.scrollHeight
+          height: contentHeight,
+          windowHeight: contentHeight
         },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
         pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
@@ -163,7 +173,7 @@ const DocumentViewer = {
       console.error('[DocumentViewer] Error al generar/compartir PDF:', e);
       App.toastError('Error al generar PDF: ' + e.message);
     } finally {
-      if (tempContainer && tempContainer.parentNode) tempContainer.parentNode.removeChild(tempContainer);
+      if (pdfHost && pdfHost.parentNode) pdfHost.parentNode.removeChild(pdfHost);
       loader.remove();
     }
   },
