@@ -2,10 +2,10 @@
   "project_name": "LIVESTOCK-MANAGER",
   "archetype": "mobile_pwa",
   "base_branch": "master",
-  "test_command": ["node", "tests/porcine-traceability.unit.test.js"],
+  "test_command": ["npm", "test"],
   "build_command": ["npm", "run", "build"],
   "uiux_mode": "advisory",
-  "design_tokens_path": "css/theme.css",
+  "design_tokens_path": "css/design-tokens.css",
   "protected_paths": [
     "src-tauri/**",
     ".github/workflows/**"
