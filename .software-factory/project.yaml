@@ -4,7 +4,7 @@
 project:
   name: "Livestock Manager"
   slug: "livestock-manager"
-  version: "4.10.8"
+  version: "4.10.13"
   repository: "https://github.com/SADOCKDOG/LIVESTOCK-MANAGER"
   organization: "Sdog Farm Software Factory"
   tenant_id: "sadogfarm.onmicrosoft.com"
@@ -15,7 +15,7 @@ stack:
     framework: "Vanilla JS / TypeScript / HTML5 PWA"
     mobile_bridge: "Capacitor 7 (Android)"
     desktop_bridge: "Tauri v2 (Rust / Windows)"
-    persistence: "IndexedDB (Dexie.js)"
+    persistence: "IndexedDB (idb-local.js / idb.openDB)"
   backend_support:
     type: "Cloudflare Worker Serverless"
     repo: "https://github.com/SADOCKDOG/livestock-manager-support-api"
