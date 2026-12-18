@@ -24,45 +24,38 @@
 
 ---
 
-## Arquitectura Híbrida, Custodia y Gobernanza AI-GRC
+## Propósito y Doble Objetivo del Proyecto
 
-### Caso de Estudio de Desarrollo Autónomo con IA
-Livestock Manager es una plataforma de software crítico para el sector agropecuario cuyo desarrollo y mantenimiento se ha coordinado mediante una factoría multiagente de inteligencia artificial. En lugar de utilizar modelos genéricos sin supervisión, la ingeniería del proyecto se estructuró emulando una organización profesional completa con agentes especializados en roles clave:
-- **Dirección y Gestión:** Project Manager y Oficial de Cumplimiento Normativo (Auditor Legal).
-- **Ingeniería de Software:** Desarrolladores Full-Stack (Web/Capacitor), Android nativo, Windows Desktop (Tauri/Rust) y Backend Serverless (Cloudflare Workers).
-- **Calidad y Operaciones:** Ingeniero de QA y DevOps (automatización de compilaciones y pruebas en sandbox).
-- **Seguridad y Soporte:** Especialista en Ciberseguridad (escaneo estático de secretos) y Agente de Soporte Técnico al Usuario.
+**Livestock Manager** es a la vez un **producto real publicado en tiendas** y un **piloto real en producción de desarrollo de software íntegramente con IA bajo gobernanza AI-GRC** (ISO/IEC 42001 · NIST AI RMF · `ADR-0006`):
 
-### Custodia Tecnológica e Infraestructura de Soporte (AI-GRC)
-Dado que el sistema procesa datos regulados por la normativa ganadera de la Unión Europea y el Estado español (RD 787/2023, RD 479/2004, SIGGAN en Andalucía y BADIGEX en Extremadura), la evolución del código está sujeta a un marco estricto de **Gobierno, Riesgos y Cumplimiento de IA (AI-GRC)**.
+| Pilar | Objetivo principal | Estado real verificado |
+| --- | --- | --- |
+| **1. Producto ganadero (misión crítica)** | Ofrecer a explotaciones ganaderas una plataforma **offline-first** conforme a normativa europea y española (RD 787/2023, RD 479/2004, SIGGAN Andalucía, BADIGEX Extremadura) con trazabilidad, sanidad, producción, finanzas, informes PDF y soporte técnico con IA. | Publicada y validada en **Google Play (`4.10.13 / 535`)**, **Microsoft Store Windows Tauri (`4.11.30.0 / 554`)** y **Cloudflare Workers** (`livestock-manager-support-api`). |
+| **2. Piloto real de Software Factory e AI-GRC** | Demostrar end-to-end que un software regulado puede construirse, auditarse, evolucionarse y publicarse **íntegramente mediante agentes de IA** con trazabilidad completa, seguridad verificable y operación sostenible por un único propietario (`@SADOCKDOG`). | Operativo en producción bajo **`ADR-0006`**: ramas + CI/CodeQL obligatorios, validación visual con captura real en Nivel 2, ejecutor remoto aislado `sdogfarm-doi-executor`, evidencias JSON post-merge y reindexado automático de la base vectorial de soporte. |
 
-La custodia técnica, validación de políticas y automatización del ciclo de vida se ejecutan sobre la infraestructura local de desarrollo autónomo documentada en el repositorio:
-- **Infraestructura de Referencia:** [Autonomous-AI-Dev-Infrastructure](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure)
+### Arquitectura del Ecosistema y Gobernanza Operativa (AI-GRC v2 · ADR-0006)
 
-#### Documentación Técnica del Piloto de Gobierno en la Infraestructura
-- **Marco de Gobernanza y Taxonomía (AI-GRC):** [AI_GOVERNANCE_RISK_COMPLIANCE.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/piloto_livestock_manager/AI_GOVERNANCE_RISK_COMPLIANCE.md)  
-  *Delimita los 5 niveles de autonomía (L1-L5), la matriz de clasificación de datos confidenciales (aislamiento estricto de códigos REGA, coordenadas GPS y certificados de explotación) y el protocolo de gestión de incidentes.*
-- **Blueprint Operativo del Piloto:** [PILOT_BLUEPRINT_LIVESTOCK_MANAGER.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/piloto_livestock_manager/PILOT_BLUEPRINT_LIVESTOCK_MANAGER.md)  
-  *Define el flujo Kanban end-to-end (desde BACKLOG hasta DONE) para épicas críticas como el bloqueo preventivo de venta de leche bajo tratamiento farmacológico, con barrera de aprobación humana obligatoria.*
-- **Configuración Declarativa del Entorno:** [CONFIG_LIVESTOCK_MANAGER.yaml](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/piloto_livestock_manager/CONFIG_LIVESTOCK_MANAGER.yaml)  
-  *Especifica las cuotas de tokens, tiempos de respuesta, allowlist de comandos seguros en sandbox (`node`, `npm`, `npx`, `pytest`, `cargo`) y políticas de aislamiento de red.*
-- **Evidencias de Auditoría y Simulación:** [REPORTE_SIMULACION_Y_EVIDENCIAS.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/piloto_livestock_manager/REPORTE_SIMULACION_Y_EVIDENCIAS.md)  
-  *Recoge las pruebas de bloqueo automático ante fugas de datos restringidos y la derivación determinista de criterios de aceptación normativos sin intervención de modelos no autorizados.*
-- **Orquestación y Supervisión Multiagente:** [ORQUESTACION_Y_SUPERVISION_MULTIAGENTE.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/ORQUESTACION_Y_SUPERVISION_MULTIAGENTE.md)  
-  *Especificación maestra de la máquina de estados de LangGraph, coordinación entre los 9 roles especializados y barrera de firma humana auditada.*
-- **Integración con Microsoft Foundry (Sdog Farm):** [INTEGRACION_MICROSOFT_FOUNDRY_SDOGFARM.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/INTEGRACION_MICROSOFT_FOUNDRY_SDOGFARM.md)  
-  *Conexión corporativa gobernada con Microsoft Azure AI Foundry bajo el tenant sadogfarm.onmicrosoft.com y EU Data Boundary.*
-- **Consola de Gestión de Escritorio (Windows):** [Console-AI-Dev-Infrastructure](https://github.com/SADOCKDOG/Console-AI-Dev-Infrastructure)  
-  *Panel de control de escritorio para Windows para supervisión de servicios, ciclo de vida Kanban de Livestock Manager, gestión de incidencias AI-GRC y exportación forense.*
-- **Normativa y Manifiesto Local:** [.software-factory/project.yaml](.software-factory/project.yaml) y [docs/AI_GRC_LIFECYCLE.md](docs/AI_GRC_LIFECYCLE.md).
+El proyecto se divide en repositorios con fronteras claras y automatismos verificados en GitHub y Cloudflare:
 
-#### Autorización de propietario y operaciones de desarrollo (AI-GRC v2 · ADR-0006)
+- **Producto (3 repos):** `LIVESTOCK-MANAGER` (maestro PWA + Android), [`livestock-desktop`](https://github.com/SADOCKDOG/livestock-desktop) (escritorio nativo Windows Tauri / MSIX) y [`livestock-manager-support-api`](https://github.com/SADOCKDOG/livestock-manager-support-api) (Worker Cloudflare + base vectorial KV del agente de soporte).
+- **Gobernanza y custodia (3 repos):** [`Autonomous-AI-Dev-Infrastructure`](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure) (políticas AI-GRC, `ADR-0006` y ejecutor fail-closed `GitHubAppMergeExecutor`), `Autonomous-Doc-Compliance` (hub privado de actas, runbook `GUIA_OPERACION_DIARIA_V2.md` y expedientes) y [`Console-AI-Dev-Infrastructure`](https://github.com/SADOCKDOG/Console-AI-Dev-Infrastructure) (consola de escritorio opcional en reposo).
+- **Controles activos en `master`:**
+  - **Branch Protection + CI obligatorio:** bloqueo de push directo, force-push y borrado; ejecución obligatoria de `.github/workflows/ci.yml` (141 tests unitarios + coherencia de `manual/search-index.json`), CodeQL, `CODEOWNERS` y Environment protegido `production-merge`.
+  - **Frontera remota de merge (`sdogfarm-doi-executor`, App ID `6285631`):** emite tokens efímeros `ghs_` acotados por repositorio, exige `head_sha` exacto y carece de permisos de `administration` y `workflows` (ningún bot puede modificar pipelines ni saltarse reglas).
+  - **Automatismo post-merge y soporte IA (`.github/workflows/post-merge-sync.yml`):** genera un artefacto JSON de evidencia AI-GRC en cada merge a `master` y, si cambian manuales (`manual/*`), dispara `manuals-updated` hacia `livestock-manager-support-api` para reindexar Cloudflare KV automáticamente en ~1 minuto.
+- **Referencias canónicas del modelo operativo actual:** [ADR-0006](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/decisions/ADR/ADR-0006-frontera-remota-y-gobernanza-por-riesgo.md) · [Owner Authorization](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/OWNER_AUTHORIZATION.md) · [docs/AI_GRC_LIFECYCLE.md](docs/AI_GRC_LIFECYCLE.md) · [.software-factory/project.yaml](.software-factory/project.yaml).
 
-La gobernanza de este repositorio sigue el modelo remoto por niveles de riesgo definido en [ADR-0006](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/decisions/ADR/ADR-0006-frontera-remota-y-gobernanza-por-riesgo.md) y [Owner Authorization](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/OWNER_AUTHORIZATION.md):
+<details>
+<summary><strong>Documentación histórica y laboratorio de la fase inicial (v1: simulación LangGraph, Foundry y Consola local)</strong></summary>
 
-- **Protección activa en GitHub (`master`):** Branch Protection (`enforce_admins`, bloqueo de force-push y borrado), CI obligatorio (`.github/workflows/ci.yml` — 141 tests unitarios + coherencia de `manual/search-index.json`), `CODEOWNERS` y Environment protegido `production-merge`.
-- **Sincronización automática post-merge:** `.github/workflows/post-merge-sync.yml` emite evidencia JSON AI-GRC en cada merge a `master` y, si cambian manuales (`manual/*`), dispara `manuals-updated` hacia `livestock-manager-support-api` para reindexar automáticamente la base vectorial de soporte en Cloudflare KV.
-- **Frontera remota de merge:** GitHub App dedicada `sdogfarm-doi-executor` (`App ID 6285631`, sin permisos de `administration`), validada en vivo según el expediente `Autonomous-Doc-Compliance/governance/EXPEDIENTE_PILOTO_OWNER_AUTH_V2.md`.
+Estos documentos recogen el diseño y las simulaciones iniciales que dieron origen al marco operativo actual (`ADR-0006`):
+
+- [AI_GOVERNANCE_RISK_COMPLIANCE.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/piloto_livestock_manager/AI_GOVERNANCE_RISK_COMPLIANCE.md) — Taxonomía L1–L5 y clasificación de datos confidenciales.
+- [PILOT_BLUEPRINT_LIVESTOCK_MANAGER.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/piloto_livestock_manager/PILOT_BLUEPRINT_LIVESTOCK_MANAGER.md) — Blueprint inicial de flujo Kanban y aprobación humana.
+- [CONFIG_LIVESTOCK_MANAGER.yaml](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/piloto_livestock_manager/CONFIG_LIVESTOCK_MANAGER.yaml) y [REPORTE_SIMULACION_Y_EVIDENCIAS.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/piloto_livestock_manager/REPORTE_SIMULACION_Y_EVIDENCIAS.md) — Configuración de sandbox y evidencias de simulación inicial.
+- [ORQUESTACION_Y_SUPERVISION_MULTIAGENTE.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/ORQUESTACION_Y_SUPERVISION_MULTIAGENTE.md) e [INTEGRACION_MICROSOFT_FOUNDRY_SDOGFARM.md](https://github.com/SADOCKDOG/Autonomous-AI-Dev-Infrastructure/blob/main/docs/INTEGRACION_MICROSOFT_FOUNDRY_SDOGFARM.md) — Diseño de orquestación LangGraph y conexión corporativa con Azure AI Foundry.
+
+</details>
 
 ---
 
