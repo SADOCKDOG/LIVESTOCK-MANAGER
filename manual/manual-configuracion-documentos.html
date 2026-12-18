@@ -28,8 +28,9 @@
       <li><a href="#subexplotaciones">6. Subexplotaciones SIGGAN / BADIGEX</a></li>
       <li><a href="#agenda">7. Agenda & Recordatorios</a></li>
       <li><a href="#patrimonio">8. Patrimonio & ICA por Animal</a></li>
-      <li><a href="#rfid">9. Importador RFID / Lectura NFC</a></li>
+      <li><a href="#rfid">9. Importador RFID desde Excel/CSV</a></li>
       <li><a href="#demo">10. Datos Demo CHAMORRO</a></li>
+      <li><a href="manual-herramientas.html">Guía actualizada de Herramientas, Agenda y soporte &rarr;</a></li>
     </ul>
   </nav>
 
@@ -40,23 +41,20 @@
       <div class="section-header">
         <span class="section-badge badge-orange">Ajustes</span>
         <h2>1. Ajustes Generales & Multi-finca</h2>
-        <p class="section-desc">Pantalla <code>#/ajustes</code> centralizada. Banner FREE persistente si <code>PremiumManager.isFree()</code>. Accesos rapidos a todas las configuraciones.</p>
+        <p class="section-desc">La pantalla <code>#/ajustes</code> reúne el sistema de promoción (si aplica), resumen del sistema, finca activa, fincas, ADSG, objetivos, especies, alertas, guías interactivas y ayuda/soporte. Desde «Gestionar Sistema» se accede a <code>#/sistema</code>, con las pestañas Interfaz, Seguridad y Auditoría. Las opciones de backup están en Sistema → Seguridad, no directamente en Ajustes.</p>
         <div class="route-info"><code>js/views/ajustes-view.js</code> &middot; <code>window.AjustesView</code></div>
       </div>
 
-      <h3>1.1 Secciones Ajustes</h3>
+      <h3>1.1 Áreas visibles en Ajustes</h3>
       <table class="feature-table">
         <thead><tr><th>Seccion</th><th>Contenido</th><th>Acciones</th></tr></thead>
         <tbody>
-          <tr><td>Finca Activa</td><td>Selector finca (Free: 1, Premium: multiple), datos RESUMEN, boton Editar (Wizard Finca)</td><td>Cambiar finca, Editar finca, Nueva finca (Premium)</td></tr>
-          <tr><td>Modo Explotacion</td><td>Flags independientes por finca: Leche (checkbox), Carne (checkbox). Color verde lima carne</td><td>Toggle flags, Guardar -> recarga navegacion</td></tr>
-          <tr><td>ADSG</td><td>Nombre, codigo, veterinario, colegiado, telefono, NIF, email, vencimiento</td><td>Guardar, Validar formato</td></tr>
-          <tr><td>Cuenta / Premium</td><td>Estado Free/Premium, boton "Activar Premium" (IAP premium_unlock), restaurar compras</td><td>Compra unica Play Store, Verificar recibo</td></tr>
-          <tr><td>Backup & Sincronizacion</td><td>Solo Premium: Backup automatico diario, Export/Import JSON, Sincronizacion cloud (futuro)</td><td>Exportar backup, Importar backup, Configurar auto</td></tr>
-          <tr><td>Asistente Configuracion</td><td>Cargar Demo CHAMORRO, Resetear finca, Wizard Nueva Finca guiado</td><td>Cargar demo, Reset, Nuevo wizard</td></tr>
-          <tr><td>Notificaciones</td><td>Permisos push, tipos: supresion, vencimientos, stock silos, calidad leche, agenda</td><td>Activar/desactivar por tipo</td></tr>
-          <tr><td>Tema & Accesibilidad</td><td>Tema sistema/claro/oscuro, Tamano fuente, Alto contraste, Reducir animaciones</td><td>Guardar preferencias localStorage</td></tr>
-          <tr><td>Informacion App</td><td>Version 4.10.4, Build info, Licencias, GitHub, Changelog, Privacidad</td><td>Ver logs, Reportar error</td></tr>
+          <tr><td>Finca activa y Mis fincas</td><td>Resumen de la finca activa, edición y selección de finca</td><td>Editar datos, gestionar zonas y cambiar de finca</td></tr>
+          <tr><td>Sanidad ganadera (ADSG)</td><td>Listado de ADSG asociadas a la explotación</td><td>Añadir o editar registros</td></tr>
+          <tr><td>Objetivos y especies</td><td>Configuración de objetivos productivos y especies</td><td>Modificar objetivos y gestionar especies</td></tr>
+          <tr><td>Alertas y guías interactivas</td><td>Preferencias de avisos y guías de la aplicación</td><td>Activar o desactivar opciones y reiniciar guías</td></tr>
+          <tr><td>Soporte y ayuda</td><td>Estado de licencia del soporte y accesos de ayuda</td><td>Consultar el estado y abrir recursos de ayuda</td></tr>
+          <tr><td>Sistema y Seguridad</td><td>Entrada a la pantalla <code>#/sistema</code></td><td>Abrir las pestañas Interfaz, Seguridad y Auditoría</td></tr>
         </tbody>
       </table>
       <div class="screenshot-placeholder" data-shot="ajustes-general">
@@ -81,7 +79,7 @@
           <tr><td>Fincas simultaneas</td><td>1</td><td>Ilimitadas</td><td><code>Fincas.count() >= 1 && isFree()</code> bloquea nueva</td></tr>
           <tr><td>Animales por finca</td><td>15</td><td>Ilimitados</td><td><code>Animales.count(fincaId) >= 15 && isFree()</code> bloquea alta</td></tr>
           <tr><td>Gastos por finca</td><td>30</td><td>Ilimitados</td><td><code>Gastos.count(fincaId) >= 30 && isFree()</code> bloquea gasto</td></tr>
-          <tr><td>Backup automatico</td><td>No</td><td>Si (diario)</td><td><code>PremiumManager.isPremium()</code> habilita</td></tr>
+          <tr><td>Copias de seguridad</td><td>Exportar/importar bloqueados por el plan; la preferencia automática aparece en Seguridad</td><td>Exportar/importar disponibles; también aparece la preferencia automática</td><td>No se confirma en esta guía el calendario ni el resultado automático; consulta Herramientas → Sistema → Seguridad</td></tr>
           <tr><td>Informes multi-finca</td><td>No</td><td>Si</td><td>Selector finca en InformesView</td></tr>
           <tr><td>Export PDF completo</td><td>No</td><td>Si</td><td>Boton exportar informes</td></tr>
           <tr><td>Export Excel multi-hoja</td><td>No</td><td>Si</td><td>InformesView.exportExcel()</td></tr>
@@ -125,7 +123,7 @@
           <tr><td>GUIA_MOVIMIENTO</td><td>Guia sanitaria movimiento animales</td><td>Wizard Guia / Venta Masiva</td><td>Origen/Destino REGA, animales (crotales), transportista, guia oficial, motivo, CCAA</td></tr>
           <tr><td>DIMOE</td><td>Doc. Identificacion Movimiento Orden Expedicion</td><td>Auto: Wizard Venta Masiva</td><td>Numero DIMOE-{ALBARAN}, ICA, guia, comprador, transportista, veterinario auth</td></tr>
           <tr><td>INFOLAC_DECLARACION</td><td>Declaracion lactea oficial</td><td>Auto: Albaran Leche Wizard</td><td>Estado tramitacion, fecha presentacion, &ordm; registro, acuse, Nº INFOLAC finca</td></tr>
-          <tr><td>ALBARAN_LECHE</td><td>Albaran recogida leche (PDF imprimible)</td><td>Albaran Leche Wizard (2 pasos)</td><td>25+ campos normativos, analitica, liquidacion, Letra Q, inhibidores</td></tr>
+          <tr><td>ALBARAN_LECHE</td><td>Registro/documento de salida láctea</td><td>Asistente de salida láctea</td><td>Datos de recogida y, según el flujo, analítica y liquidación. No constituye por sí solo certificación normativa.</td></tr>
           <tr><td>ALBARAN_CARNE</td><td>Albaran venta carne (PDF imprimible)</td><td>Auto: Wizard Venta Masiva</td><td>Animales, ICA, DIMOE, SEUROP, peso canal, precio, comprador, transportista</td></tr>
         </tbody>
       </table>
@@ -145,8 +143,8 @@
     <section id="cuaderno" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-orange">Cuaderno</span>
-        <h2>4. Cuaderno Digital RD 787/2023 (CSV SIGGAN 8 Secciones)</h2>
-        <p class="section-desc">Exportacion obligatoria para cumplimiento normativo. Genera ZIP con 8 CSV + README.md. Validacion pre-flight bloqueante. Ver Modulo 04, seccion 6.</p>
+        <h2>4. Cuaderno Digital</h2>
+        <p class="section-desc">Pantalla independiente accesible desde Más → Cuaderno Digital (<code>#/cuaderno</code>). La vista actual ofrece acciones para exportar PDF completo, exportar CSV (SIGGAN) e imprimir. No confundirla con la categoría Libros de Informes.</p>
       </div>
 
       <h3>4.1 Estructura Export ZIP</h3>
@@ -251,29 +249,11 @@
       <div class="section-header">
         <span class="section-badge badge-pink">Agenda</span>
         <h2>7. Agenda & Recordatorios</h2>
-        <p class="section-desc">Calendario eventos ganaderos con recordatorios push. Integrado en Dashboard (widget), Ganaderia (widget), SanidadView. <code>AgendaView</code> + <code>NotificacionesService</code>.</p>
+      <p class="section-desc">Lista de tareas de la finca activa, con filtros por módulo y estado. Puede integrarse como widget en otras vistas. <code>AgendaView</code> y <code>AgendaService</code>. No se documenta como calendario mensual ni se da por confirmada aquí la programación de notificaciones push.</p>
       </div>
 
-      <h3>7.1 Tipos Evento Agenda</h3>
-      <table class="feature-table">
-        <thead><tr><th>Tipo</th><th>Color</th><th>Ejemplos</th><th>Recordatorio Auto</th></tr></thead>
-        <tbody>
-          <tr><td>Sanitario</td><td>Rojo</td><td>Retiro supresion, Vacunacion proxima, Saneamiento vencido</td><td>30/15/7/1 dias antes</td></tr>
-          <tr><td>Reproductivo</td><td>Rosa</td><td>Diagnostico optimo, Secado, Parto estimado</td><td>7/1 dias antes</td></tr>
-          <tr><td>Administrativo</td><td>Ambar</td><td>Vencimiento PAC, Contrato, ADSG, Guia 365, Censo</td><td>30/15/7 dias antes</td></tr>
-          <tr><td>Produccion</td><td>Azul</td><td>Limpieza tanque, Analitica programa, Control DHI</td><td>1 dia antes</td></tr>
-          <tr><td>Financiero</td><td>Verde</td><td>Pago proveedores, Facturacion, Revision costes</td><td>7/1 dias antes</td></tr>
-          <tr><td>Personalizado</td><td>Gris</td><td>Libre (usuario)</td><td>Configurable</td></tr>
-        </tbody>
-      </table>
-
-      <h3>7.2 Recordatorios Push (Capacitor/PWA)</h3>
-      <ul class="feature-list">
-        <li>Permisos solicitados en Ajustes > Notificaciones</li>
-        <li>Programacion local (<code>capacitor-local-notifications</code>) - funciona offline</li>
-        <li>Canales: Urgente (supresion 0 dias), Alta (vencimientos <7d), Normal (resto)</li>
-        <li>Accion tap notificacion -> abre app en vista correspondiente (deep link hash)</li>
-      </ul>
+      <h3>7.1 Filtros y acciones</h3>
+      <p>La vista actual ofrece las pestañas Todos, Animales, Rebaños, Sanidad, Carne y Leche; filtros Pendientes/Completadas; búsqueda por tarea, módulo o descripción; y selector de prioridad. Permite crear, editar, completar y eliminar tareas. La eliminación solicita confirmación. Consulta <a href="manual-herramientas.html#agenda">Herramientas → Agenda</a> para el mapa actualizado.</p>
     </section>
 
     <!-- 8. PATRIMONIO & ICA -->
@@ -303,37 +283,14 @@
       </ul>
     </section>
 
-    <!-- 9. RFID / NFC -->
+    <!-- 9. Importación RFID -->
     <section id="rfid" class="module-section">
       <div class="section-header">
-        <span class="section-badge badge-success">RFID/NFC</span>
-        <h2>9. Importador RFID / Lectura NFC</h2>
-        <p class="section-desc">Lectura crotales EID via NFC (Android) o lector Bluetooth RFID. Importacion masiva CSV/Excel de listas crotales. Validacion formato ISO 11784 15 digitos.</p>
+        <span class="section-badge badge-success">RFID</span>
+        <h2>9. Importador RFID desde Excel/CSV</h2>
+        <p class="section-desc">La herramienta actual importa registros de actividad desde archivos Excel/CSV reconocidos. No equivale a importar una lista genérica de crotales ni confirma por sí sola el uso de NFC o Bluetooth.</p>
       </div>
-
-      <h3>9.1 Lectura NFC (Android Capacitor)</h3>
-      <ul class="feature-list">
-        <li>Boton "ESCANEAR CROTAL NFC" en Wizard Animal (Identificacion) y Wizard Movimiento</li>
-        <li>Usa <code>CapacitorNFC</code> plugin: <code>NFC.enabled()</code> -> <code>NFC.addListener('tag')</code></li>
-        <li>Lee UID tag -> busca en <code>animales</code> por <code>rfid_uid</code> o <code>numero_identificacion</code></li>
-        <li>Si encontrado: auto-rellena ficha / selecciona animal en movimiento</li>
-        <li>Si no encontrado: ofrece "Crear animal nuevo con este RFID"</li>
-      </ul>
-
-      <h3>9.2 Lector RFID Bluetooth (Opcional)</h3>
-      <ul class="feature-list">
-        <li>Soporte generico Bluetooth SPP (Serial Port Profile)</li>
-        <li>Configuracion en Ajustes > Dispositivos RFID: MAC address, Prefijo/Sufijo trama</li>
-        <li>Modo "Pistola": Lectura continua -> añade a lista seleccion multiple (Wizard Movimiento, Censo)</li>
-      </ul>
-
-      <h3>9.3 Importador Masivo Crotales (CSV/Excel)</h3>
-      <ul class="feature-list">
-        <li>Acceso: Ajustes > Asistente Configuracion > Importar Crotales</li>
-        <li>Columnas esperadas: <code>crotal</code> (obligatorio, 15 dig), <code>rfid_uid</code>, <code>especie</code>, <code>raza</code>, <code>fecha_nacimiento</code>, <code>sexo</code>, <code>rebaño</code>, <code>zona</code></li>
-        <li>Validacion: Formato ISO 11784, duplicados, raza valida FEGA, rebaño/zona existen</li>
-        <li>Resultado: Reporte importados / errores / duplicados. Crea animales estado 'activo'</li>
-      </ul>
+      <p>Acceso: Herramientas → Importar RFID (<code>#/importar-rfid</code>). Selecciona un archivo <code>.xlsx</code>, <code>.xls</code> o <code>.csv</code>. El sistema detecta el tipo por las cabeceras; si la detección es ambigua, selecciónalo manualmente. Pulsa Importar y revisa el resumen de filas correctas y errores. Los animales deben estar dados de alta previamente. No se publican aquí columnas universales: consulta <a href="manual-herramientas.html#rfid">la guía del importador RFID</a> y el formato que exporta el equipo lector.</p>
     </section>
 
     <!-- 10. DEMO CHAMORRO -->

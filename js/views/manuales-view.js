@@ -4,6 +4,9 @@
  * y permite exportarlos a PDF.
  */
 const ManualesView = {
+  _INDICE_PROMESA: null,
+  _ULTIMOS_RESULTADOS: [],
+  _BUSQUEDA_ID: 0,
   _MANUALES: [
     {
       id: 'index',
@@ -165,6 +168,22 @@ const ManualesView = {
       archivo: 'manual/manual-gestion-documental.html',
       color: 'var(--c-info)',
     },
+    {
+      id: 'herramientas',
+      titulo: 'Herramientas, Agenda y Ajustes',
+      descripcion: 'Configuración del sistema, copias de seguridad, importación RFID, Agenda y zonas/SIGPAC.',
+      icono: 'libro',
+      archivo: 'manual/manual-herramientas.html',
+      color: 'var(--c-info)',
+    },
+    {
+      id: 'soporte-ia',
+      titulo: 'Soporte técnico con IA',
+      descripcion: 'Licencia, creación y seguimiento de incidencias, respuestas automáticas e historial.',
+      icono: 'libro',
+      archivo: 'manual/manual-soporte-ia.html',
+      color: 'var(--c-purple)',
+    },
   ],
 
   async render() {
@@ -175,6 +194,13 @@ const ManualesView = {
           <h2 class="page-title"><span style="color:var(--c-purple); margin-right:6px;">|</span> ${Icons.libro()} MANUALES</h2>
           <p class="page-subtitle">Guías de usuario y ejemplos prácticos</p>
         </div>
+        <section class="card-registro" style="--registro-color:var(--c-purple); padding:16px; margin-bottom:16px;" aria-label="Buscador de manuales">
+          <label for="manuales-busqueda" style="display:block; font-weight:800; margin-bottom:8px;">Buscar dentro de los manuales</label>
+          <input id="manuales-busqueda" type="search" class="form-input" placeholder="Ej.: documentos DIMOE, copia de seguridad, agenda" autocomplete="off">
+          <p style="font-size:0.75rem; color:#aaa; margin:8px 0 0;">Busca por palabras en los títulos y el contenido. Los resultados abren el apartado correspondiente.</p>
+          <div id="manuales-busqueda-estado" role="status" aria-live="polite" style="font-size:0.8rem; margin-top:10px;"></div>
+          <div id="manuales-busqueda-resultados" class="flex flex-col gap-10" style="margin-top:8px;"></div>
+        </section>
         <div id="manuales-list" class="flex flex-col gap-14 pb-20">
           ${this._renderLista()}
         </div>
@@ -183,6 +209,96 @@ const ManualesView = {
           Usa el botón PDF para generar una copia imprimible.
         </div>
       </div>`;
+
+    const busqueda = main.querySelector('#manuales-busqueda');
+    let temporizador;
+    busqueda?.addEventListener('input', () => {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => this._buscar(busqueda.value), 180);
+    });
+  },
+
+  _normalizarBusqueda(texto) {
+    return String(texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  },
+
+  _escHtml(texto) {
+    return String(texto).replace(/[&<>"']/g, caracter => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    })[caracter]);
+  },
+
+  async _obtenerIndice() {
+    if (!this._INDICE_PROMESA) {
+      this._INDICE_PROMESA = Promise.all(this._MANUALES.map(async manual => {
+        try {
+          const respuesta = await fetch(manual.archivo);
+          if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+          const html = await respuesta.text();
+          const documento = new DOMParser().parseFromString(html, 'text/html');
+          const selectores = 'h1,h2,h3,h4,h5,p,li,tr';
+          let seccion = manual.titulo;
+          return [...documento.querySelectorAll(selectores)].map(elemento => {
+            const texto = elemento.textContent.replace(/\s+/g, ' ').trim();
+            if (/^H[1-5]$/.test(elemento.tagName)) seccion = texto;
+            if (texto.length < 18) return null;
+            return { archivo: manual.archivo, titulo: manual.titulo, seccion, texto };
+          }).filter(Boolean);
+        } catch (error) {
+          console.warn(`[Manuales] No se pudo indexar ${manual.archivo}`, error);
+          return [];
+        }
+      })).then(secciones => secciones.flat());
+    }
+    return this._INDICE_PROMESA;
+  },
+
+  async _buscar(consulta) {
+    const busquedaId = ++this._BUSQUEDA_ID;
+    const estado = document.getElementById('manuales-busqueda-estado');
+    const contenedor = document.getElementById('manuales-busqueda-resultados');
+    const normalizada = this._normalizarBusqueda(consulta);
+    this._ULTIMOS_RESULTADOS = [];
+    if (!estado || !contenedor) return;
+    contenedor.innerHTML = '';
+    if (normalizada.length < 2) {
+      estado.textContent = normalizada ? 'Escribe al menos dos caracteres.' : '';
+      return;
+    }
+
+    estado.textContent = 'Buscando en los manuales…';
+    const terminos = normalizada.split(/\s+/).filter(Boolean);
+    const secciones = await this._obtenerIndice();
+    if (busquedaId !== this._BUSQUEDA_ID) return;
+    const resultados = secciones.map(seccion => {
+      const texto = this._normalizarBusqueda(`${seccion.seccion} ${seccion.texto}`);
+      const coincidencias = terminos.filter(termino => texto.includes(termino)).length;
+      return { ...seccion, coincidencias };
+    }).filter(resultado => resultado.coincidencias === terminos.length)
+      .sort((a, b) => b.coincidencias - a.coincidencias)
+      .slice(0, 30);
+
+    this._ULTIMOS_RESULTADOS = resultados;
+    estado.textContent = resultados.length
+      ? `${resultados.length} resultado${resultados.length === 1 ? '' : 's'} encontrado${resultados.length === 1 ? '' : 's'}.`
+      : 'No se encontraron coincidencias. Prueba con menos palabras o con otro término.';
+    contenedor.innerHTML = resultados.map((resultado, indice) => `
+      <button type="button" class="card-registro" data-manual-resultado="${indice}"
+              style="--registro-color:var(--c-purple); padding:12px; text-align:left; cursor:pointer;">
+        <strong>${this._escHtml(resultado.titulo)} · ${this._escHtml(resultado.seccion)}</strong>
+        <span style="display:block; color:#bbb; font-size:0.78rem; margin-top:5px; line-height:1.4;">${this._escHtml(resultado.texto.slice(0, 220))}</span>
+      </button>
+    `).join('');
+    contenedor.querySelectorAll('[data-manual-resultado]').forEach(boton => {
+      boton.addEventListener('click', () => {
+        const resultado = this._ULTIMOS_RESULTADOS[Number(boton.dataset.manualResultado)];
+        if (resultado) this._abrirManual(resultado.archivo, resultado.titulo, resultado.texto);
+      });
+    });
   },
 
   /** Escapa un valor para interpolarlo entre comillas simples dentro de un atributo onclick. */
@@ -211,7 +327,7 @@ const ManualesView = {
     `).join('');
   },
 
-  async _abrirManual(archivo, titulo) {
+  async _abrirManual(archivo, titulo, textoBuscado = '') {
     // Cargar el manual dentro de un overlay con iframe y botón de salir
     const overlay = document.createElement('div');
     overlay.id = 'manual-viewer-overlay';
@@ -242,6 +358,21 @@ const ManualesView = {
       </div>
     `;
 
+    const frame = overlay.querySelector('#manual-frame');
+    if (textoBuscado) {
+      frame.addEventListener('load', () => {
+        const documento = frame.contentDocument;
+        if (!documento) return;
+        const objetivo = this._normalizarBusqueda(textoBuscado);
+        const elemento = [...documento.querySelectorAll('h1,h2,h3,h4,h5,p,li,tr')]
+          .find(candidato => this._normalizarBusqueda(candidato.textContent).includes(objetivo));
+        if (elemento) {
+          elemento.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          elemento.style.outline = '2px solid #a855f7';
+          elemento.style.backgroundColor = 'rgba(168,85,247,0.12)';
+        }
+      }, { once: true });
+    }
     document.body.appendChild(overlay);
 
     overlay.querySelector('#btn-cerrar-manual').onclick = () => {

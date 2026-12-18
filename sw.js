@@ -108,6 +108,8 @@ const ASSETS = [
   './manual/manual-trazabilidad.html',
   './manual/manual-informes-analitica.html',
   './manual/manual-gestion-documental.html',
+  './manual/manual-herramientas.html',
+  './manual/manual-soporte-ia.html',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-placeholder.svg',

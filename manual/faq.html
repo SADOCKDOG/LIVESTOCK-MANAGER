@@ -125,10 +125,10 @@
         <dd>Documento Identificacion Movimiento Orden Expedicion. <strong>Generado AUTO al cerrar Venta Masiva.</strong> Tipo DOCUMENTOS_LEGALES 'dimoe'. Numero: DIMOE-{ALBARAN}. Incluye: ICA, Guia, Comprador, Transportista, Veterinario, Animales (crotales 15d). Imprimible via DocumentViewer.</dd>
 
         <dt>¿Como funciona el Albaran Leche?</dt>
-        <dd>Explotacion > LACTEA (azul) > Albaran Leche > Wizard 2 pasos:<br>1.<strong>Datos Recogida (25+ campos):</strong> Fecha, Volumenes, Especie, Tanque, Matricula cisterna, Temp, Nº muestra Letra Q, NIF tomador, Inhibidores, Agentes, Tipo movimiento Letra Q (7 tipos), Estado Letra Q (4 estados), Cisterna-cisterna, Contrato, CCAA, Cadena frio.<br>2.<strong>Analitica + Liquidacion:</strong> Grasa, Proteina, Germenes, Somaticas, Aflatoxina M1 (metodo kit_rapido/ELISA/HPLC) -> <strong>Recalculo precio extracto seco EN VIVO</strong>.<br>Validaciones: MotorLacteo (temp, stock, inhibidores) + Letra Q + Supresion rebaño + Calidad CCAA.<br>Genera: comercializacion_leche + analiticas_leche + balance_lacteo salida + INFOLAC + PDF.</dd>
+        <dd>El asistente de salida láctea recoge datos de fecha, volumen y especie; puede incluir información del tanque, cisterna, controles de calidad y datos de recogida según la configuración. También permite registrar datos de analítica y liquidación. No se debe interpretar el formulario como certificación normativa ni asumir un número fijo de campos: consulta la guía actualizada y las indicaciones que aparecen en la pantalla.</dd>
 
         <dt>¿Como gestiono Compradores/Transportistas/Contratos?</dt>
-        <dd>Comercializacion > Carrusel: COMPRADORES (purpura), TRANSPORTISTAS (rosa), CONTRATOS (purpura). O vistas directas: #/compradores, #/transportistas, #/contratos.<br><strong>Compradores:</strong> Tipo Carnico (rojo), Lacteo (azul), Hibrido (verde lima). REGA destino, Tipo operador SIGGAN.<br><strong>Transportistas:</strong> ATG, Desinsectacion, Bienestar con vencimientos. Badges: Vigente/Proximo 30d/Caducado/Sin cert.<br><strong>Contratos:</strong> Multi-precio tabla (Producto, Precio, Unidad). IVA%, Retencion%, Fechas vigencia. Alertas vencimiento <30d (banner amarillo pulsing).</dd>
+        <dd>CoMer contiene las pestañas Leche, Carne, Compradores, Contratos y Transportistas. Los accesos directos #/compradores, #/contratos y #/transportistas llevan a la pestaña correspondiente dentro de #/comercializacion. Proveedores se encuentra en ExPro (acceso directo #/proveedores). Selecciona la pestaña adecuada desde la navegación principal o desde el grupo CoMer/ExPro de Piel ERP.</dd>
       </dl>
     </section>
 
@@ -176,7 +176,7 @@
         <dd><strong>PWA:</strong> https://livestock-manager.pages.dev (instalable, gratis, sin IAP, build FREE).<br><strong>MSIX (Microsoft Store):</strong> Gratis hoy. Si app crece (SIGGAN), posible compra unica futura.<br><strong>Android (Play Store):</strong> Unica con IAP premium_unlock. Build FREE para publicar (Private/build-and-upload.ps1).</dd>
 
         <dt>¿Como hago backup de mis datos?</dt>
-        <dd><strong>Premium:</strong> Backup automatico diario (Ajustes > Backup > Configurar auto).<br><strong>Free/Premium:</strong> Ajustes > Backup > Exportar Backup (JSON completo) / Importar Backup. Incluye: Fincas, Animales, Produccion, Sanidad, Comercializacion, Documentos, Configuracion.</dd>
+        <dd>Abre <strong>Ajustes → Gestionar Sistema → Seguridad</strong>. La exportación e importación manual de copias está disponible según el plan/licencia indicado en esa pantalla. Existe una preferencia de copia automática, pero no se debe confiar en ella como única copia sin verificar que se haya generado correctamente. Antes de importar, conserva una copia del estado actual y revisa el origen del archivo.</dd>
 
         <dt>¿Donde reporto errores o pido features?</dt>
         <dd>GitHub: https://github.com/SADOCKDOG/LIVESTOCK-MANAGER > Issues. O Ajustes > Informacion App > "Reportar error" (abre GitHub Issues con plantilla).</dd>

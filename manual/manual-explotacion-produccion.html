@@ -20,11 +20,11 @@
 
   <nav class="module-toc" aria-label="Tabla de contenidos del modulo">
     <ul>
-      <li><a href="#explotacion">1. Vista Explotación (ExPro) — Carrusel 11 Tabs</a></li>
+      <li><a href="#explotacion">1. Vista Explotación (ExPro) — 7 pestañas</a></li>
       <li><a href="#lacteo">2. Submódulo Lácteo — 5 Sub-pestañas</a></li>
       <li><a href="#wizards">3. Wizards Lacteos (5) — Paso a Paso</a></li>
-      <li><a href="#tanques">4. Tanques — Letra Q MAPA</a></li>
-      <li><a href="#silos">5. Silos — Telemetria Gauge SVG</a></li>
+      <li><a href="#tanques">4. Tanques — subpestaña Láctea</a></li>
+      <li><a href="#silos">5. Silos — pestaña ExPro</a></li>
       <li><a href="#produccion">6. Vista Producción — Tabs Carnica/Lactea</a></li>
       <li><a href="#siggan">7. Integracion SIGGAN / BADIGEX (Letra Q, INFOLAC, DIMOE)</a></li>
       <li><a href="#demo">8. Datos Demo CHAMORRO</a></li>
@@ -37,12 +37,12 @@
     <section id="explotacion" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-success">ExPro</span>
-        <h2>1. Vista Explotación (ExPro) — Carrusel 11 Tabs</h2>
-        <p class="section-desc">Vista unificada <code>#/explotacion</code> con carrusel circular <code>App.renderCarruselPestanas</code> (11 tabs: 7 operativos + 4 wizards). Header color verde lima (--c-success).</p>
+        <h2>1. Vista Explotación (ExPro) — 7 pestañas</h2>
+        <p class="section-desc">Vista unificada <code>#/explotacion</code> con selector de pestañas <code>App.renderCarruselPestanas</code>. El selector contiene siete pestañas; los asistentes de movimientos, censo, crotales y guías se abren desde sus acciones y no son pestañas del carrusel.</p>
         <div class="route-info"><code>js/views/explotacion-view.js</code> &middot; <code>window.ExplotacionView</code></div>
       </div>
 
-      <h3>1.1 Carrusel de Submodulos (11 Tabs)</h3>
+      <h3>1.1 Pestañas de ExPro</h3>
       <table class="feature-table">
         <thead><tr><th>Key</th><th>Label</th><th>Icono</th><th>Color</th><th>Tipo</th><th>Vista Delegada</th></tr></thead>
         <tbody>
@@ -53,32 +53,27 @@
           <tr><td>gastos</td><td>FINANZAS</td><td>dinero</td><td>var(--c-purple)</td><td>Tab</td><td>GastosView</td></tr>
           <tr><td>proveedores</td><td>PROVEEDORES</td><td>proveedores</td><td>var(--c-purple)</td><td>Tab</td><td>ProveedoresView</td></tr>
           <tr><td>tramites</td><td>TRAMITES</td><td>documento</td><td>var(--c-info)</td><td>Tab</td><td>Hub administrativo (6 sub-tabs)</td></tr>
-          <tr><td>traslado</td><td>TRASLADOS</td><td>-</td><td>-</td><td>Wizard</td><td>Wizard movimiento (via carrusel)</td></tr>
-          <tr><td>censo</td><td>CENSO</td><td>-</td><td>-</td><td>Wizard</td><td>Wizard censo (via carrusel)</td></tr>
-          <tr><td>crotales</td><td>CROTALES</td><td>-</td><td>-</td><td>Wizard</td><td>Wizard crotales (via carrusel)</td></tr>
-          <tr><td>guia</td><td>GUIAS</td><td>-</td><td>-</td><td>Wizard</td><td>Wizard guia movimiento (via carrusel)</td></tr>
         </tbody>
       </table>
       <div class="screenshot-placeholder" data-shot="explotacion-carrusel">
-  <img src="img/explotacion-carrusel-11tabs.png" alt="Carrusel 11 tabs con wizards integrados, header verde lima ExPro" loading="lazy">
-  <span class="shot-label">[CAPTURA] explotacion-carrusel-11tabs.png</span>
-  <span class="shot-desc">Carrusel 11 tabs con wizards integrados, header verde lima ExPro</span>
+  <img src="img/explotacion-carrusel-11tabs.png" alt="Selector de pestañas de ExPro" loading="lazy">
+  <span class="shot-label">[CAPTURA] Selector de pestañas de ExPro</span>
+  <span class="shot-desc">Captura histórica: el número actual de pestañas es el indicado en la tabla superior.</span>
 </div>
 
       <h3>1.2 Pestaña Principal "Explotación" — Balance Unificado</h3>
       <p>Contenido renderizado en la tab activa <code>explotacion</code>:</p>
       <ul class="feature-list">
-        <li><strong>Tarjeta resumen produccion:</strong> Litros control + Margen MOFA leche + Margen carne (KPIs unificados)</li>
-        <li><strong>Banner Guia Sanitaria 365 dias SIGGAN:</strong> Auto-autorizacion si finca indemne/calificada (Andalucia)</li>
+        <li><strong>Tarjeta Control de Producción:</strong> muestra Producción (L) y Margen Carne.</li>
+        <li><strong>Guía sanitaria 365 días:</strong> el aviso aparece solo cuando la configuración de la comunidad autónoma contempla esta opción; muestra estado y acceso a los ajustes de finca.</li>
         <li><strong>Alerta telemetria silos:</strong> Stock < 15% (bento-style alert critica)</li>
-        <li><strong>Widget AgendaView:</strong> Proximas citas contextuales</li>
-        <li><strong>Actividad reciente unificada:</strong> Ordeños + Pesajes con busqueda por crotal/zona</li>
-        <li><strong>Acceso edicion/borrado:</strong> Via <code>App._cardRegistro</code> en cada registro</li>
+        <li><strong>Actividad reciente:</strong> combina ordeños o pesajes según los modos de la finca; permite buscar por crotal o zona y abrir las opciones del registro.</li>
+        <li><strong>Agenda:</strong> se inserta el widget si el módulo Agenda está disponible.</li>
       </ul>
       <div class="screenshot-placeholder" data-shot="explotacion-balance">
-  <img src="img/explotacion-balance-unificado.png" alt="Tarjeta KPIs litros control + MOFA + margen carne, banner guia 365, alerta silos" loading="lazy">
+  <img src="img/explotacion-balance-unificado.png" alt="Resumen de producción ExPro (captura histórica)" loading="lazy">
   <span class="shot-label">[CAPTURA] explotacion-balance-unificado.png</span>
-  <span class="shot-desc">Tarjeta KPIs litros control + MOFA + margen carne, banner guia 365, alerta silos</span>
+  <span class="shot-desc">Captura histórica: contrasta los elementos visibles con la descripción actual, ya que el resumen de la pantalla ha cambiado.</span>
 </div>
 
       <div class="callout callout-info">
@@ -105,7 +100,7 @@
         <span class="section-badge badge-info">Lacteo</span>
         <h2>2. Submódulo Lácteo — 5 Sub-pestañas</h2>
         <p class="section-desc"><code>ExplotacionLacteaView</code> renderiza 5 sub-tabs horizontales con scroll. Dashboard concentra KPIs, tanques, ultima analitica y alertas MotorLacteo.</p>
-        <div class="route-info"><code>js/views/explotacion-lactea-view.js</code> &middot; <code>window.ExplotacionLacteaView</code> &middot; Ruta: <code>#/explotacion?sub=lacteo</code></div>
+        <div class="route-info"><code>js/views/explotacion-view.js</code> + <code>js/views/explotacion-lactea-view.js</code> &middot; Ruta: <code>#/explotacion?tab=lacteo&amp;sub=dashboard</code> (también admite <code>tanques</code>, <code>control</code>, <code>balance</code> y <code>graficos</code>).</div>
       </div>
 
       <h3>2.1 Sub-tab Dashboard</h3>
@@ -183,7 +178,7 @@
         <thead><tr><th>Campo</th><th>Validacion</th></tr></thead>
         <tbody>
           <tr><td>Nombre</td><td>Obligatorio</td></tr>
-          <tr><td>Codigo Letra Q*</td><td>Obligatorio (min 3 chars), Unicidad MAPA</td></tr>
+          <tr><td>Código Letra Q</td><td>Obligatorio y único entre los tanques registrados</td></tr>
           <tr><td>Capacidad (L)</td><td>> 0</td></tr>
           <tr><td>Tipo</td><td>tanque_frio / cantara / cisterna</td></tr>
           <tr><td>Temp objetivo/actual</td><td>Numerico</td></tr>
@@ -192,18 +187,18 @@
       </table>
       <p><strong>Al completar:</strong> <code>TanquesLeche.create/update</code>.</p>
 
-      <h3>3.3 Albaran Leche Wizard (2 Pasos) — Completitud Normativa RD 989/2022, INFOLAC, Letra Q 2.0</h3>
+      <h3>3.3 Asistente de albarán de leche</h3>
       <div class="screenshot-placeholder" data-shot="wizard-albaran-leche-paso1">
-  <img src="img/wizard-albaran-leche-paso1.png" alt="Paso 1: Datos recogida en tanque (25+ campos normativos)" loading="lazy">
+  <img src="img/wizard-albaran-leche-paso1.png" alt="Asistente de albarán de leche, captura histórica" loading="lazy">
   <span class="shot-label">[CAPTURA] wizard-albaran-leche-paso1.png</span>
-  <span class="shot-desc">Paso 1: Datos recogida en tanque (25+ campos normativos)</span>
+  <span class="shot-desc">Captura histórica: contrasta los campos con el formulario actual antes de seguirla.</span>
 </div>
       <div class="screenshot-placeholder" data-shot="wizard-albaran-leche-paso2">
   <img src="img/wizard-albaran-leche-paso2.png" alt="Paso 2: Analitica y liquidacion con recalculo precio en vivo (grasa, proteina, somaticas, aflatoxina M1)" loading="lazy">
   <span class="shot-label">[CAPTURA] wizard-albaran-leche-paso2.png</span>
   <span class="shot-desc">Paso 2: Analitica y liquidacion con recalculo precio en vivo (grasa, proteina, somaticas, aflatoxina M1)</span>
 </div>
-      <h4>Paso 1: Datos de Recogida en Tanque (25+ campos)</h4>
+      <h4>Datos de recogida y Letra Q</h4>
       <ul class="feature-list">
         <li>Fecha, Volumenes L, Especie (vacuno/ovino/caprino), Tanque origen</li>
         <li>Matricula cisterna, Temp, Nº muestra Letra Q, NIF tomador</li>
@@ -264,7 +259,7 @@
         <span class="section-badge badge-info">Tanques</span>
         <h2>4. Tanques — Letra Q MAPA</h2>
         <p class="section-desc">Gestion completa de tanques de leche (<code>tanque_frio</code>, <code>cantara</code>, <code>cisterna</code>) con historial movimientos por tanque desde <code>BalanceLacteo</code>.</p>
-        <div class="route-info"><code>js/views/tanques-view.js</code> &middot; <code>window.TanquesView</code> &middot; Sub-tab via carrusel ExPro</div>
+        <div class="route-info"><code>js/views/explotacion-view.js</code> + <code>js/views/tanques-view.js</code> &middot; Ruta: <code>#/explotacion?tab=lacteo&amp;sub=tanques</code> (subpestaña de Láctea)</div>
       </div>
 
       <h3>4.1 Listado y Gauge Circular</h3>
@@ -278,11 +273,10 @@
       <ul class="feature-list">
         <li><strong>Editar:</strong> Abre <code>TanqueWizard</code></li>
         <li><strong>Registrar Limpieza:</strong> <code>TanquesLeche.registrarLimpieza</code></li>
-        <li><strong>Eliminar:</strong> Con confirmacion (solo si sin movimientos recientes)</li>
       </ul>
 
-      <h3>4.3 Ficha Tecnica Modal</h3>
-      <p>Gauge, KPIs, historial movimientos completos, botones rapidos Cargar/Consumir/Editar.</p>
+      <h3>4.3 Información visible en cada tanque</h3>
+      <p>La tarjeta presenta el código Letra Q, estado, tipo, capacidad/stock, temperaturas, fechas de limpieza y hasta los cinco movimientos más recientes. Las acciones visibles son Editar y, si está activo, Registrar Limpieza; el código consultado no muestra una ficha modal ni acciones de carga/consumo para tanques.</p>
       <div class="screenshot-placeholder" data-shot="tanques-lista">
   <img src="img/tanques-lista-gauge.png" alt="Listado tanques con gauge circular stock%, temp, limpieza, badge tipo" loading="lazy">
   <span class="shot-label">[CAPTURA] tanques-lista-gauge.png</span>
@@ -296,7 +290,7 @@
         <span class="section-badge badge-success">Silos</span>
         <h2>5. Silos — Telemetria Gauge SVG Animado</h2>
         <p class="section-desc">Telemetria de silos de pienso con gauge SVG circular animado, calculo de autonomia (dias) basado en consumo real 30d (<code>registro_eventos</code> tipo <code>silo_consumo</code>), alertas stock <15%, <35%.</p>
-        <div class="route-info"><code>js/views/silos-view.js</code> &middot; <code>window.SilosView</code> &middot; Sub-tab via carrusel ExPro</div>
+        <div class="route-info"><code>js/views/explotacion-view.js</code> + <code>js/views/silos-view.js</code> &middot; Pestaña principal del selector ExPro: <code>#/explotacion?tab=silos</code></div>
       </div>
 
       <h3>5.1 KPIs Globales</h3>
@@ -369,7 +363,7 @@
       <div class="section-header">
         <span class="section-badge badge-purple">SIGGAN/BADIGEX</span>
         <h2>7. Integracion SIGGAN (Andalucia) / BADIGEX (Extremadura)</h2>
-        <p class="section-desc">Campos normativos obligatorios en wizards y vistas. 100% implementado segun RD 989/2022, RD 787/2023, MAPA Letra Q 2.0.</p>
+        <p class="section-desc">Esta sección resume campos y referencias normativas que aparecen en la interfaz y el código. La presencia de esos campos no acredita por sí sola el cumplimiento íntegro de cada obligación; la validación normativa completa queda fuera de esta auditoría documental.</p>
       </div>
 
       <h3>7.1 Letra Q (Registro General Agentes Sector Lacteo - MAPA)</h3>

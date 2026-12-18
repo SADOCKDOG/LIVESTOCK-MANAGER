@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LIVESTOCK MANAGER — Manual Profesional v4.10.4</title>
+  <title>LIVESTOCK MANAGER — Manual Profesional</title>
   <link rel="stylesheet" href="css/estilo-manual.css">
   <link rel="stylesheet" href="../css/design-tokens.css">
 </head>
@@ -13,7 +13,7 @@
       <img src="../icons/Logo aplicaci%C3%B3n.png" alt="LIVESTOCK MANAGER" class="logo" style="max-height: 60px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35));">
       <div class="title-block">
         <h1>Manual Profesional de Usuario</h1>
-        <p class="version">LIVESTOCK MANAGER v4.10.4 — Gesti&oacute;n Ganadera Integral</p>
+        <p class="version">LIVESTOCK MANAGER — Gesti&oacute;n Ganadera Integral</p>
         <p class="subtitle">SIGGAN (Andaluc&iacute;a) &middot; BADIGEX (Extremadura) &middot; Normativa UE/RD 787/2023</p>
       </div>
     </div>
@@ -30,6 +30,8 @@
           <li><a href="manual-informes.html" class="nav-link"><span class="nav-num">04</span> Informes & Anal&iacute;tica</a></li>
           <li><a href="manual-sanidad-reproduccion.html" class="nav-link"><span class="nav-num">05</span> Sanidad & Reproducci&oacute;n</a></li>
           <li><a href="manual-configuracion-documentos.html" class="nav-link"><span class="nav-num">06</span> Configuraci&oacute;n & Documentos</a></li>
+          <li><a href="manual-herramientas.html" class="nav-link"><span class="nav-num">07</span> Herramientas y soporte</a></li>
+          <li><a href="manual-soporte-ia.html" class="nav-link"><span class="nav-num">08</span> Soporte técnico con IA</a></li>
         </ul>
       </div>
       <div class="nav-section">
@@ -58,7 +60,7 @@
   <main class="manual-main">
     <section class="hero">
       <div class="hero-content">
-        <h2>Bienvenido al Manual Profesional v4.10.4</h2>
+        <h2>Bienvenido al Manual Profesional</h2>
         <p class="lead">La gu&iacute;a completa paso a paso con capturas reales de la aplicaci&oacute;n usando la base de datos demo <strong>CHAMORRO</strong>.</p>
         <div class="hero-badges">
           <span class="badge badge-success"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> 100+ Capturas Reales</span>
@@ -68,10 +70,28 @@
         </div>
       </div>
       <div class="hero-stats">
-        <div class="stat"><span class="stat-num">7</span><span class="stat-label">Manuales Tem&aacute;ticos</span></div>
-        <div class="stat"><span class="stat-num">105</span><span class="stat-label">Capturas de Pantalla</span></div>
-        <div class="stat"><span class="stat-num">6</span><span class="stat-label">M&oacute;dulos Auditados</span></div>
-        <div class="stat"><span class="stat-num">32</span><span class="stat-label">Sub-tabs en Informes</span></div>
+        <p class="stat-label">La cobertura y el contraste pantalla por pantalla siguen en curso; no se publican recuentos de módulos, capturas ni pestañas hasta completar la auditoría.</p>
+      </div>
+    </section>
+
+    <section class="hero" aria-labelledby="navegacion-actual">
+      <div class="hero-content">
+        <h2 id="navegacion-actual">Mapa de navegación verificado en la aplicación</h2>
+        <p class="lead">Esta referencia refleja los accesos del código actual del Maestro. Los nombres indican entradas y rutas de pantalla; no sustituye todavía a una guía completa de cada submódulo y sus controles.</p>
+        <ul>
+          <li><strong>Barra principal:</strong> Animales (<code>#/animales</code>), Rebaños (<code>#/rebanos</code>), Ganadería / GeGan (<code>#/ganaderia</code>), ExPro (<code>#/explotacion</code>) y CoMer (<code>#/comercializacion</code>).</li>
+          <li><strong>Menú Más → Informes y Documentación:</strong> Informes (<code>#/informes</code>), Libro de Ventas, Informe REGA, Exportación Oficial, Cuaderno Digital (<code>#/cuaderno</code>), Documentos DIMOE (<code>#/documentos</code>) y Manuales (<code>#/manuales</code>).</li>
+          <li><strong>Submódulos que se abren desde las áreas principales:</strong> Zonas, Rebaños y Animales se vinculan a Ganadería; Silos, Fitosanitarios, Gastos y Proveedores a ExPro; Compradores, Contratos y Transportistas a CoMer. Algunos accesos conservan rutas directas que redirigen a la pestaña correspondiente.</li>
+        </ul>
+        <p><strong>Pendiente de completar en esta documentación:</strong> inventario pantalla por pantalla de los módulos y submódulos, pestañas internas, acciones y contenido; revisión periódica de capturas y nombres frente al código. Este manual es común al Maestro Android y a Piel de ERP (Tauri): comparten la misma navegación y funcionalidad, aunque cambie la capa visual y nativa. No deduzcas una ruta concreta a partir de este resumen cuando no esté descrita en la ficha del módulo.</p>
+      </div>
+    </section>
+
+    <section class="hero" aria-label="Aviso sobre la vigencia de las guías">
+      <div class="hero-content">
+        <h2>Vigencia de las guías</h2>
+        <p class="lead">Los números de versión que aún aparecen en algunas páginas indican la versión histórica de la que partió esa guía; no identifican la versión actual de la aplicación ni garantizan que cada pantalla siga igual.</p>
+        <p>La documentación se está contrastando con las rutas y vistas actuales. Si una opción no aparece en tu aplicación, no des por hecho que la ruta antigua sigue vigente: comunícalo al equipo. Las capturas históricas deben contrastarse con el texto actualizado.</p>
       </div>
     </section>
 
@@ -116,6 +136,20 @@
         <h3>06. Configuraci&oacute;n & Documentos</h3>
         <p>Multi-finca (Free 1 / Premium &infin;), ADSG, 8 tipos documentos unificados, cuaderno digital RD 787/2023 (CSV SIGGAN 8 secciones), trazabilidad 360&deg; (6 fuentes), subexplotaciones SIGGAN, agenda, patrimonio ICA, importador RFID.</p>
         <span class="module-meta">22 capturas &middot; 12 vistas</span>
+      </article>
+
+      <article class="module-card" onclick="location.href='manual-herramientas.html'">
+        <div class="module-icon" style="--accent: var(--c-info);"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3 3-3z"></path></svg></div>
+        <h3>07. Herramientas y soporte</h3>
+        <p>Ajustes, sistema y backups, importación RFID, Agenda, zonas/SIGPAC y soporte con asistencia por IA.</p>
+        <span class="module-meta">Guía contrastada con las vistas y rutas actuales</span>
+      </article>
+
+      <article class="module-card" onclick="location.href='manual-soporte-ia.html'">
+        <div class="module-icon" style="--accent: var(--c-purple);"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 0-9 9v3a3 3 0 0 0 3 3h1v-6H6a6 6 0 0 1 12 0h-1v6h1a3 3 0 0 0 3-3v-3a9 9 0 0 0-9-9z"></path><path d="M9 21h6"></path></svg></div>
+        <h3>08. Soporte técnico con IA</h3>
+        <p>Licencia, creación y revisión de incidencias, historial, respuestas y límites de la asistencia automática.</p>
+        <span class="module-meta">Manual independiente del servicio de soporte</span>
       </article>
     </section>
 
@@ -190,7 +224,7 @@
 
   <footer class="manual-footer">
     <div class="footer-content">
-      <p>LIVESTOCK MANAGER v4.10.4 — Manual Profesional Generado 2026-08-07</p>
+      <p>LIVESTOCK MANAGER — Revisión documental 2026-12-18</p>
       <p class="footer-links">
         <a href="https://github.com/SADOCKDOG/LIVESTOCK-MANAGER">GitHub</a> &middot;
         <a href="changelog.html">Changelog</a> &middot;

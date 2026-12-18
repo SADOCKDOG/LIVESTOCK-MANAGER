@@ -13,7 +13,7 @@
       <a href="index.html" class="back-link" aria-label="Volver al indice">&larr;</a>
       <div class="title-block">
         <h1>04. Informes & Analítica</h1>
-        <p class="version">5 Categorias &middot; 32 Sub-tabs &middot; 13 Tipos Graficas &middot; Export PDF/Excel/CSV</p>
+        <p class="version">5 categorías · 32 subpestañas según el catálogo actual de la aplicación</p>
       </div>
     </div>
   </header>
@@ -22,10 +22,10 @@
     <ul>
       <li><a href="#informes">1. Vista Informes — 5 Categorias + 32 Sub-tabs</a></li>
       <li><a href="#general">2. Categoria General — Resumen 360°</a></li>
-      <li><a href="#gegan">3. Categoria GeGan — Ganaderia (8 Sub-tabs)</a></li>
-      <li><a href="#expro">4. Categoria ExPro — Produccion (9 Sub-tabs)</a></li>
-      <li><a href="#comer">4. Categoria CoMer — Comercializacion (7 Sub-tabs)</a></li>
-      <li><a href="#libros">6. Categoria Libros — Cuaderno Digital (8 Sub-tabs)</a></li>
+      <li><a href="#gegan">3. Categoría GeGan (6 subpestañas)</a></li>
+      <li><a href="#expro">4. Categoría ExPro (9 subpestañas)</a></li>
+      <li><a href="#comer">5. Categoría CoMer (6 subpestañas)</a></li>
+      <li><a href="#libros">6. Categoría Libros (6 subpestañas)</a></li>
       <li><a href="#kpis">7. KPIs Semáforo & Graficos (30+ KPIs)</a></li>
       <li><a href="#export">8. Exportacion PDF/Excel/CSV & Validacion Pre-Flight</a></li>
       <li><a href="#demo">9. Datos Demo CHAMORRO & Validacion</a></li>
@@ -38,8 +38,8 @@
     <section id="informes" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-purple">Informes</span>
-        <h2>1. Vista Informes — 5 Categorias + 32 Sub-tabs</h2>
-        <p class="section-desc">Consola unificada <code>#/informes</code> con sidebar categorias (General, GeGan, ExPro, CoMer, Libros) y area de contenido con sub-tabs horizontales scrollables. Header color purpura.</p>
+        <h2>1. Vista Informes — 5 categorías y 32 subpestañas</h2>
+        <p class="section-desc">Pantalla <code>#/informes</code>. Los nombres de categoría y subpestaña de esta tabla corresponden al catálogo de navegación en <code>js/views/informes-view.js</code>. Los asistentes y accesos de otras pantallas no son subpestañas de Informes.</p>
         <div class="route-info"><code>js/views/informes-view.js</code> &middot; <code>window.InformesView</code></div>
       </div>
 
@@ -47,11 +47,11 @@
       <table class="feature-table">
         <thead><tr><th>Categoria</th><th>Sub-tabs (Total 32)</th><th>Color</th></tr></thead>
         <tbody>
-          <tr><td>General</td><td>Dashboard, Resumen Finca, Censo, Produccion, Finanzas, Sanidad, Reproduccion, Trazabilidad</td><td>var(--c-purple)</td></tr>
-          <tr><td>GeGan (Ganaderia)</td><td>Animales, Rebanos, Patrimonio, Zonas, Sanidad, Movimientos, Alertas, KPIs Globales</td><td>var(--c-success)</td></tr>
-          <tr><td>ExPro (Produccion)</td><td>Ordeños, Pesajes, Entregas Tanque, Albaranes Leche, Analiticas, Balance Lacteo, Control Lechero, Silos, Graficos</td><td>var(--c-info)</td></tr>
-          <tr><td>CoMer (Comercializacion)</td><td>Ventas Carne, Entregas Leche, Compradores, Transportistas, Contratos, Albaranes/Facturas, KPIs Financieros</td><td>var(--p-gold)</td></tr>
-          <tr><td>Libros (Cuaderno Digital)</td><td>Tratamientos, Vacunaciones, Censo Anual, Crotales, Movimientos, Saneamientos, Fitosanitarios, Agenda</td><td>var(--c-orange)</td></tr>
+          <tr><td>General</td><td>General, Por Finca, Alertas, Eficiencia, Rent. Especie</td><td>var(--c-purple)</td></tr>
+          <tr><td>GeGan</td><td>Censo, Rotación, Repro, Sanidad, Cárnico, Coste/Animal</td><td>var(--c-success)</td></tr>
+          <tr><td>ExPro</td><td>Producción, Lácteo, Curva, Aforos, Fitosanitario, Silos, Trámites, Proveedores, Gastos</td><td>var(--c-info)</td></tr>
+          <tr><td>CoMer</td><td>Ventas, Márgenes, Compradores, Contratos, Transportistas, Albaranes</td><td>var(--p-gold)</td></tr>
+          <tr><td>Libros</td><td>P y G, Flujo Caja, Break-Even, PAC, Exportar, REGA</td><td>var(--c-orange)</td></tr>
         </tbody>
       </table>
       <div class="screenshot-placeholder" data-shot="informes-sidebar">
@@ -98,7 +98,7 @@
     <section id="gegan" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-success">GeGan</span>
-        <h2>3. Categoria GeGan — Ganaderia (8 Sub-tabs)</h2>
+        <h2>3. Categoría GeGan — Ganadería (6 subpestañas)</h2>
         <p class="section-desc">Reportes especializados modulo Ganaderia. Header verde lima.</p>
       </div>
 
@@ -122,7 +122,7 @@
     <section id="expro" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-info">ExPro</span>
-        <h2>4. Categoria ExPro — Produccion (9 Sub-tabs)</h2>
+        <h2>4. Categoría ExPro — Producción (9 subpestañas)</h2>
         <p class="section-desc">Reportes detallados produccion lechera y cárnica. Header azul.</p>
       </div>
 
@@ -152,7 +152,7 @@
     <section id="comer" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-gold">CoMer</span>
-        <h2>5. Categoria CoMer — Comercializacion (7 Sub-tabs)</h2>
+        <h2>5. Categoría CoMer — Comercialización (6 subpestañas)</h2>
         <p class="section-desc">Reportes financieros y comerciales. Header amarillo/oro.</p>
       </div>
 
@@ -175,22 +175,20 @@
     <section id="libros" class="module-section">
       <div class="section-header">
         <span class="section-badge badge-orange">Libros</span>
-        <h2>6. Categoria Libros — Cuaderno Digital RD 787/2023 (8 Sub-tabs)</h2>
-        <p class="section-desc">Exportacion CSV SIGGAN 8 secciones obligatorias. Validacion pre-flight antes de exportar. Header naranja.</p>
+        <h2>6. Categoría Libros (6 subpestañas)</h2>
+        <p class="section-desc">Libros es una categoría de Informes, distinta de la pantalla Cuaderno Digital. Incluye P y G, Flujo Caja, Break-Even, PAC, Exportar y REGA.</p>
       </div>
 
-      <h3>6.1 Sub-tabs Libros (Mapeo Directo CSV SIGGAN)</h3>
+      <h3>6.1 Pestañas de Libros</h3>
       <table class="feature-table">
-        <thead><tr><th>Sub-tab</th><th>Seccion CSV SIGGAN</th><th>Campos Clave</th></tr></thead>
+        <thead><tr><th>Subpestaña</th><th>Área</th><th>Descripción</th></tr></thead>
         <tbody>
-          <tr><td>Tratamientos</td><td>TRATAMIENTOS</td><td>Fecha, Animal, Producto, Dosis, Via, Veterinario, Retiro carne/leche, Lote, Receta</td></tr>
-          <tr><td>Vacunaciones</td><td>VACUNACIONES</td><td>Fecha, Animal/Rebaño, Vacuna, Lote, Veterinario, Dosis, Via, Proxima revacunacion</td></tr>
-          <tr><td>Censo Anual</td><td>CENSO_ANUAL</td><td>Fecha referencia, Especie, Categoria, Cabezas, REGA, Certificado</td></tr>
-          <tr><td>Crotales</td><td>CROTALES</td><td>Fecha pedido, Especie, Tipo, Cantidad, ADSG, Veterinario, Estado</td></tr>
-          <tr><td>Movimientos</td><td>MOVIMIENTOS</td><td>Fecha, Tipo (entrada/salida), Origen/Destino (REGA), Animales (crotales), Guia, Motivo</td></tr>
-          <tr><td>Saneamientos</td><td>SANEAMIENTOS</td><td>Fecha, Tipo (TB/Brucelosis/LEUCO), Rebaño, Animales, Resultado, Veterinario, CCAA</td></tr>
-          <tr><td>Fitosanitarios</td><td>FITOSANITARIOS</td><td>Fecha, Parcela, Producto, Dosis, Plazo seguridad, Apto comercializacion, Operador</td></tr>
-          <tr><td>Agenda</td><td>AGENDA (complementaria)</td><td>Fecha, Tipo, Titulo, Descripcion, Prioridad, Estado, Recordatorio</td></tr>
+          <tr><td>P y G</td><td>Finanzas</td><td>Vista de pérdidas y ganancias</td></tr>
+          <tr><td>Flujo Caja</td><td>Finanzas</td><td>Vista del flujo de caja</td></tr>
+          <tr><td>Break-Even</td><td>Finanzas</td><td>Punto de equilibrio</td></tr>
+          <tr><td>PAC</td><td>Subvenciones</td><td>Vista de subvenciones</td></tr>
+          <tr><td>Exportar</td><td>Exportación</td><td>Opciones disponibles para exportar informes</td></tr>
+          <tr><td>REGA</td><td>Datos de explotación</td><td>Vista de información REGA</td></tr>
         </tbody>
       </table>
 
