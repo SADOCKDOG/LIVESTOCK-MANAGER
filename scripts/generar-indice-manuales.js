@@ -41,20 +41,61 @@ function decodeEntities(str) {
     });
 }
 
+function removeTagBlocks(html, tagName) {
+  const input = String(html || '');
+  const lower = input.toLowerCase();
+  const openToken = '<' + tagName;
+  const closeToken = '</' + tagName;
+  let out = '';
+  let pos = 0;
+  while (pos < input.length) {
+    const start = lower.indexOf(openToken, pos);
+    if (start === -1) {
+      out += input.slice(pos);
+      break;
+    }
+    const afterOpen = lower[start + openToken.length];
+    if (afterOpen && !/[\s>/]/.test(afterOpen)) {
+      out += input.slice(pos, start + openToken.length);
+      pos = start + openToken.length;
+      continue;
+    }
+    out += input.slice(pos, start);
+    const closeStart = lower.indexOf(closeToken, start + openToken.length);
+    if (closeStart === -1) break;
+    const closeEnd = lower.indexOf('>', closeStart + closeToken.length);
+    pos = closeEnd === -1 ? input.length : closeEnd + 1;
+  }
+  return out;
+}
+
+function stripAllTags(html) {
+  let out = '';
+  let inTag = false;
+  for (let i = 0; i < html.length; i++) {
+    const ch = html[i];
+    if (ch === '<') {
+      inTag = true;
+      out += ' ';
+    } else if (ch === '>') {
+      inTag = false;
+    } else if (!inTag) {
+      out += ch;
+    }
+  }
+  return out;
+}
+
 function stripTags(html) {
-  return decodeEntities(
-    String(html || '')
-      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
-      .replace(/<[^>]+>/g, ' ')
-  ).replace(/\s+/g, ' ').trim();
+  let cleaned = removeTagBlocks(html, 'script');
+  cleaned = removeTagBlocks(cleaned, 'style');
+  cleaned = removeTagBlocks(cleaned, 'svg');
+  return decodeEntities(stripAllTags(cleaned)).replace(/\s+/g, ' ').trim();
 }
 
 function extractSections(html) {
-  const cleaned = html
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '');
+  let cleaned = removeTagBlocks(html, 'script');
+  cleaned = removeTagBlocks(cleaned, 'style');
 
   const sections = [];
   const sectionRegex = /<section\b([^>]*)>([\s\S]*?)<\/section>/gi;
